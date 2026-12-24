@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1141" role="img" aria-label="Line drawing ollantaytambo-02-gate">
+<rect width="1500" height="1141" fill="#fbfaf6"/>
+<g stroke="#26231f" stroke-width="2.6" stroke-linejoin="round">
+<polygon data-id="1" points="331,74 305,73 54,84 54,247 56,250 175,263 220,265 327,263 327,106 332,99" fill="#d9e2e6"/>
+<polygon data-id="2" points="329,104 330,263 474,263 518,254 509,114 511,102 334,101" fill="#d9e2e6"/>
+<polygon data-id="3" points="1032,106 1027,102 941,93 517,105 511,109 510,114 520,252 524,255 639,250 652,257 899,251 909,245 1028,242 1035,236" fill="#d9e2e6"/>
+<polygon data-id="4" points="0,243 0,461 32,460 42,454 239,447 229,267 65,253 46,246" fill="#d9e2e6"/>
+<polygon data-id="5" points="472,265 232,266 242,446 317,454 321,451 323,436 328,432 464,423 467,409" fill="#d9e2e6"/>
+<polygon data-id="6" points="648,256 639,251 517,256 475,264 468,424 640,420 647,416 655,314 655,291" fill="#d9e2e6"/>
+<polygon data-id="7" points="1067,239 1037,238 1028,243 909,246 904,249 903,260 918,414 1075,404 1076,298" fill="#d9e2e6"/>
+<polygon data-id="8" points="1211,249 1186,248 1073,254 1072,265 1077,298 1078,403 1163,399 1228,391 1229,378" fill="#d9e2e6"/>
+<polygon data-id="9" points="320,456 246,448 39,456 35,461 44,601 198,617 208,613 320,608 323,603" fill="#d9e2e6"/>
+<polygon data-id="10" points="646,421 491,426 450,425 325,434 322,447 323,612 374,613 639,602 643,597" fill="#d9e2e6"/>
+<polygon data-id="11" points="1180,401 1164,399 925,414 921,419 932,615 1184,604" fill="#d9e2e6"/>
+<polygon data-id="12" points="1387,381 1367,380 1236,390 1224,394 1183,398 1187,603 1334,595 1415,588 1426,583 1427,576" fill="#d9e2e6"/>
+<polygon data-id="13" points="205,615 203,633 209,708 319,804 327,808 351,812 361,811 370,614 326,614 318,610" fill="#e39a4a"/>
+<polygon data-id="14" points="642,604 373,614 361,796 364,814 385,830 395,833 623,852 642,851" fill="#d9e2e6"/>
+<polygon data-id="15" points="1280,601 937,617 933,622 954,856 999,863 1018,862 1069,802 1302,787 1304,771 1301,699" fill="#ffffff"/>
+<polygon data-id="16" points="1429,587 1283,600 1282,605 1302,699 1305,791 1332,792 1471,786 1472,771" fill="#d9e2e6"/>
+</g>
+<circle cx="190" cy="232" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="283" cy="222" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="440" cy="240" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="55" cy="425" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="198" cy="420" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="287" cy="425" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="427" cy="412" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="560" cy="405" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="980" cy="378" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="1352" cy="572" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="1245" cy="588" r="14" fill="none" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="1165" cy="588" r="14" fill="none" stroke="#a3421c" stroke-width="4.5"/>
+</svg>

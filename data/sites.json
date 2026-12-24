@@ -1,12 +1,146 @@
 {
- "sacsayhuaman": {"name": "Sacsayhuamán", "place": "Cusco, Peru", "categories": ["Details of Sacsayhuamán", "Sacsayhuamán"]},
- "cusco-streets": {"name": "Hatunrumiyoc street, Cusco", "place": "Cusco, Peru", "categories": ["Hatunrumiyoc street"]},
- "inca-other": {"name": "Other Inca walls", "place": "Peru and Bolivia", "categories": ["Inca walls", "Polygonal masonry in South America"]},
- "ollantaytambo": {"name": "Ollantaytambo", "place": "Urubamba, Peru", "categories": ["Ollantaytambo"]},
- "vinapu": {"name": "Ahu Vinapu", "place": "Easter Island, Chile", "categories": ["Ahu Vinapu"]},
- "alatri": {"name": "Alatri", "place": "Lazio, Italy", "categories": ["Mura poligonali (Alatri)"]},
- "norba": {"name": "Norba", "place": "Lazio, Italy", "categories": ["Mura poligonali (Norba)"]},
- "delphi": {"name": "Polygonal wall, Delphi", "place": "Phocis, Greece", "categories": ["Polygonal wall (Delphi)"]},
- "aswan": {"name": "Unfinished obelisk, Aswan", "place": "Aswan, Egypt", "categories": ["Unfinished obelisk in Aswan", "Unfinished obelisk", "Unfinished Obelisk"]},
- "longyou": {"name": "Longyou Caves", "place": "Zhejiang, China", "categories": ["Longyou Caves", "Longyou Grottoes"]}
+ "sacsayhuaman": {
+  "name": "Sacsayhuamán",
+  "place": "Cusco, Peru",
+  "categories": [
+   "Details of Sacsayhuamán",
+   "Sacsayhuamán"
+  ]
+ },
+ "cusco-streets": {
+  "name": "Hatunrumiyoc street, Cusco",
+  "place": "Cusco, Peru",
+  "categories": [
+   "Hatunrumiyoc street"
+  ]
+ },
+ "inca-other": {
+  "name": "Other Inca walls",
+  "place": "Peru and Bolivia",
+  "categories": [
+   "Inca walls",
+   "Polygonal masonry in South America"
+  ]
+ },
+ "ollantaytambo": {
+  "name": "Ollantaytambo",
+  "place": "Urubamba, Peru",
+  "categories": [
+   "Ollantaytambo"
+  ]
+ },
+ "vinapu": {
+  "name": "Ahu Vinapu",
+  "place": "Easter Island, Chile",
+  "categories": [
+   "Ahu Vinapu"
+  ]
+ },
+ "alatri": {
+  "name": "Alatri",
+  "place": "Lazio, Italy",
+  "categories": [
+   "Mura poligonali (Alatri)"
+  ]
+ },
+ "norba": {
+  "name": "Norba",
+  "place": "Lazio, Italy",
+  "categories": [
+   "Mura poligonali (Norba)"
+  ]
+ },
+ "delphi": {
+  "name": "Polygonal wall, Delphi",
+  "place": "Phocis, Greece",
+  "categories": [
+   "Polygonal wall (Delphi)"
+  ]
+ },
+ "aswan": {
+  "name": "Unfinished obelisk, Aswan",
+  "place": "Aswan, Egypt",
+  "categories": [
+   "Unfinished obelisk in Aswan",
+   "Unfinished obelisk",
+   "Unfinished Obelisk"
+  ]
+ },
+ "longyou": {
+  "name": "Longyou Caves",
+  "place": "Zhejiang, China",
+  "categories": [
+   "Longyou Caves",
+   "Longyou Grottoes"
+  ]
+ },
+ "lifting-bosses": {
+  "name": "Blocks with nubs, various sites",
+  "place": "various",
+  "categories": [
+   "Lifting bosses",
+   "Inca stonework interlocks"
+  ]
+ },
+ "menkaure": {
+  "name": "Pyramid of Menkaure",
+  "place": "Giza, Egypt",
+  "categories": [
+   "Pyramid of Menkaure"
+  ]
+ },
+ "osireion": {
+  "name": "Osireion",
+  "place": "Abydos, Egypt",
+  "categories": [
+   "Osireion"
+  ]
+ },
+ "khafre-valley": {
+  "name": "Valley Temple of Khafre",
+  "place": "Giza, Egypt",
+  "categories": [
+   "Valley Temple of Khafra"
+  ]
+ },
+ "alacahoyuk": {
+  "name": "Sphinx Gate, Alaca Höyük",
+  "place": "Çorum, Turkey",
+  "categories": [
+   "Sphinx Gate (Alacahöyük)"
+  ]
+ },
+ "machu-picchu": {
+  "name": "Machu Picchu",
+  "place": "Urubamba, Peru",
+  "categories": [
+   "Machu Picchu"
+  ]
+ },
+ "coricancha": {
+  "name": "Coricancha",
+  "place": "Cusco, Peru",
+  "categories": [
+   "Coricancha"
+  ]
+ },
+ "pisac": {
+  "name": "Pisac",
+  "place": "Calca, Peru",
+  "categories": [
+   "Pisac Archeological Park"
+  ]
+ },
+ "motifs": {
+  "name": "Shared imagery",
+  "place": "various",
+  "categories": [
+   "Master of Animals",
+   "La Venta Monument 19",
+   "Apkallu",
+   "Pashupati seal",
+   "Göbekli Tepe",
+   "Staff God"
+  ]
+ }
 }

@@ -153,7 +153,7 @@ def measure(lab):
     return stones
 
 
-def svg(stones, w, h, title):
+def svg(stones, w, h, title, nubs=()):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">',
            f'<rect width="{w}" height="{h}" fill="#fbfaf6"/>',
            '<g stroke="#26231f" stroke-width="2.6" stroke-linejoin="round">']
@@ -161,28 +161,35 @@ def svg(stones, w, h, title):
         pts = " ".join(f"{x},{y}" for x, y in s["outline"])
         fill = "#e39a4a" if s["small_connector"] else "#ffffff" if s["shape"] == "irregular" else "#d9e2e6"
         out.append(f'<polygon data-id="{s["id"]}" points="{pts}" fill="{fill}"/>')
-    return "\n".join(out + ["</g></svg>"])
+    out.append("</g>")
+    r = w / 110 if w < 2000 else w / 250
+    for x, y, kind in nubs:
+        out.append(f'<circle cx="{x}" cy="{y}" r="{r:.0f}" fill="{"#a3421c" if kind == "c" else "none"}" stroke="#a3421c" stroke-width="{r / 3:.1f}"/>')
+    return "\n".join(out + ["</svg>"])
 
 
 def trace(key, spec, cat):
-    img = imread(ROOT / cat[str(spec["photo"])]["file"])
+    sharp = ROOT / "photos" / "hires" / f'{spec["photo"]}.jpg'
+    width = spec.get("width", WIDTH)  # the outline coordinates in traces.json use this width
+    img = imread(sharp if "width" in spec else ROOT / cat[str(spec["photo"])]["file"])
     H, W = img.shape[:2]
     a, b, c, d = spec.get("crop", [0, 0, 1, 1])
     img = img[int(b * H):int(d * H), int(a * W):int(c * W)]
-    img = cv2.resize(img, (WIDTH, round(img.shape[0] * WIDTH / img.shape[1])),
-                     interpolation=cv2.INTER_AREA if img.shape[1] > WIDTH else cv2.INTER_CUBIC)
+    img = cv2.resize(img, (width, round(img.shape[0] * width / img.shape[1])),
+                     interpolation=cv2.INTER_AREA if img.shape[1] > width else cv2.INTER_CUBIC)
     lab = segment(img, spec)
     stones = measure(lab)
     h, w = lab.shape
     folder = OUT / key
     folder.mkdir(parents=True, exist_ok=True)
     imwrite(folder / "photo.jpg", img)
+    np.save(folder / 'labels.npy', lab.astype(np.int16))
     over = img.copy()
     for s in stones:
         cv2.polylines(over, [np.array(s["outline"])], True, (40, 40, 255), 2, cv2.LINE_AA)
     imwrite(folder / "overlay.jpg", over)
-    (folder / "drawing.svg").write_text(svg(stones, w, h, f"Line drawing {key}"), encoding="utf-8")
-    (folder / "stones.json").write_text(json.dumps(dict(photo=spec["photo"], width=w, height=h, stones=stones)), encoding="utf-8")
+    (folder / "drawing.svg").write_text(svg(stones, w, h, f"Line drawing {key}", spec.get("nubs", [])), encoding="utf-8")
+    (folder / "stones.json").write_text(json.dumps(dict(photo=spec["photo"], width=w, height=h, stones=stones, nubs=spec.get("nubs", []))), encoding="utf-8")
     whole = [s for s in stones if not s["cut_off"]]
     print(f"{key}: {len(stones)} stones, {len(whole)} whole, "
           f"{sum(s['shape'] == 'squared' for s in whole)} squared, "

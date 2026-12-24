@@ -1,0 +1,637 @@
+{
+ "Cusco, Inca Roca palace": {
+  "nubs": 49,
+  "clear": 21,
+  "median_up": 0.1,
+  "measured_up": 14,
+  "stones_with_one": 5,
+  "stones_with_two": 8,
+  "marks": [
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 1,
+    "kind": "b",
+    "across": 0.29,
+    "up": 0.09
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 1,
+    "kind": "b",
+    "across": 0.59,
+    "up": 0.08
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 2,
+    "kind": "b",
+    "across": 0.18,
+    "up": 0.12
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 2,
+    "kind": "b",
+    "across": 0.85,
+    "up": 0.13
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 4,
+    "kind": "b",
+    "across": 0.19,
+    "up": 0.14
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 4,
+    "kind": "b",
+    "across": 0.62,
+    "up": 0.17
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 6,
+    "kind": "c",
+    "across": 0.17,
+    "up": 0.12
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 6,
+    "kind": "c",
+    "across": 0.71,
+    "up": 0.14
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 7,
+    "kind": "b",
+    "across": 0.89,
+    "up": 0.15
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 8,
+    "kind": "c",
+    "across": 0.39,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 9,
+    "kind": "c",
+    "across": 0.2,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 9,
+    "kind": "c",
+    "across": 0.85,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 12,
+    "kind": "c",
+    "across": 0.33,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 12,
+    "kind": "c",
+    "across": 0.75,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 13,
+    "kind": "b",
+    "across": 0.12,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 14,
+    "kind": "b",
+    "across": 0.28,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 15,
+    "kind": "c",
+    "across": 0.2,
+    "up": 0.1
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 15,
+    "kind": "c",
+    "across": 0.76,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 18,
+    "kind": "b",
+    "across": 0.2,
+    "up": 0.06
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 18,
+    "kind": "b",
+    "across": 0.73,
+    "up": 0.06
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 19,
+    "kind": "c",
+    "across": 0.54,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 20,
+    "kind": "b",
+    "across": 0.35,
+    "up": 0.08
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 20,
+    "kind": "b",
+    "across": 0.82,
+    "up": 0.14
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 21,
+    "kind": "c",
+    "across": 0.16,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 21,
+    "kind": "c",
+    "across": 0.68,
+    "up": null
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 22,
+    "kind": "b",
+    "across": 0.16,
+    "up": 0.37
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 24,
+    "kind": "c",
+    "across": 0.35,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 25,
+    "kind": "b",
+    "across": 0.79,
+    "up": 0.06
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 26,
+    "kind": "b",
+    "across": 0.57,
+    "up": 0.22
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 29,
+    "kind": "c",
+    "across": 0.24,
+    "up": 0.07
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 29,
+    "kind": "c",
+    "across": 0.79,
+    "up": 0.06
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 30,
+    "kind": "c",
+    "across": 0.62,
+    "up": 0.09
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 32,
+    "kind": "b",
+    "across": 0.72,
+    "up": 0.15
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 37,
+    "kind": "b",
+    "across": 0.18,
+    "up": 0.07
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 44,
+    "kind": "b",
+    "across": 0.31,
+    "up": 0.14
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 45,
+    "kind": "c",
+    "across": 0.1,
+    "up": 0.09
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 45,
+    "kind": "c",
+    "across": 0.8,
+    "up": 0.12
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 48,
+    "kind": "b",
+    "across": 0.43,
+    "up": 0.0
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 53,
+    "kind": "b",
+    "across": 0.36,
+    "up": 0.21
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 54,
+    "kind": "b",
+    "across": 0.55,
+    "up": 0.15
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 59,
+    "kind": "c",
+    "across": 0.12,
+    "up": 0.15
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 59,
+    "kind": "c",
+    "across": 0.79,
+    "up": 0.11
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 60,
+    "kind": "b",
+    "across": 0.38,
+    "up": 0.18
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 60,
+    "kind": "b",
+    "across": 0.76,
+    "up": 0.19
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 63,
+    "kind": "b",
+    "across": 0.35,
+    "up": 0.14
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 68,
+    "kind": "b",
+    "across": 0.65,
+    "up": 0.25
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 69,
+    "kind": "b",
+    "across": 0.07,
+    "up": 0.27
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 74,
+    "kind": "b",
+    "across": 0.13,
+    "up": 0.18
+   },
+   {
+    "wall": "cusco-05-long-wall",
+    "stone": 78,
+    "kind": "c",
+    "across": 0.42,
+    "up": 0.16
+   }
+  ]
+ },
+ "Ollantaytambo": {
+  "nubs": 25,
+  "clear": 19,
+  "median_up": 0.11,
+  "measured_up": 17,
+  "stones_with_one": 5,
+  "stones_with_two": 7,
+  "marks": [
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 1,
+    "kind": "c",
+    "across": 0.41,
+    "up": 0.09
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 2,
+    "kind": "c",
+    "across": 0.2,
+    "up": null
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 2,
+    "kind": "c",
+    "across": 0.8,
+    "up": null
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 4,
+    "kind": "c",
+    "across": 0.35,
+    "up": 0.06
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 4,
+    "kind": "c",
+    "across": 0.63,
+    "up": 0.08
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 5,
+    "kind": "c",
+    "across": 0.18,
+    "up": 0.09
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 5,
+    "kind": "c",
+    "across": 0.69,
+    "up": 0.11
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 6,
+    "kind": "c",
+    "across": 0.13,
+    "up": 0.07
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 6,
+    "kind": "c",
+    "across": 0.53,
+    "up": 0.07
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 8,
+    "kind": "b",
+    "across": 0.06,
+    "up": 0.08
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 8,
+    "kind": "b",
+    "across": 0.43,
+    "up": null
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 9,
+    "kind": "b",
+    "across": 0.72,
+    "up": 0.08
+   },
+   {
+    "wall": "ollantaytambo-01",
+    "stone": 9,
+    "kind": "b",
+    "across": 0.35,
+    "up": 0.13
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 1,
+    "kind": "c",
+    "across": 0.5,
+    "up": 0.17
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 1,
+    "kind": "c",
+    "across": 0.84,
+    "up": 0.22
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 2,
+    "kind": "c",
+    "across": 0.59,
+    "up": 0.14
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 4,
+    "kind": "c",
+    "across": null,
+    "up": 0.14
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 4,
+    "kind": "c",
+    "across": null,
+    "up": 0.16
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 5,
+    "kind": "c",
+    "across": 0.21,
+    "up": 0.14
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 5,
+    "kind": "c",
+    "across": 0.82,
+    "up": 0.09
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 6,
+    "kind": "c",
+    "across": 0.51,
+    "up": 0.11
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 7,
+    "kind": "c",
+    "across": 0.41,
+    "up": 0.19
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 12,
+    "kind": "c",
+    "across": 0.7,
+    "up": 0.1
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 12,
+    "kind": "b",
+    "across": 0.24,
+    "up": 0.06
+   },
+   {
+    "wall": "ollantaytambo-02-gate",
+    "stone": 11,
+    "kind": "b",
+    "across": 0.92,
+    "up": 0.09
+   }
+  ]
+ },
+ "Didyma, Temple of Apollo": {
+  "nubs": 6,
+  "clear": 6,
+  "median_up": 0.44,
+  "measured_up": 6,
+  "stones_with_one": 6,
+  "stones_with_two": 0,
+  "marks": [
+   {
+    "wall": "didyma-01",
+    "stone": 5,
+    "kind": "c",
+    "across": 0.47,
+    "up": 0.62
+   },
+   {
+    "wall": "didyma-01",
+    "stone": 7,
+    "kind": "c",
+    "across": null,
+    "up": 0.48
+   },
+   {
+    "wall": "didyma-01",
+    "stone": 8,
+    "kind": "c",
+    "across": null,
+    "up": 0.32
+   },
+   {
+    "wall": "didyma-01",
+    "stone": 10,
+    "kind": "c",
+    "across": 0.51,
+    "up": 0.43
+   },
+   {
+    "wall": "didyma-01",
+    "stone": 11,
+    "kind": "c",
+    "across": null,
+    "up": 0.44
+   },
+   {
+    "wall": "didyma-01",
+    "stone": 15,
+    "kind": "c",
+    "across": 0.52,
+    "up": 0.44
+   }
+  ]
+ },
+ "Delphi, theatre wall": {
+  "nubs": 5,
+  "clear": 4,
+  "median_up": 0.48,
+  "measured_up": 4,
+  "stones_with_one": 4,
+  "stones_with_two": 0,
+  "marks": [
+   {
+    "wall": "delphi-03-theatre",
+    "stone": 1,
+    "kind": "c",
+    "across": 0.33,
+    "up": 0.51
+   },
+   {
+    "wall": "delphi-03-theatre",
+    "stone": 2,
+    "kind": "c",
+    "across": 0.28,
+    "up": 0.44
+   },
+   {
+    "wall": "delphi-03-theatre",
+    "stone": 3,
+    "kind": "c",
+    "across": 0.56,
+    "up": 0.49
+   },
+   {
+    "wall": "delphi-03-theatre",
+    "stone": 4,
+    "kind": "c",
+    "across": 0.45,
+    "up": 0.47
+   },
+   {
+    "wall": "delphi-03-theatre",
+    "stone": 13,
+    "kind": "b",
+    "across": 0.16,
+    "up": 0.47
+   }
+  ]
+ }
+}

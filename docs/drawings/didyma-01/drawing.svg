@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2000" role="img" aria-label="Line drawing didyma-01">
+<rect width="1500" height="2000" fill="#fbfaf6"/>
+<g stroke="#26231f" stroke-width="2.6" stroke-linejoin="round">
+<polygon data-id="1" points="3,119 5,140 44,186 57,191 818,182 822,179 819,0 34,0 13,42" fill="#d9e2e6"/>
+<polygon data-id="2" points="820,0 824,181 1307,178 1311,175 1291,69 1269,0" fill="#d9e2e6"/>
+<polygon data-id="3" points="1283,0 1293,79 1313,176 1499,174 1499,0" fill="#d9e2e6"/>
+<polygon data-id="4" points="0,188 0,466 370,461 370,188 57,192 45,187" fill="#d9e2e6"/>
+<polygon data-id="5" points="1161,184 1157,181 962,181 373,188 372,459 376,462 1163,458" fill="#d9e2e6"/>
+<polygon data-id="6" points="1499,175 1163,182 1166,458 1499,457" fill="#d9e2e6"/>
+<polygon data-id="7" points="776,465 772,462 574,462 0,467 0,752 776,745" fill="#d9e2e6"/>
+<polygon data-id="8" points="1499,458 778,463 778,743 782,746 1499,743" fill="#d9e2e6"/>
+<polygon data-id="9" points="392,750 0,753 0,1168 376,1166 380,1074 396,904" fill="#d9e2e6"/>
+<polygon data-id="10" points="1180,747 590,747 395,750 397,904 381,1074 379,1167 1206,1165 1205,1128 1187,1001" fill="#d9e2e6"/>
+<polygon data-id="11" points="1499,744 1183,747 1188,1001 1195,1038 1209,1165 1499,1166" fill="#d9e2e6"/>
+<polygon data-id="12" points="0,1169 0,1414 765,1414 769,1411 767,1171 763,1168" fill="#d9e2e6"/>
+<polygon data-id="13" points="768,1171 770,1411 774,1414 1499,1414 1499,1167 772,1168" fill="#d9e2e6"/>
+<polygon data-id="14" points="0,1415 0,1681 53,1681 63,1676 236,1674 236,1416" fill="#d9e2e6"/>
+<polygon data-id="15" points="238,1418 238,1673 242,1676 1295,1675 1299,1672 1299,1418 1295,1415 242,1415" fill="#d9e2e6"/>
+<polygon data-id="16" points="1301,1416 1301,1674 1499,1674 1499,1415" fill="#d9e2e6"/>
+<polygon data-id="17" points="54,1685 23,1831 24,1846 404,1857 409,1853 421,1823 435,1767 444,1678 63,1677 58,1679" fill="#d9e2e6"/>
+<polygon data-id="18" points="447,1678 436,1767 422,1818 418,1850 419,1867 611,1907 763,1897 766,1893 764,1678" fill="#d9e2e6"/>
+<polygon data-id="19" points="1172,1677 767,1678 768,1891 764,1897 765,1901 1138,1906 1201,1843 1204,1834" fill="#d9e2e6"/>
+<polygon data-id="20" points="1175,1677 1180,1714 1205,1830 1204,1846 1208,1861 1236,1862 1499,1852 1499,1675" fill="#d9e2e6"/>
+</g>
+<circle cx="745" cy="290" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="355" cy="610" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="1145" cy="655" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="795" cy="985" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="1300" cy="980" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="795" cy="1560" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+</svg>

@@ -32,6 +32,29 @@
    8
   ]
  },
+ "cusco-05-long-wall": {
+  "photo": 62992333,
+  "stones": 118,
+  "whole": 81,
+  "squared": 36,
+  "median_sides": 5,
+  "max_sides": 8,
+  "median_neighbours": 5,
+  "size_ratio": 40.5,
+  "connectors": [
+   5,
+   11,
+   14,
+   28,
+   43,
+   55,
+   57,
+   61,
+   82,
+   102,
+   105
+  ]
+ },
  "delphi-01": {
   "photo": 2096661,
   "stones": 32,
@@ -42,6 +65,52 @@
   "median_neighbours": 6.0,
   "size_ratio": 31.3,
   "connectors": []
+ },
+ "delphi-03-theatre": {
+  "photo": 94979655,
+  "stones": 13,
+  "whole": 12,
+  "squared": 10,
+  "median_sides": 4.0,
+  "max_sides": 4,
+  "median_neighbours": 3.0,
+  "size_ratio": 4.4,
+  "connectors": []
+ },
+ "didyma-01": {
+  "photo": 98568279,
+  "stones": 20,
+  "whole": 6,
+  "squared": 6,
+  "median_sides": 4.0,
+  "max_sides": 5,
+  "median_neighbours": 4.5,
+  "size_ratio": 4.9,
+  "connectors": []
+ },
+ "ollantaytambo-01": {
+  "photo": 55246633,
+  "stones": 13,
+  "whole": 10,
+  "squared": 5,
+  "median_sides": 5.0,
+  "max_sides": 7,
+  "median_neighbours": 3.5,
+  "size_ratio": 11.9,
+  "connectors": []
+ },
+ "ollantaytambo-02-gate": {
+  "photo": 6185257,
+  "stones": 16,
+  "whole": 15,
+  "squared": 13,
+  "median_sides": 4,
+  "max_sides": 6,
+  "median_neighbours": 3,
+  "size_ratio": 3.7,
+  "connectors": [
+   13
+  ]
  },
  "sacsayhuaman-01": {
   "photo": 542355,

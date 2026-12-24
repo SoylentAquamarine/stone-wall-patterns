@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 875" role="img" aria-label="Line drawing delphi-03-theatre">
+<rect width="1500" height="875" fill="#fbfaf6"/>
+<g stroke="#26231f" stroke-width="2.6" stroke-linejoin="round">
+<polygon data-id="1" points="709,305 706,301 699,299 596,306 511,316 512,392 516,395 719,386 722,376" fill="#d9e2e6"/>
+<polygon data-id="2" points="720,566 717,646 712,653 713,657 1087,707 1093,706 1098,700 1099,595 1097,591 898,576 882,568 749,559 739,564 724,563" fill="#d9e2e6"/>
+<polygon data-id="3" points="102,506 102,569 227,583 238,579 241,515 121,505" fill="#d9e2e6"/>
+<polygon data-id="4" points="241,522 240,577 236,583 237,587 385,607 395,602 397,531 247,518" fill="#d9e2e6"/>
+<polygon data-id="5" points="601,212 590,208 407,238 407,323 496,317 598,305 602,299" fill="#d9e2e6"/>
+<polygon data-id="6" points="706,192 690,191 601,205 604,304 620,305 699,298 711,300 712,279" fill="#d9e2e6"/>
+<polygon data-id="7" points="742,386 738,383 724,383 716,388 410,401 405,405 405,461 412,467 734,474 740,469" fill="#ffffff"/>
+<polygon data-id="8" points="398,466 398,530 403,534 698,557 730,563 739,563 745,558 742,477 738,474 412,468 403,463" fill="#ffffff"/>
+<polygon data-id="9" points="398,538 395,609 704,652 712,651 716,646 718,561 406,535" fill="#d9e2e6"/>
+<polygon data-id="10" points="1105,478 1101,475 889,481 886,568 890,573 898,575 1098,588 1100,487" fill="#d9e2e6"/>
+<polygon data-id="11" points="1101,487 1100,592 1106,596 1377,606 1436,600 1447,595 1446,581 1378,482 1109,480" fill="#d9e2e6"/>
+<polygon data-id="12" points="1099,599 1099,700 1094,707 1095,712 1499,759 1499,603 1427,601 1362,607 1105,596" fill="#ffffff"/>
+<polygon data-id="13" points="511,324 506,318 497,317 329,331 328,402 332,405 385,404 419,399 510,395" fill="#d9e2e6"/>
+</g>
+<circle cx="580" cy="350" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="825" cy="625" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="178" cy="545" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="310" cy="562" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="358" cy="368" r="14" fill="none" stroke="#a3421c" stroke-width="4.5"/>
+</svg>
