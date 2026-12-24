@@ -68,3 +68,4 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .shots{background:var(--ink);margin-top:1.2rem}.shots img{height:clamp(230px,min(62vh,62vw),680px);object-fit:contain}.shots figcaption{background:var(--pale);padding:.8rem 0 .2rem;max-width:none;opacity:1}
 section:not(.pale) .shots figcaption{background:var(--granite)}
 .then input{width:100%;height:44px;accent-color:var(--iron);cursor:pointer}.ticks{display:flex;justify-content:space-between;gap:.3rem}.ticks button{border:0;padding:.2rem .3rem}.ticks button[aria-current=true]{color:var(--iron);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.doc h2:first-child{margin-top:0}.doc h2{margin-top:2.6rem}.doc li{margin:.35rem 0;max-width:72ch}.doc a{overflow-wrap:anywhere}.doc code{overflow-wrap:anywhere;font-size:.92em}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plan and to-do list</title>
+<meta name="description" content="What the Stone Wall Patterns project can trust so far, and what comes next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub">
+<header class="wrap">
+  <p class="crumb"><a href="./">Stone Wall Patterns</a></p>
+  <h1>The plan and to-do list</h1>
+  <p class="lead">Once a week an AI reviews the whole project and updates this page. A second one works through the list. <a href="sources.html">See every source</a>.</p>
+</header>
+<section class="pale"><div class="wrap doc"><h2>To do</h2><p>Nothing here yet.</p></div></section>
+<section><div class="wrap doc"><p>Written on 24 December 2026 by Claude, after reading the code, the data, the pages and a sample of the images. No existing file was changed.</p>
+<p><strong>What has changed since this was written (24 December 2026).</strong> The rest of this file is the review as delivered.</p>
+<ul>
+<li>Confirmed by image matching: the two Cusco photos show the same wall. It is now counted once.</li>
+<li>The two square marks at Didyma no longer count as clear nubs, marks that miss their outline are reported and not forced to zero, and the Vinapu page says our small-stone rule can't judge a close-up.</li>
+<li>The 3D walk no longer mirrors its walls, and says that some are repeated.</li>
+<li>Protzen's paper was readable through another tool. It does describe wedge-shaped keystones at Sacsayhuamán, on pages 180 to 182.</li>
+<li>A first Stonehenge time slider and a page of dated whole-site pictures are built.</li>
+<li>Two scheduled jobs are set up: a weekly review and a worker every three hours. See <code>tools/jobs/</code>.</li>
+</ul>
+<h2>1. The short version</h2>
+<p>The project has a good base: a catalogue of 3,100 openly licensed photos, 14 traced walls, a clear website and a 3D walk. But the findings are not yet solid.</p>
+<p>Every stone and nub was marked by one AI, once, with no check. The photos were picked because they looked good. I also found real errors. Two of the "walls" appear to be the same wall counted twice. The showcase "small connecting stone" at Easter Island fails the project's own test. Two of the six Greek "nubs" at Didyma look like carved marks, not lumps. The 3D walk shows some walls as mirror copies.</p>
+<p>The plan has five steps. Fix those errors. Measure how far the marking can be trusted. Pick photos at random and add a sense of scale. Only then re-run the tests. Upgrade the 3D view and build the time slider, starting with Stonehenge, where the dating evidence is best.</p>
+<h2>2. What we can trust so far, and what we can't</h2>
+<p><strong>The catalogue.</strong> <code>data/catalog.json</code> is a trustworthy list of candidate photos, with credits. Only 122 have been downloaded and 14 traced. A Commons category or caption proves nothing: the uploader of the home page's scoop-mark photo (Commons 74096342) captions it "consistent with moulding technology".</p>
+<p><strong>The line drawings.</strong> Nine of the 14 walls were outlined by hand by the AI (the <code>polygons</code> entries in <code>data/traces.json</code>). Software traced the other five, starting from the AI's marks. The home page says this correctly, but the comment at the top of <code>tools/trace.py</code> claims software traced all the outlines. The page's "good to a few pixels" has never been measured.</p>
+<p><strong>Probable double count.</strong> <code>cusco-01-inca-roca</code> (Commons 62992332) and <code>cusco-05-long-wall</code> (Commons 62992333) are by the same photographer and are the same height. One is exactly twice the width of the other: 7,552 pixels against 15,104. By eye, the stones at the left edge of the first match stones just past halfway along the second. If so, about 57 stones are counted twice. That inflates the "438 stones" total (built in <code>tools/build_site.py</code>) and gives one wall two rows in the shape table. A quick image-matching check in OpenCV would settle it.</p>
+<p><strong>Square or irregular.</strong> A stone counts as "squared" if it has five sides or fewer and fills 85% of its bounding box. Both cut-offs are arbitrary, and the result depends on how the outline was made. A hand-drawn five-corner outline can never have more than five sides, while a software outline wiggles and gains corners. So the page's "Delphi is the least square" (1 in 12, traced by software) partly reflects the method. Didyma, drawn by hand as rectangles, scores 6 of 6.</p>
+<p><strong>Small connecting stones.</strong> The flagged example at Ahu Vinapu fails the project's own test: <code>data/summary.json</code> shows no connectors for <code>vinapu-01</code>. Only one stone in that close-up is wholly inside the photo. The rule compares each stone with the wall's typical whole stone, which here is that same stone, so it can never count as small. The walk's Easter Island stop repeats the example. The page credits Protzen with describing keystones at Sacsayhuamán. I could not check this, because the linked PDF is a scan with no readable text.</p>
+<p><strong>Inca nubs.</strong> The strongest finding is that nubs sit low: 38 of 42 measurable marks are in the bottom quarter of their stone. But the same wall gives two typical heights, 0.15 in <code>data/nub_test.json</code> and 0.10 in <code>data/nub_sites.json</code>. And <code>tools/nub_sites.py</code> forces heights into the range 0 to 1. Six Cusco marks come out at exactly 0. That means the mark fell on or below the traced bottom edge (a wrong stone or a bad outline), and forcing the value hides the problem. Three of those six are among the 14 clear nubs behind the 0.10 figure.</p>
+<p>"Wide stones get two" rests on just 13 stones with clear nubs, measured in pixels on an uncorrected photo. Adding faint marks shrinks the width gap from 1.7 times to 1.3. "More nubs on the upper row" could simply be wear on the lower rows. And 28 of the 49 marks are faint traces, which are judgement calls.</p>
+<p><strong>Greek nubs.</strong> The sample is 6 nubs at Didyma and 4 clear ones at Delphi. In <code>docs/drawings/didyma-01/overlay.jpg</code>, two of the six Didyma marks, at (745, 290) and (795, 1560), look like carved squares (perhaps masons' marks), not lumps. I judged that from a 1,500-pixel image, so it needs a closer look. The page also leaves out some context. Didyma was still unfinished centuries after it was begun, and Segesta was abandoned with its lifting bosses still on. Greek bosses are often leftovers of unfinished work. The Cusco walls are finished.</p>
+<p><strong>The code test.</strong> <code>tools/nub_code.py</code> uses 75 left-to-right pairs on one wall and treats faint and clear marks alike. It could only catch a strong, simple code. "We found no message" is fair. "There is none" would not be.</p>
+<p><strong>Scoop marks.</strong> Engelbach's 1922 book confirms two Aswan figures: the trench averages 75 cm wide, and the lines between scoops are 29.9 cm apart. His "about 5 mm an hour" I could only see in a summary. The Longyou figure of 60 cm bands rests on a Wikipedia sentence marked "citation needed". Sacsayhuamán has no measurements at all.</p>
+<p><strong>Cloud watching and shared imagery</strong> are honestly labelled. I spot-checked one date: Wikipedia puts the Gebel el-Arak knife at about 3450 to 3400 BC, which agrees with the page. I did not check the other dates.</p>
+<p><strong>The 3D walk.</strong> Depth is guessed, as the caption says. It does not say that walls are copied and mirrored: the Coricancha wall appears four times, every other copy flipped (<code>docs/walk/main.js</code>, line 107), and five Sacsayhuamán photos fill 15 wall sections. Mirroring invents symmetry, which matters in a project about patterns. Nobody has timed the walk on a tablet.</p>
+<p><strong>Rebuilding.</strong> No tool makes <code>docs/img/nubwall.jpg</code> or <code>docs/img/walk.jpg</code>, and one height map was trimmed by hand. The sharp photos in <code>photos/hires/</code> are not in the repository, so the 3D textures and five of the walls can only be rebuilt on the original computer.</p>
+<h2>3. Better analysis</h2>
+<p><strong>Three ground rules.</strong> Write the prediction down before measuring, including what would sink it. Draw photos by lot from the catalogue, then reject only by stated rules and log each rejection. Record every stone, including blanks.</p>
+<p><strong>Repeat-marking check.</strong> Re-mark three walls blind: once with a fresh AI session, and once by a person if possible (the owner, for one wall). For outlines, measure how much each pair overlaps and count stones one marker split and the other didn't. For nubs, measure agreement beyond chance (a standard score called Cohen's kappa). Set pass marks in advance, say 85% overlap and 0.7 agreement, and show error bars on the site if they fail. Two AI sessions agreeing shows consistency, not truth.</p>
+<p><strong>Perspective and scale.</strong> On a roughly flat wall, mark four points that should form a rectangle. OpenCV can then flatten the photo (a "homography"). Start with the Cusco long wall, since its width test depends on it. For scale, look for photos with a person or a measured object. Test the method at Aswan first: if it gives about 30 cm for the scoop spacing, it can be trusted elsewhere.</p>
+<p><strong>Outlines on an 8 GB laptop without a graphics card:</strong></p>
+<ul>
+<li>The current OpenCV tools run, as they already have.</li>
+<li>Segment Anything 2.1 "tiny" (an AI that outlines an object when you click on it) is described as running on a CPU, only slower. Time it on one wall before relying on it.</li>
+<li>Meshroom's main 3D step needs an NVIDIA card. Without one, only a lower-quality draft mode works.</li>
+<li>COLMAP can work out camera positions on a CPU, but its detailed step needs an NVIDIA card.</li>
+<li>Brush (section 4) works on many graphics chips without NVIDIA software. Built-in laptop graphics are unconfirmed.</li>
+</ul>
+<p><strong>Stones.</strong> Replace the yes/no label with measurements: corner angles, corners counted at a fixed tolerance, and convexity. Use at least 100 whole stones per site, from three or more photos. A difference counts only if it beats the spread between photos of the same site.</p>
+<p><strong>Keystones.</strong> Test whether small stones sit where three or more big ones meet more often than chance. Compare with the same stones shuffled around their wall, about 300 stones over six walls. If small stones turn up equally often anywhere, or mainly in repairs, the idea fails.</p>
+<p><strong>Nubs.</strong> Log at least 300 Inca stones from four sites and 100 Greek blocks from four, including Segesta. Choose them at random. With 100 nubbed stones per region, a share like "two per stone" is known to within about 10 percentage points. If random Inca walls show single central nubs as often as low pairs, the regional rule fails. Before testing for a code, plant a fake code in made-up data. If the test cannot find the fake, its silence means nothing.</p>
+<p><strong>Scoop marks.</strong> With scale, measure the width, depth and spacing of at least 30 hollows per site. Pounding leaves round bowls and chisels leave straight lines. If the Sacsayhuamán hollows show straight tool lines, the pounding idea fails. Mud cannot be tested from photos, so look for published reports of clay or plaster traces.</p>
+<p><strong>Cloud watching.</strong> Show 20 unlabelled drawings to at least five people or fresh AI sessions: Inca walls, Greek walls, and walls made up by a computer. Ask them to name any shapes. If Inca walls don't produce more shapes per 100 stones than both kinds of comparison wall, the shapes come from our eyes.</p>
+<p><strong>Shared imagery.</strong> For each example, record the place, the date, the museum record and the pose. Count a link only where dated examples form a chain along known trade routes. For the Andes, it would take evidence of contact, and no source offers any.</p>
+<h2>4. Better 3D and the time slider</h2>
+<p><strong>Options, cheapest first:</strong></p>
+<ol>
+<li><strong>Stop mirroring the current walls</strong> and label their depth as estimated.</li>
+<li><strong>Photogrammetry</strong> (3D built from 30 to 100 overlapping photos of one wall). Commons may hold enough photos for the busiest walls. The detailed step needs a rented NVIDIA card.</li>
+<li><strong>Gaussian splats</strong> (3D made of millions of soft coloured blobs, very lifelike). Training needs a graphics card; Brush widens which ones work. Spark (free, MIT licence) displays splats in three.js version 180 or later, and the walk uses version 188. Cloudflare caps each hosted file at 25 MiB, so large splats belong in Cloudflare R2. R2 gives 10 GB free each month, with no download fees.</li>
+<li><strong>Existing scans</strong>, mostly under non-commercial licences:</li>
+<ul>
+<li>Open Heritage 3D sets terms per dataset. Its Peru sites include Chavín de Huántar, Chan Chan, Tambo Colorado and Chankillo, but I found nothing for Sacsayhuamán.</li>
+<li>For Sacsayhuamán there are iPhone LiDAR scans (CC BY-NC-SA 4.0), a 2009 University of Arkansas photo set (non-commercial), and a Smithsonian wall model (licence not checked).</li>
+<li>Stonehenge's 2011 laser scan for English Heritage is about 850 GB, and I found no download licence. Some CC BY models on Sketchfab exist, but check each one.</li>
+<li>Machu Picchu models on Sketchfab: licences not checked.</li>
+</ul>
+<p><strong>The time slider.</strong> Every period gets one of three labels, each with its own look:</p>
+<ul>
+<li><strong>Seen</strong> (real photos or scans): full colour.</li>
+<li><strong>Documented</strong> (old photos, plans, excavation records, dated samples): solid line drawing, with a sources button.</li>
+<li><strong>Guessed</strong>: faint dotted outline, with the reason given.</li>
+</ul>
+<p>Ruins are the anchor. Today is the best-known state. Moving back adds stones that the records say were removed. Nothing is invented going forward.</p>
+<p><strong>Stonehenge first.</strong> English Heritage dates the stone settings to about 2500 BC, after an earlier earthwork. There are dated events too. A trilithon (two uprights and a lintel) fell in 1797 and an upright fell in 1900. Stones were re-erected or straightened in 1901, 1919 to 1920, 1958 to 1959, and 1964. Some of those records are incomplete.</p>
+<p><strong>Machu Picchu.</strong> Dated burials show use from about AD 1420 to 1530, two decades earlier than the documents suggest. The layout for that span counts as documented. Roofs and fittings are guessed.</p>
+<p><strong>Sacsayhuamán has the weakest evidence.</strong> Sources agree that building began in the mid-1400s and that after the 1536 siege the Spanish quarried it for colonial Cusco. It was excavated in 1934. The surviving terraces are seen. The tower bases become documented once the excavation plans are found. The upper walls must be guessed.</p>
+<h2>5. Automation (the original proposal)</h2>
+<p>Claude Code can run scheduled cloud jobs: up to 5 a day on Pro, per Anthropic's announcement, in preview. They probably also share the plan's usage; I could not confirm that. Two constraints: every push to main publishes the site, and cloud jobs cannot see the sharp photos.</p>
+<p>Worth having:</p>
+<ol>
+<li><strong>Number check, on every push.</strong> Confirm that the figures on the pages match the data files and that links work. A plain script does this, so it costs no Claude usage.</li>
+<li><strong>Trace one wall, twice a week.</strong> Take the next photo from a pre-drawn random list and open a pull request with the overlay for review. It may touch only <code>data/traces.json</code>, a new folder in <code>docs/drawings/</code>, and a log file.</li>
+<li><strong>Blind re-mark, monthly.</strong> Re-mark one traced wall and record the agreement scores.</li>
+<li><strong>Catalogue refresh, monthly.</strong> Look for new photos only, touching only <code>data/catalog.json</code>.</li>
+</ol>
+<p>Guardrails:</p>
+<ul>
+<li>Jobs only open pull requests. They never push to main or edit page text.</li>
+<li>Start at three runs a week in total.</li>
+<li>Each job stops if a pause file exists, and writes one line to a log.</li>
+<li>Switching a job off in the scheduled-task settings is the master stop.</li>
+</ul>
+<h2>6. Order of work</h2>
+<p><strong>Phase 0: Fix known errors.</strong> Done when:</p>
+<ul>
+<li>the Cusco overlap is checked and fixed;</li>
+<li>the small-stone rule works on close-ups;</li>
+<li>the Didyma marks are re-checked;</li>
+<li>forced zero heights are reported;</li>
+<li>the walk stops mirroring walls, or says so;</li>
+<li>every site image comes from a tool.</li>
+</ul>
+<p><strong>Phase 1: Measure marking error.</strong> Done when three walls are re-marked, the scores are saved, and the pages show error bars. <em>Owner: mark one wall.</em></p>
+<p><strong>Phase 2: Random sample, perspective and scale.</strong> Done when:</p>
+<ul>
+<li>60 photos have been drawn by lot, with rejections logged;</li>
+<li>five walls are flattened and three have a scale;</li>
+<li>the Aswan spacing comes out within 10% of 29.9 cm.</li>
+</ul>
+<p><strong>Phase 3: Re-run the tests.</strong> Done when predictions are committed before running, and every strand has a result, even a "no".</p>
+<p><strong>Phase 4: 3D upgrade.</strong> Done when load time and smoothness are recorded on a real tablet, and one wall exists as a splat or photogrammetry model. <em>Owner: test on the tablet; decide on renting a graphics card.</em></p>
+<p><strong>Phase 5: Time slider.</strong> Done when Stonehenge has at least five dated, labelled, sourced states. Sacsayhuamán and Machu Picchu follow. <em>Owner: decide the guide's role at Stonehenge.</em></p>
+<p><strong>Phase 6: Automation and domain.</strong> Done when the owner approves the jobs and the pause file is tested. <em>Owner: approve the jobs; buy a domain if wanted.</em></p>
+<h2>7. Questions for the owner</h2>
+<ol>
+<li>Will the site stay strictly non-commercial? That decides which existing scans can be used.</li>
+<li>Could you mark one wall yourself, and test the walk on your tablet?</li>
+<li>Is renting a graphics card for a few hours acceptable?</li>
+<li>Should the time slider start with Stonehenge (best evidence) or Sacsayhuamán (your main interest)? Should Wayra guide at Stonehenge?</li>
+<li>Are scheduled jobs that only open pull requests, about three a week, acceptable?</li>
+</ol>
+<h2>8. Sources</h2>
+<p>Checked for this plan:</p>
+<ul>
+<li>Burger and others, "New AMS dates for Machu Picchu", <em>Antiquity</em> 2021: <a href="https://doi.org/10.15184/aqy.2021.99">doi.org/10.15184/aqy.2021.99</a> ; <a href="https://archaeology.org/news/2021/08/05/210805-machu-picchu-date/">archaeology.org/news/2021/08/05/210805-machu-picchu-date/</a></li>
+<li>English Heritage: <a href="https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/">english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/</a> ; <a href="https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/">english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/</a> ; <a href="https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/">english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/</a></li>
+<li>Historic England: <a href="https://historicengland.org.uk/research/results/reports/7994/RestoringStonehenge1881-1939">historicengland.org.uk/research/results/reports/7994/RestoringStonehenge1881-1939</a> ; <a href="https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScan_ArchaeologicalAnalysis">historicengland.org.uk/research/results/reports/6075/StonehengeLaserScan_ArchaeologicalAnalysis</a> ; scan size: <a href="https://physicstoday.aip.org/news/laser-scan-reveals-surface-details-of-stonehenge">physicstoday.aip.org/news/laser-scan-reveals-surface-details-of-stonehenge</a></li>
+<li>Sacsayhuamán: <a href="https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n">en.wikipedia.org/wiki/Sacsayhuam%C3%A1n</a> ; <a href="https://www.worldhistory.org/Sacsayhuaman/">worldhistory.org/Sacsayhuaman/</a> ; <a href="https://www.frommers.com/destinations/cusco/things-to-do/exploring-the-ruins/">frommers.com/destinations/cusco/things-to-do/exploring-the-ruins/</a></li>
+<li>Open Heritage 3D and CyArk: <a href="https://openheritage3d.org/faq">openheritage3d.org/faq</a> ; <a href="https://openheritage3d.org/data">openheritage3d.org/data</a> ; <a href="https://cyark.org/data-use-policy">cyark.org/data-use-policy</a></li>
+<li>Sacsayhuamán scans and photos: <a href="https://fgribreau.com/en/research/3d-scans.html">fgribreau.com/en/research/3d-scans.html</a> ; <a href="https://gmv.cast.uark.edu/?p=1521">gmv.cast.uark.edu/?p=1521</a> ; <a href="https://3d.si.edu/object/3d/saqsaywaman-wall-segment:d4f0afeb-98ee-4f86-9218-8f47339ce576">3d.si.edu/object/3d/saqsaywaman-wall-segment:d4f0afeb-98ee-4f86-9218-8f47339ce576</a></li>
+<li>Historic England on Sketchfab: <a href="https://sketchfab.com/historicengland">sketchfab.com/historicengland</a></li>
+<li>Brush: <a href="https://github.com/ArthurBrussee/brush">github.com/ArthurBrussee/brush</a> ; Spark: <a href="https://sparkjs.dev/">sparkjs.dev/</a> and <a href="https://github.com/sparkjsdev/spark">github.com/sparkjsdev/spark</a></li>
+<li>Meshroom: <a href="https://meshroom-manual.readthedocs.io/en/latest/faq/needs-cuda/needs-cuda.html">meshroom-manual.readthedocs.io/en/latest/faq/needs-cuda/needs-cuda.html</a> ; <a href="https://github.com/alicevision/meshroom/wiki/Draft-Meshing">github.com/alicevision/meshroom/wiki/Draft-Meshing</a></li>
+<li>COLMAP: <a href="https://colmap.github.io/faq.html">colmap.github.io/faq.html</a> ; <a href="https://groups.google.com/g/colmap/c/fqvNYnglhx0">groups.google.com/g/colmap/c/fqvNYnglhx0</a></li>
+<li>Segment Anything 2.1 tiny: <a href="https://mixpeek.com/models/sam2-1-hiera-tiny">mixpeek.com/models/sam2-1-hiera-tiny</a></li>
+<li>Cloudflare: <a href="https://developers.cloudflare.com/workers/platform/limits/">developers.cloudflare.com/workers/platform/limits/</a> ; <a href="https://developers.cloudflare.com/changelog/2025-09-02-increased-static-asset-limits/">developers.cloudflare.com/changelog/2025-09-02-increased-static-asset-limits/</a> ; <a href="https://developers.cloudflare.com/r2/pricing/">developers.cloudflare.com/r2/pricing/</a></li>
+<li>Claude Code scheduled tasks: <a href="https://claude.com/blog/introducing-routines-in-claude-code">claude.com/blog/introducing-routines-in-claude-code</a> ; <a href="https://code.claude.com/docs/en/routines">code.claude.com/docs/en/routines</a> ; <a href="https://code.claude.com/docs/en/web-scheduled-tasks">code.claude.com/docs/en/web-scheduled-tasks</a></li>
+<li>Engelbach, <em>The Aswân Obelisk</em>, 1922: <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">gutenberg.org/files/59320/59320-h/59320-h.htm</a></li>
+<li>Longyou Caves: <a href="https://en.wikipedia.org/wiki/Longyou_Caves">en.wikipedia.org/wiki/Longyou_Caves</a></li>
+<li>Didyma unfinished: <a href="https://penelope.uchicago.edu/encyclopaedia_romana/greece/paganism/didyma.html">penelope.uchicago.edu/encyclopaedia_romana/greece/paganism/didyma.html</a> ; Coulton, "Lifting in Early Greek Architecture", 1974: <a href="https://www.cambridge.org/core/journals/journal-of-hellenic-studies/article/lifting-in-early-greek-architecture/83AECC23A4CFF572B9B01B204832F222">cambridge.org/core/journals/journal-of-hellenic-studies/article/lifting-in-early-greek-architecture/83AECC23A4CFF572B9B01B204832F222</a></li>
+<li>Segesta unfinished: <a href="https://livius.org/articles/place/segesta/segesta-temple">livius.org/articles/place/segesta/segesta-temple</a> ; <a href="https://dome.mit.edu/handle/1721.3/110506">dome.mit.edu/handle/1721.3/110506</a></li>
+<li>Gebel el-Arak knife: <a href="https://en.wikipedia.org/wiki/Gebel_el-Arak_Knife">en.wikipedia.org/wiki/Gebel_el-Arak_Knife</a></li>
+</ul>
+<p>Could not check: Protzen, "Inca Quarrying and Stonecutting", 1985 (<a href="https://drmsh.com/PaleoBabble/Inca%20Quarrying%20and%20Stonecutting.pdf">drmsh.com/PaleoBabble/Inca%20Quarrying%20and%20Stonecutting.pdf</a>, a scan with no readable text); Engelbach's 5 mm an hour in his own words; the Stonehenge scan licence; Segment Anything's speed on a CPU; Brush on built-in laptop graphics.</p></div></section>
+</body></html>

@@ -1,4 +1,4 @@
-"""Build docs/index.html from tools/page.html and the data: python tools/build_site.py"""
+"""Build the website pages in docs/ from the templates in tools/, PLAN.md, TODO.md and the data: python tools/build_site.py"""
 import html, json, re
 from pathlib import Path
 import cv2
@@ -98,6 +98,56 @@ fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls), stones=sum(len
             sun=drawing("sacsayhuaman-05-paw", sun, "The same stones coloured as a rising sun"),
             snake=drawing("sacsayhuaman-03-snake", snake, "A row of stones coloured as a snake"),
             data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r'(?<!["=>])(https?://[^\s;,<]*[^\s;,<.)])', lambda m: f'<a href="{m[1]}">{re.sub("^https?://(www[.])?", "", m[1])}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"(?<![*\w])\*([^*]+)\*(?![*\w])", r"<em>\1</em>", t)
+
+
+def markdown(path):
+    """Just enough Markdown for PLAN.md and TODO.md: headings, lists, tables, quotes and paragraphs."""
+    if not (ROOT / path).exists():
+        return "<p>Nothing here yet.</p>"
+    out, kind = [], None
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        line = re.sub(r"^\s*>\s?", "", line)
+        head, item = re.match(r"(#+) (.*)", line), re.match(r"\s*(?:([-*])|\d+\.) (.*)", line)
+        row = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else None
+        new = ("ul" if item[1] else "ol") if item else "table" if row else None
+        if kind and new != kind and not (kind != "table" and not head and line.startswith("  ") and line.strip()):
+            out.append(f"</{kind}></div>" if kind == "table" else f"</{kind}>"); kind = None
+        if head:
+            if len(head[1]) > 1:
+                out.append(f"<h{min(len(head[1]), 4)}>{inline(head[2])}</h{min(len(head[1]), 4)}>")
+        elif item or row:
+            first = kind != new
+            if first:
+                out.append('<div class="scroll"><table>' if row else f"<{new}>"); kind = new
+            if row and not all(re.fullmatch(r":?-+:?", c) for c in row):
+                tag = "th" if first else "td"
+                out.append("<tr>" + "".join(f"<{tag}>{inline(c)}</{tag}>" for c in row) + "</tr>")
+            elif item:
+                box = re.match(r"\[([ xX])\] (.*)", item[2])
+                out.append(f"<li>{'<strong>Done.</strong> ' if box and box[1] != ' ' else ''}{inline(box[2] if box else item[2])}</li>")
+        elif line.strip():
+            if kind:  # a wrapped list line
+                out[-1] = out[-1].removesuffix("</li>") + " " + inline(line.strip()) + "</li>"
+            elif out and out[-1].endswith("</p>") and not gap:
+                out[-1] = out[-1].removesuffix("</p>") + " " + inline(line.strip()) + "</p>"
+            else:
+                out.append(f"<p>{inline(line)}</p>")
+        gap = not line.strip()
+    if kind:
+        out.append(f"</{kind}></div>" if kind == "table" else f"</{kind}>")
+    return "\n".join(out)
+
+
+fill["plan"], fill["todo"] = markdown("PLAN.md"), markdown("TODO.md")
+
+
 def build(template, name):
     page = (ROOT / "tools" / template).read_text(encoding="utf-8")
     page = re.sub(r"\{\{credit:(\d+)\}\}", lambda m: credit(m[1]), page)
@@ -106,7 +156,7 @@ def build(template, name):
     (DOCS / name).write_text(page, encoding="utf-8")
 
 
-for template, name in (("nubs.html", "nubs.html"), ("imagery.html", "imagery.html"), ("sites.html", "sites.html"), ("page.html", "index.html")):
+for template, name in (("nubs.html", "nubs.html"), ("imagery.html", "imagery.html"), ("sites.html", "sites.html"), ("sources.html", "sources.html"), ("plan.html", "plan.html"), ("page.html", "index.html")):
     build(template, name)
 (DOCS / ".nojekyll").write_text("")
 

@@ -8,7 +8,7 @@ Written on 24 December 2026 by Claude, after reading the code, the data, the pag
 > - The 3D walk no longer mirrors its walls, and says that some are repeated.
 > - Protzen's paper was readable through another tool. It does describe wedge-shaped keystones at Sacsayhuamán, on pages 180 to 182.
 > - A first Stonehenge time slider and a page of dated whole-site pictures are built.
-> - One scheduled job is set up. See `tools/jobs/`.
+> - Two scheduled jobs are set up: a weekly review and a worker every three hours. See `tools/jobs/`.
 
 ## 1. The short version
 
@@ -101,7 +101,7 @@ Ruins are the anchor. Today is the best-known state. Moving back adds stones tha
 
 **Sacsayhuamán has the weakest evidence.** Sources agree that building began in the mid-1400s and that after the 1536 siege the Spanish quarried it for colonial Cusco. It was excavated in 1934. The surviving terraces are seen. The tower bases become documented once the excavation plans are found. The upper walls must be guessed.
 
-## 5. Automation (proposed only; nothing set up)
+## 5. Automation (the original proposal)
 
 Claude Code can run scheduled cloud jobs: up to 5 a day on Pro, per Anthropic's announcement, in preview. They probably also share the plan's usage; I could not confirm that. Two constraints: every push to main publishes the site, and cloud jobs cannot see the sharp photos.
 

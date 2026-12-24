@@ -1,10 +1,18 @@
-# The scheduled job
+# The scheduled jobs
 
-Once a week Windows Task Scheduler runs `run.ps1`. It asks Claude Code to fix one small open item from `PLAN.md` in a separate copy of the repo, then opens a pull request. It never merges, and never pushes to `main`.
+Windows Task Scheduler runs two Claude Code jobs on the owner's computer.
 
-- **Pause it:** create an empty file called `PAUSE` in `%USERPROFILE%\.stone-wall-job`. Delete the file to start again.
-- **Turn it off:** disable "Stone walls weekly job" in Task Scheduler.
-- **See what it did:** `log.txt` in the same folder, one line per run.
-- **Limits:** one run a week, 25 minutes at most, and it waits if an earlier pull request is still open.
+| Job | When | Model | What it does |
+|---|---|---|---|
+| Stone walls weekly review | Sundays, 10:20 AM | Opus | Reviews the whole project, then updates `PLAN.md` and `TODO.md` |
+| Stone walls worker | Every 3 hours | Sonnet | Does the next item in `TODO.md` |
 
-Claude can only read, search and edit files in that copy. The script, not Claude, does the Git work.
+Both add to one open pull request. Nothing reaches `main` or the website until a person merges it. After that, the next run starts a new one.
+
+- **Pause both:** create an empty file called `PAUSE` in `%USERPROFILE%\.stone-wall-job`. Delete it to start again.
+- **Turn one off:** disable it in Task Scheduler.
+- **See what they did:** `log.txt` in the same folder has one line per run.
+- **Refuse an item:** delete it from `TODO.md` on `main`, then close the pull request.
+- **Limits:** one job at a time, 60 minutes for the review and 25 for the worker. The worker doesn't call Claude when its list is empty.
+
+Claude can read and change files in a separate copy of the repo, and search the web. It has no shell and can't use Git; the script does that part.
