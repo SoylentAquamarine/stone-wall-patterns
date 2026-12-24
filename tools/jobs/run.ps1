@@ -37,9 +37,10 @@ if ($Job -eq 'work') {
 }
 
 # Claude can read and change files in this copy and search the web. No shell, no Git, nothing outside the copy.
-$out = Join-Path $base "last-$Job.json"
+$out = Join-Path $base "last-$Job.json"; $brief = Join-Path $base "brief-$Job.md"
+Copy-Item (Join-Path $PSScriptRoot "$Job.md") $brief -Force   # a copy, so the original isn't locked while Claude runs
 $a = "-p --model $($set.model) --effort $($set.effort) --permission-mode dontAsk --setting-sources project --strict-mcp-config --tools `"Read,Grep,Glob,Edit,Write,WebSearch,WebFetch`" --allowedTools `"Edit(./**),Write(./**),WebSearch,WebFetch`" --output-format json"
-$p = Start-Process (Join-Path $env:USERPROFILE '.local\bin\claude.exe') -ArgumentList $a -WorkingDirectory $copy -RedirectStandardInput (Join-Path $PSScriptRoot "$Job.md") -RedirectStandardOutput $out -RedirectStandardError (Join-Path $base "last-$Job-error.txt") -NoNewWindow -PassThru
+$p = Start-Process (Join-Path $env:USERPROFILE '.local\bin\claude.exe') -ArgumentList $a -WorkingDirectory $copy -RedirectStandardInput $brief -RedirectStandardOutput $out -RedirectStandardError (Join-Path $base "last-$Job-error.txt") -NoNewWindow -PassThru
 $null = $p.Handle
 if (-not $p.WaitForExit($set.minutes * 60000)) { Stop-Process -Id $p.Id -Force; Log "stopped: took more than $($set.minutes) minutes"; exit 1 }
 $r = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
