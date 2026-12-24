@@ -39,24 +39,25 @@ First findings, all from small samples:
 
 ## Run it
 
-You need Python 3 with `opencv-python` and `numpy`. The site models and plans also need `scipy` and `matplotlib`, and the Stonehenge plan needs Node.
+You can read the [saved measurements](data/stones.csv) and [nub comparison](data/nub_sites.json) in a fresh copy. The table lists which tools can use files already included. Run the commands from the project folder with Python 3.
 
-```
-python tools/collect.py catalog       # look for new photos (slow on purpose)
-python tools/collect.py download ID   # fetch one by its catalogue number
-python tools/trace.py                 # make the drawings
-python tools/analyze.py               # measure them
-python tools/nub_code.py              # run the nub tests
-python tools/nub_sites.py             # compare nubs between sites
-python tools/overlaps.py              # link stones seen in two photos
-python tools/relief.py                # make the 3D textures
-python tools/site_model.py            # build the whole sites from data/maps
-python tools/site_plan.py             # draw the measured plans
-python tools/build_site.py            # rebuild the pages
-python tools/check_site.py            # look for broken links and stale numbers
-```
+| Command | Inputs in a fresh copy | Extra software |
+|---|---|---|
+| [`python tools/build_site.py`](tools/build_site.py) | Templates, saved data and drawings, and reduced photos listed in the catalogue. It also rewrites the photo credits. | `opencv-python`, `numpy` |
+| [`python tools/check_site.py`](tools/check_site.py) | Saved pages, data and assets. | |
+| [`python tools/analyze.py`](tools/analyze.py) | Saved `stones.json` files. | |
+| [`python tools/nub_code.py`](tools/nub_code.py) | Marks recorded in the script. | `numpy` |
+| [`python tools/nub_sites.py`](tools/nub_sites.py) | Saved `stones.json` and `labels.png` files. | `opencv-python`, `numpy` |
+| [`python tools/overlaps.py`](tools/overlaps.py) | Saved drawings’ `photo.jpg` and `stones.json` files. | `opencv-python`, `numpy` |
+| [`python tools/site_model.py`](tools/site_model.py) | Saved maps and land heights in `data/maps/`. | `opencv-python`, `numpy`, [SciPy](https://docs.scipy.org/doc/scipy/reference/sparse.linalg.html) |
+| [`python tools/site_plan.py`](tools/site_plan.py) | Saved visit models in `docs/visit/data/` and the Stonehenge layout in `docs/time/stones.js`. | `matplotlib`, `numpy`, `scipy`, Node for the Stonehenge plan |
+| [`python tools/trace.py`](tools/trace.py) | The nine views without a `width` setting use the reduced catalogue photos. The five views with `width` need the missing high-resolution photos listed below. Pass a wall name to trace just that view. | `opencv-python`, `numpy` |
+| [`python tools/relief.py`](tools/relief.py) | The stone labels and trace settings are saved. Each of the 12 walk walls also needs its high-resolution photo. | `opencv-python`, `numpy` |
+| [`python tools/collect.py catalog` or `python tools/collect.py download ID`](tools/collect.py) | Both use Wikimedia Commons. The download command uses the catalogue and saves reduced photos. | Internet access |
 
-To add a wall, download its photo, add an entry to `data/traces.json`, name it in `tools/build_site.py`, then run the commands from `trace.py` down. Walls with a `width` setting, and the 3D textures, need a sharp copy of the photo in `photos/hires/` (not stored here).
+The five high-resolution tracing inputs are `62992333.jpg`, `55246633.jpg`, `6185257.jpg`, `98568279.jpg` and `94979655.jpg`. Relief needs the first four, plus `542355.jpg`, `34893411.jpg`, `32905727.jpg`, `132830980.jpg`, `30583225.jpg`, `8906113.jpg`, `8900454.jpg` and `2096661.jpg`. Both tools look for these files in `photos/hires/`, which is [excluded from the repository](.gitignore). The [trace settings](data/traces.json) give the photo number for each wall.
+
+The ignore list also includes the old `labels.npy` files. The nub comparison and relief tools now read `labels.png` from `docs/drawings/`.
 
 ## Limits
 
