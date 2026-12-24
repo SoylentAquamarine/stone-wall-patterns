@@ -1,5 +1,7 @@
 // Stonehenge, stone by stone. Positions are read from the plan in the 1911 Encyclopaedia Britannica
 // (Commons 130078965), which marks what stood and what lay fallen on 30 December 1900.
+// Not every position is read from the plan: the outer circle uses regular spacing, and some
+// placements (such as the far trilithons) are mirrored across the axis by symmetry.
 // Plan pixels: 28.87 per metre, circle centre at (568, 520), north up. Scene: x = east, z = south.
 const S = 28.87, CX = 568, CY = 520, AX = 50.3 * Math.PI / 180;           // axis, degrees east of north
 export const at = (x, y) => [(x - CX) / S, (y - CY) / S];
@@ -16,7 +18,7 @@ export const TIMES = [
     es: '¡Aquí empieza todo! Una zanja, un banco de tiza blanca y cincuenta y seis hoyos. ¡Todavía no hay piedras gigantes!' },
   { y: -2500, big: 'About 2500 BC', head: 'The great stones go up', know: 'guessed',
     text: 'Builders raised the huge sarsen stones: an inner horseshoe of five trilithons and an outer circle joined by lintels. Smaller bluestones stood in a double arc between them.',
-    guess: 'Stones we still have are placed where they stand. Missing ones are filled in, and nobody has proved the outer circle was ever complete. The exact bluestone layout is a guess.',
+    guess: 'Some positions follow the 1911 plan. The outer circle is drawn with regular spacing, and some stones are placed by symmetry. Missing ones are filled in, and nobody has proved the outer circle was ever complete. The bluestone layout is a guess.',
     en: "Look at that! Thirty stones in a circle, and five giant doorways. Well, if they ever finished the circle. People still argue about it!",
     es: '¡Miren qué maravilla! Treinta piedras en círculo y cinco puertas gigantes. Bueno, si es que terminaron el círculo. ¡Eso todavía se discute!' },
   { y: -2200, big: 'About 2200 BC', head: 'The bluestones are moved', know: 'guessed',

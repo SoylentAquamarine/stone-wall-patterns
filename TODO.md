@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Correct the Stonehenge model claim.** In `tools/page.html`, `docs/time/index.html`, `docs/time/stones.js` and the Stonehenge card in `docs/visit/places.js`, explain that some positions follow a plan, the outer circle uses regular spacing and some placements use symmetry. In `docs/time/index.html` name the highlight “Show added stones”. Done when no text promises exact placement or highlighting every guess and no geometry changes.
 - [ ] **Correct the sources page.** In `tools/sources.html` and `README.md` replace the claim that anyone can rerun every result. Distinguish reading saved measurements and rebuilding pages from tracing five high-resolution views, comparing nub sites and generating relief. Name the missing `photos/hires/` inputs and ignored `labels.npy`, and SciPy for `tools/site_model.py`. Done when a fresh-copy reader can tell which commands have their inputs.
 - [ ] **Return the Greek nub wording.** In `tools/nubs.html`, `README.md` and the English and Spanish Didyma stop in `docs/walk/main.js`, limit “one” to each block with a clear mark in these photos. Preserve heights 0.43 and 0.48 and the five across values spanning 0.28–0.56. Correct the Didyma alt text and label the centred diagram schematic in adjacent text. Done when no caption, guide or summary implies every block carries a central nub.
 - [ ] **Correct the previous review’s Aswan reading.** In `tools/page.html`, `tools/sources.html` and `README.md` use [Engelbach §§12–14](https://gutenberg.org/files/59320/59320-h/59320-h.htm). The 29.9 cm average separates vertical red lines. His depth suggestion concerns irregular red and black lines. Two feet per worker was a proposal. Done when the two sets are distinct, spacing is separate from width and the roughly 5 mm in one hour is his hand trial.
@@ -62,8 +61,11 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
+
 ## Done
 
+- [x] **Correct the Stonehenge model claim.** Home page, time page, `stones.js` and the visit card now say some positions follow the 1900 plan, the outer circle is evenly spaced and some stones use symmetry. The button reads “Show added stones”. No geometry changed (Claude, 2026-12-24).
 - [x] Same stones, two photos: `tools/overlaps.py` links 36 stones in the two Cusco views and 20 in the two Sacsayhuamán views, so 438 outlines are at most 382 different stones. The home page counts each once and shows how often our measurements agree (Claude, 2026-12-24).
 - [x] Stone labels are now stored as `docs/drawings/*/labels.png`, so the nub comparison can be rebuilt from a fresh copy (Claude, 2026-12-24).
 - [x] Didyma's walk textures redone: uncertain marks are rings and are no longer raised (Claude, 2026-12-24).
