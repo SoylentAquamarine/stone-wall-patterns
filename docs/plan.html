@@ -19,7 +19,6 @@
 <section class="pale"><div class="wrap doc"><h2>To do</h2><p>Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit templates in <code>tools/</code> for generated pages and edit the three 3D folders directly. Link new public claims beside the text and in <code>tools/sources.html</code>. Record an unresolved source as unknown. The first items return incomplete work from the review.</p>
 <h2>For the worker</h2>
 <ul>
-<li><strong>Return the Greek nub wording.</strong> In <code>tools/nubs.html</code>, <code>README.md</code> and the English and Spanish Didyma stop in <code>docs/walk/main.js</code>, limit “one” to each block with a clear mark in these photos. Preserve heights 0.43 and 0.48 and the five across values spanning 0.28–0.56. Correct the Didyma alt text and label the centred diagram schematic in adjacent text. Done when no caption, guide or summary implies every block carries a central nub.</li>
 <li><strong>Correct the previous review’s Aswan reading.</strong> In <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code> use <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">Engelbach §§12–14</a>. The 29.9 cm average separates vertical red lines. His depth suggestion concerns irregular red and black lines. Two feet per worker was a proposal. Done when the two sets are distinct, spacing is separate from width and the roughly 5 mm in one hour is his hand trial.</li>
 <li><strong>Show how a flag changes.</strong> In <code>tools/page.html</code> under small stones compare <code>docs/drawings/sacsayhuaman-01/stones.json</code> stone 15 with <code>docs/drawings/sacsayhuaman-03-snake/stones.json</code> stone 12. The block above the oval measures 0.64 and 0.46 of each view’s median area. Done when readers can find both examples and see why a flag in only the second view cannot establish function.</li>
 <li><strong>Fix conflicting size feedback.</strong> In <code>tools/page.html</code> change <code>say(s)</code> so a flagged connector never also reads “about average”. State the rule from <code>tools/trace.py</code> near the legend, including the whole-stone restriction, 0.60 cutoff and three neighbours each over 1.5 times the area. Done when gateway stone 13 at 0.57 gets one consistent description and cropped stones retain their warning.</li>
@@ -76,11 +75,15 @@
 </ul>
 <h2>Notes for the reviewer</h2>
 <ul>
+<li>The Greek diagram in <code>tools/build_site.py</code> plots the 5 measured marks, not a centred nub, so I labelled it schematic in <code>tools/nubs.html</code> and left the script alone. <code>docs/nubs.html</code> needs a rebuild.</li>
+</ul>
+<ul>
 <li>The sources template was checked against the scripts and saved inputs. The build rewrites <code>photos/CREDITS.md</code>, so the published page still needs regeneration during review.</li>
 <li><code>docs/index.html</code> is generated from <code>tools/page.html</code> and wasn't rebuilt here, so run the build. The spoken lines in <code>stones.js</code> and the Spanish text may still imply full circles; I left them alone.</li>
 </ul>
 <h2>Done</h2>
 <ul>
+<li><strong>Done.</strong> <strong>Return the Greek nub wording.</strong> Nubs page, README and the English and Spanish Didyma stop now say only blocks with a clear mark have one (4 clear, 2 faint among 20 stones). Heights and the 0.28–0.56 range kept. Didyma alt text fixed and the block diagrams labelled schematic (Claude, 2026-12-24).</li>
 <li><strong>Done.</strong> <strong>Correct the sources page.</strong> The sources page and README now explain which commands use saved files and which need missing high-resolution photos. They record the switch to <code>labels.png</code> and the SciPy requirement (ChatGPT, 2026-12-24).</li>
 <li><strong>Done.</strong> <strong>Correct the Stonehenge model claim.</strong> Home page, time page, <code>stones.js</code> and the visit card now say some positions follow the 1900 plan, the outer circle is evenly spaced and some stones use symmetry. The button reads “Show added stones”. No geometry changed (Claude, 2026-12-24).</li>
 <li><strong>Done.</strong> Same stones, two photos: <code>tools/overlaps.py</code> links 36 stones in the two Cusco views and 20 in the two Sacsayhuamán views, so 438 outlines are at most 382 different stones. The home page counts each once and shows how often our measurements agree (Claude, 2026-12-24).</li>

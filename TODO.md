@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Return the Greek nub wording.** In `tools/nubs.html`, `README.md` and the English and Spanish Didyma stop in `docs/walk/main.js`, limit “one” to each block with a clear mark in these photos. Preserve heights 0.43 and 0.48 and the five across values spanning 0.28–0.56. Correct the Didyma alt text and label the centred diagram schematic in adjacent text. Done when no caption, guide or summary implies every block carries a central nub.
 - [ ] **Correct the previous review’s Aswan reading.** In `tools/page.html`, `tools/sources.html` and `README.md` use [Engelbach §§12–14](https://gutenberg.org/files/59320/59320-h/59320-h.htm). The 29.9 cm average separates vertical red lines. His depth suggestion concerns irregular red and black lines. Two feet per worker was a proposal. Done when the two sets are distinct, spacing is separate from width and the roughly 5 mm in one hour is his hand trial.
 - [ ] **Show how a flag changes.** In `tools/page.html` under small stones compare `docs/drawings/sacsayhuaman-01/stones.json` stone 15 with `docs/drawings/sacsayhuaman-03-snake/stones.json` stone 12. The block above the oval measures 0.64 and 0.46 of each view’s median area. Done when readers can find both examples and see why a flag in only the second view cannot establish function.
 - [ ] **Fix conflicting size feedback.** In `tools/page.html` change `say(s)` so a flagged connector never also reads “about average”. State the rule from `tools/trace.py` near the legend, including the whole-stone restriction, 0.60 cutoff and three neighbours each over 1.5 times the area. Done when gateway stone 13 at 0.57 gets one consistent description and cropped stones retain their warning.
@@ -60,11 +59,14 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- The Greek diagram in `tools/build_site.py` plots the 5 measured marks, not a centred nub, so I labelled it schematic in `tools/nubs.html` and left the script alone. `docs/nubs.html` needs a rebuild.
+
 - The sources template was checked against the scripts and saved inputs. The build rewrites `photos/CREDITS.md`, so the published page still needs regeneration during review.
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
 
+- [x] **Return the Greek nub wording.** Nubs page, README and the English and Spanish Didyma stop now say only blocks with a clear mark have one (4 clear, 2 faint among 20 stones). Heights and the 0.28–0.56 range kept. Didyma alt text fixed and the block diagrams labelled schematic (Claude, 2026-12-24).
 - [x] **Correct the sources page.** The sources page and README now explain which commands use saved files and which need missing high-resolution photos. They record the switch to `labels.png` and the SciPy requirement (ChatGPT, 2026-12-24).
 - [x] **Correct the Stonehenge model claim.** Home page, time page, `stones.js` and the visit card now say some positions follow the 1900 plan, the outer circle is evenly spaced and some stones use symmetry. The button reads “Show added stones”. No geometry changed (Claude, 2026-12-24).
 - [x] Same stones, two photos: `tools/overlaps.py` links 36 stones in the two Cusco views and 20 in the two Sacsayhuamán views, so 438 outlines are at most 382 different stones. The home page counts each once and shows how often our measurements agree (Claude, 2026-12-24).
