@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stonehenge through time</title>
+<meta name="description" content="Stand inside Stonehenge in 3D and slide through 5,000 years, from an empty ditch to today's ruin.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#20302a;color:#fff;font:500 1rem/1.42 "Familjen Grotesk",system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}[hidden]{display:none!important}
+button,summary,.back{font:inherit;color:#fff;background:rgba(20,29,30,.78);border:1.5px solid rgba(255,255,255,.4);padding:.45rem .9rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,summary:hover,.back:hover{background:#1d2a2c}button[aria-pressed=true]{background:#fff;color:#1d2932}:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
+#start{position:fixed;inset:0;display:grid;align-content:end;padding:clamp(1.2rem,5vw,4rem);background:linear-gradient(transparent 15%,rgba(14,22,20,.88));pointer-events:none}#start>*{pointer-events:auto}
+h1{font-size:clamp(2.6rem,8.5vw,6.2rem);line-height:.92;letter-spacing:-.04em;margin:0 0 1rem;max-width:12ch}#start p{max-width:54ch;margin:0 0 1.2rem;font-size:1.12rem}
+#go,#play{background:#b0481f;border-color:#b0481f;font-weight:700}#go{font-size:1.1rem}#go:hover,#play:hover{background:#963a16}.row{display:flex;flex-wrap:wrap;gap:.5rem}
+#top{position:fixed;left:0;right:0;top:0;padding:max(.7rem,env(safe-area-inset-top)) .8rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;pointer-events:none}#top>*{pointer-events:auto}
+details{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}#panel{position:absolute;right:0;top:calc(100% + .4rem);width:15rem;background:rgba(20,29,30,.95);padding:.5rem;display:grid}
+#panel button,#panel .back{width:100%;border-color:transparent;background:transparent}#panel button:hover,#panel .back:hover{background:rgba(255,255,255,.12)}#views{display:grid;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:.3rem}
+#card{position:fixed;left:.8rem;top:max(.8rem,env(safe-area-inset-top));width:min(23rem,calc(100vw - 1.6rem));background:rgba(14,21,20,.8);padding:.8rem 1rem;max-height:calc(100vh - 11rem);overflow:auto}
+#year{font-size:1.75rem;font-weight:700;line-height:1.05;letter-spacing:-.02em}#headline{font-size:1.08rem;margin:.2rem 0 .5rem}#text,#guess{margin:0 0 .5rem;font-size:.98rem}#guess{color:#a9d4f5}#es{margin:.3rem 0 .5rem;color:#ffd9b8}
+#know{display:inline-block;font-size:.9rem;padding:.1rem .5rem;margin-bottom:.5rem;color:#13201c;background:#d9e6d2}#know.documented{background:#f2dfb1}#know.guessed{background:#bcdcf5}
+#card.small #text,#card.small #guess,#card.small #es{display:none}#info{min-height:36px;padding:.2rem .7rem;font-size:.92rem;display:none}
+#bottom{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem max(.8rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(12,19,18,.88) 45%)}
+#bar{display:flex;gap:1rem;align-items:center}#rail{flex:1;min-width:0}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#e0713a;cursor:pointer}
+#ticks{display:flex;justify-content:space-between;margin:-6px -.4rem 0}#ticks button{border:0;background:transparent;padding:0 .35rem;min-height:30px;font-size:.92rem;color:#dfe8e4}#ticks button[aria-current=true]{color:#ffb27a;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+#pad{position:fixed;left:1rem;bottom:8.6rem;width:112px;height:112px;border:2px solid rgba(255,255,255,.55);background:rgba(20,29,30,.35);touch-action:none;clip-path:polygon(18% 4%,80% 0,100% 40%,86% 96%,24% 100%,0 52%)}#knob{position:absolute;inset:31px;background:rgba(255,255,255,.75);clip-path:polygon(20% 0,85% 8%,100% 60%,70% 100%,10% 90%,0 40%)}
+@media(max-width:820px){#card{top:auto;bottom:auto;margin-top:3.6rem}}@media(max-width:560px){#card{margin-top:6.8rem}}@media(max-width:820px){#info{display:inline-flex}#ticks button{font-size:.74rem;padding:0 .1rem}#bar{flex-direction:column-reverse;align-items:stretch;gap:.2rem}#play{justify-content:center}#top{justify-content:flex-start}#card.small{padding:.6rem .9rem}}
+#fail{position:fixed;inset:0;display:grid;place-content:center;padding:2rem;background:#1d2932;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of Stonehenge"></canvas>
+<div id="start"><h1>Stonehenge through time</h1>
+  <p>Stand among the stones and slide through 5,000 years. Every stone that survives is placed from a surveyed plan. Missing ones are filled in, and you can see which.</p>
+  <div class="row"><button id="go" disabled>Raising the stones</button><a class="back" href="../">Back to the project</a></div></div>
+<div id="hud" hidden>
+  <div id="top"><button id="draw" aria-pressed="false">Show line drawing</button><button id="mark" aria-pressed="false">Show what's guessed</button>
+    <details id="menu"><summary>Move and more</summary><div id="panel"><div id="views"></div><button id="sound" aria-pressed="true">Voice on</button><a class="back" href="../sites.html">Real photos through time</a><a class="back" href="../">Back to the project</a><small style="padding:.4rem .9rem">Drag to look. Walk with W, A, S, D, or the pad on a touch screen.</small></div></details></div>
+  <div id="card" class="small"><div id="year"></div><div id="headline"></div><div id="know"></div><p id="text"></p><p id="guess"></p><p id="es" lang="es"></p><button id="info">Read more</button></div>
+  <div id="bottom"><div id="bar"><button id="play">Play through time</button><div id="rail"><input id="slide" type="range" min="0" step="1" aria-label="Choose a date"><div id="ticks"></div></div></div></div>
+  <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div>
+</div>
+<div id="fail" hidden><p>This needs 3D graphics (WebGL 2), and this browser couldn't start them. Try a recent Chrome, Edge or Safari.</p><p><a class="back" href="../">Back to the project</a></p></div>
+<script type="module">
+if (innerWidth > 820) document.getElementById('card').classList.remove('small');
+import('./main.js').catch(e => { console.error(e); document.getElementById('fail').hidden = false; });
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ NAMES = {"sacsayhuaman-01": "Sacsayhuamán, big oval stone", "sacsayhuaman-02": 
          "sacsayhuaman-03-snake": "Sacsayhuamán, the snake", "sacsayhuaman-04-duck": "Sacsayhuamán, the duck",
          "sacsayhuaman-05-paw": "Sacsayhuamán, the paw", "cusco-01-inca-roca": "Cusco, Inca Roca palace",
          "cusco-04-coricancha": "Cusco, Coricancha", "cusco-05-long-wall": "Cusco, Inca Roca (long)", "ollantaytambo-01": "Ollantaytambo, big wall", "ollantaytambo-02-gate": "Ollantaytambo, gateway", "vinapu-01": "Easter Island, Vinapu", "delphi-01": "Greece, Delphi", "didyma-01": "Didyma, Greek temple"}
+SAME_WALL = "cusco-01-inca-roca"  # a second photo of part of cusco-05-long-wall, so never count it twice
 used = set()
 
 
@@ -71,7 +72,7 @@ for k, d in walls.items():
 rows = "".join(
     f'<tr><td>{NAMES[k]}</td><td class="n">{v["whole"]}</td><td class="n">{v["squared"]}</td><td class="n">{v["squared"] / v["whole"]:.0%}</td>'
     f'<td class="n">{v["median_sides"]:g}</td><td class="n">{v["median_neighbours"]:g}</td></tr>'
-    for k in NAMES for v in [summary[k]] if v["whole"] >= 6)
+    for k in NAMES for v in [summary[k]] if v["whole"] >= 6 and k != SAME_WALL)
 table = ('<table><tr><th>Wall</th><th class="n">Whole stones</th><th class="n">Square-cut</th><th class="n">Share</th>'
          '<th class="n">Typical sides</th><th class="n">Typical neighbours</th></tr>' + rows + "</table>")
 
@@ -86,7 +87,7 @@ pair, up = nub["pair_positions"], pno["Ollantaytambo"]["median_up"]
 blocks = (f'<div><div class="block"><span>Typical wide Inca stone</span><i style="left:{pair["left"]:.0%};bottom:{up:.0%}"></i><i style="left:{pair["right"]:.0%};bottom:{up:.0%}"></i></div></div>'
           f'<div><div class="block"><span>Typical Greek block</span><i style="left:50%;bottom:{pno["Didyma, Temple of Apollo"]["median_up"]:.0%}"></i></div></div>')
 save("segesta.jpg", crop(photo(23934157), 0, .25, 1, .85))
-fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls) + 1, stones=sum(len(d["stones"]) for d in walls.values()) + len(load("docs/drawings/delphi-03-theatre/stones.json")["stones"]), catalogue=f"{len(cat):,}", table=table,
+fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls), stones=sum(len(d["stones"]) for k, d in walls.items() if k != SAME_WALL) + len(load("docs/drawings/delphi-03-theatre/stones.json")["stones"]), catalogue=f"{len(cat):,}", table=table,
             nubstones=nub["stones"], nubclear=nub["clear"], nubbroken=nub["marks"] - nub["clear"],
             nublow=nub["height"]["within_bottom_quarter"], nubheight=nub["height"]["n"],
             nubratio=f'{nub["clear_only"]["mean_two"] / nub["clear_only"]["mean_one"]:.1f}',
@@ -105,7 +106,7 @@ def build(template, name):
     (DOCS / name).write_text(page, encoding="utf-8")
 
 
-for template, name in (("nubs.html", "nubs.html"), ("imagery.html", "imagery.html"), ("page.html", "index.html")):
+for template, name in (("nubs.html", "nubs.html"), ("imagery.html", "imagery.html"), ("sites.html", "sites.html"), ("page.html", "index.html")):
     build(template, name)
 (DOCS / ".nojekyll").write_text("")
 

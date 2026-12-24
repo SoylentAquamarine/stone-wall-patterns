@@ -104,7 +104,7 @@ async function street() {
   box(5, 7.4, len + .02, -5.65, -.1, zc, plaster);
   const C = await wall('cusco-04-coricancha', 4.1, { depth: .16 }), cw = C.userData.w;
   for (let i = 0; i < 4; i++) {
-    const g = i ? C.clone() : C; g.position.set(3.1, -.05, zc + len / 2 - cw * (i + .5)); g.rotation.y = -Math.PI / 2; g.scale.x = i % 2 ? -1 : 1; scene.add(g);
+    const g = i ? C.clone() : C; g.position.set(3.1, -.05, zc + len / 2 - cw * (i + .5)); g.rotation.y = -Math.PI / 2; scene.add(g);
   }
   const rl = cw * 4; solids.push([2.75, zc + len / 2 - rl, 14, zc + len / 2]);
   box(5, 6.9, rl, 5.65, -.1, zc + len / 2 - rl / 2, plaster);
@@ -210,7 +210,7 @@ const STOPS = [
     en: 'A person between two wild beasts! Archaeologists call it the Master of Animals. It appears in Egypt, in Iran and in the Indus Valley. Thank you for walking with me!' }
 ];
 
-await Promise.all([tier(0, seq, false), tier(1, [seq[3], seq[1], seq[0], seq[2], seq[3]], true), tier(2, [seq[1], seq[2], seq[3], seq[0], seq[1]], false),
+await Promise.all([tier(0, seq, false), tier(1, [seq[3], seq[1], seq[0], seq[2], seq[3]], false), tier(2, [seq[1], seq[2], seq[3], seq[0], seq[1]], false),
   street(), ollanta(), stand('vinapu-01', 4.1, 5.4, -134.5, -Math.PI / 2 + .35, .14), stand('didyma-01', 5.4, -5.2, -150.5, Math.PI / 2 - .4, .2),
   stand('delphi-01', 4.3, 5.6, -151.5, -Math.PI / 2 + .3, .16), ...PICS.map(slab)]);
 trees(); scene.add(grass(HI ? 60000 : 20000));

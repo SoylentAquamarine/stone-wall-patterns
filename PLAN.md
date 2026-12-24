@@ -2,6 +2,14 @@
 
 Written on 24 December 2026 by Claude, after reading the code, the data, the pages and a sample of the images. No existing file was changed.
 
+> **What has changed since this was written (24 December 2026).** The rest of this file is the review as delivered.
+> - Confirmed by image matching: the two Cusco photos show the same wall. It is now counted once.
+> - The two square marks at Didyma no longer count as clear nubs, marks that miss their outline are reported and not forced to zero, and the Vinapu page says our small-stone rule can't judge a close-up.
+> - The 3D walk no longer mirrors its walls, and says that some are repeated.
+> - Protzen's paper was readable through another tool. It does describe wedge-shaped keystones at Sacsayhuamán, on pages 180 to 182.
+> - A first Stonehenge time slider and a page of dated whole-site pictures are built.
+> - One scheduled job is set up. See `tools/jobs/`.
+
 ## 1. The short version
 
 The project has a good base: a catalogue of 3,100 openly licensed photos, 14 traced walls, a clear website and a 3D walk. But the findings are not yet solid.

@@ -21,14 +21,18 @@
     <input type="range" min="0" max="100" value="55" aria-label="Slide between the photo and the line drawing">
   </div>
   <figcaption>Sacsayhuamán, above Cusco, Peru. Drag to compare the photo with its line drawing. Photo: {{credit:542355}}</figcaption>
-  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="nubs.html">Nubs around the world</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="imagery.html">Handbags and big cats</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
+  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="time/">Stonehenge through time</a><a href="sites.html">Whole sites, then and now</a><a href="nubs.html">Nubs around the world</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="imagery.html">Handbags and big cats</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
 </header>
 
 <section class="dark" id="walk"><div class="wrap">
   <h2>Walk among the stones</h2>
   <p>We rebuilt the walls in 3D from the photos and line drawings. Stroll past Sacsayhuamán, down a Cusco street and through the gateway at Ollantaytambo with Wayra, a guide who speaks Spanish with English captions. One button turns the whole world into a line drawing.</p>
-  <a class="go" href="walk/">Start the 3D walk</a>
+  <a class="go" href="walk/">Start the 3D walk</a> <a class="go" href="time/">Stonehenge through time</a>
   <figure class="hero3d"><a href="walk/"><img src="img/walk.jpg" loading="lazy" alt="A 3D scene of the Ollantaytambo gateway with a wild-haired guide in a striped poncho"></a><figcaption>The stones come from real photos. Their depth is estimated and the setting is imagined, so this isn't a survey of the real sites.</figcaption></figure>
+  <h3 style="margin-top:3rem">Travel through time</h3>
+  <p>Stand inside Stonehenge and slide from an empty ditch in 3000 BC to today, watching stones rise, fall and get put back. Each surviving stone is placed from a surveyed plan, and you can light up everything that is guesswork.</p>
+  <figure class="hero3d"><a href="time/"><img src="img/time.jpg" loading="lazy" alt="3D Stonehenge seen from above, with its circle complete and a white chalk bank around it"></a></figure>
+  <p style="margin-top:1.2rem"><a href="sites.html">See the whole sites in real photos, ruins and all, from 1722 to now</a></p>
 </div></section>
 
 <section class="pale" id="walls"><div class="wrap">
@@ -45,7 +49,7 @@
   <h2>Square or irregular?</h2>
   <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
   <div class="scroll">{{table}}</div>
-  <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
+  <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. The comparison isn't fully fair, because some walls were outlined by hand and others by software, and that affects the count of sides. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
   <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
 </div></section>
 
@@ -55,7 +59,7 @@
   <figure><img src="drawings/vinapu-01/photo.jpg" width="1100" height="825" loading="lazy" alt="A small rectangular stone set neatly between four much larger blocks"><figcaption>One small block touching four large ones at Vinapu. Photo: {{credit:8900454}}</figcaption></figure>
   <h3>Were they keystones?</h3>
   <p>Some stones like this probably were the last ones in. The architect Jean-Pierre Protzen studied how Inca walls were put together and named specific wedge-shaped blocks at Sacsayhuamán that acted as keystones. He worked out the order from the angles of the joints, and concluded that these keystones were pushed in from the front. He also warned that his conclusions were tentative, because he had analysed only one wall.</p>
-  <div class="guess"><p>Our measure is much simpler. It flags a stone that is small for its wall and touches at least three clearly bigger neighbours. That finds candidates, not proven keystones: a small stone could also be a patch, a leveller or a later repair.</p></div>
+  <div class="guess"><p>Our measure is much simpler. It flags a stone that is small for its wall and touches at least three clearly bigger neighbours. That finds candidates, not proven keystones: a small stone could also be a patch, a leveller or a later repair. The rule needs a wide view of the wall, so it can't judge the Vinapu close-up.</p></div>
 </div></section>
 
 <section id="nubs"><div class="wrap">
@@ -126,7 +130,7 @@
   </ol>
   <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
   <h3>What to be careful about</h3>
-  <p>Outlines are good to a few pixels, not exact. The photos aren't corrected for camera angle, so far-off stones look smaller. There is no scale in most photos, so sizes compare stones within one wall only. Deciding what counts as one stone is sometimes a judgement, and nobody has checked these drawings at the site.</p>
+  <p>One AI marked every stone and nub, once. Nobody has re-marked them yet, so we don't know how large the errors are. The photos aren't corrected for camera angle, so far-off stones look smaller. There is no scale in most photos, so sizes compare stones within one wall only. Deciding what counts as one stone is sometimes a judgement, and nobody has checked these drawings at the site.</p>
 </div></section>
 
 <section id="credits"><div class="wrap">

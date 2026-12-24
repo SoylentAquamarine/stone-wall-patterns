@@ -10,8 +10,8 @@ and a second filter keeps long continuous lines and mutes speckle. Every mark
 then grows outward, and crossing a joint is expensive, so growth stops there.
 Where shadows defeat that, the stones are outlined by hand ("polygons").
 
-So the choice of what counts as one stone is a judgement; the outline is traced
-by software. Photos are not corrected for camera angle or lens distortion.
+So the choice of what counts as one stone is a judgement. Walls listed with
+"polygons" were outlined entirely by hand; only the others are traced by software. Photos are not corrected for camera angle or lens distortion.
 """
 import heapq, json, math, sys
 from pathlib import Path

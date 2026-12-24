@@ -30,12 +30,13 @@ for site, keys in SITES.items():
             across = (x - row.min()) / np.ptp(row) if row.min() > 2 and row.max() < W - 3 else None
             up = (col.max() - y) / np.ptp(col) if col.min() > 2 and col.max() < H - 3 else None
             rows.append(dict(wall=k, stone=s, kind=kind, across=None if across is None else round(float(np.clip(across, 0, 1)), 2),
-                             up=None if up is None else round(float(np.clip(up, 0, 1)), 2)))
+                             up=None if up is None or not 0 < up < 1 else round(float(up), 2),
+                             off_outline=bool(up is not None and not 0 < up < 1)))
             per.setdefault((k, s), []).append(kind)
     clear = [r for r in rows if r["kind"] == "c"]
     ups = [r["up"] for r in clear if r["up"] is not None]
     counts = [sum(x == "c" for x in v) for v in per.values()]
-    out[site] = dict(nubs=len(rows), clear=len(clear), median_up=round(st.median(ups), 2) if ups else None, measured_up=len(ups),
+    out[site] = dict(nubs=len(rows), clear=len(clear), median_up=round(st.median(ups), 2) if ups else None, measured_up=len(ups), clear_marks_off_outline=sum(r["off_outline"] for r in clear),
                      stones_with_one=counts.count(1), stones_with_two=counts.count(2), marks=rows)
     print(site, {a: b for a, b in out[site].items() if a != "marks"}, sorted(ups))
 (ROOT / "data" / "nub_sites.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
