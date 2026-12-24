@@ -17,7 +17,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 First findings, all from small samples:
 
 - **Nubs differ by region.** On the Inca walls they sit about a tenth of the way up the stone and wide stones often have two. On the Greek walls there is one per block, near the middle. No code was found.
-- **Scoop marks differ by place.** Aswan's are evenly spaced, about 30 cm. Longyou's are chisel lines in bands of about 60 cm. No published size was found for Sacsayhuamán's.
+- **Scoop marks differ by place.** Aswan's are evenly spaced, about 30 cm. Longyou's are chisel lines in bands of about 60 cm (an unsourced Wikipedia figure). No published size was found for Sacsayhuamán's.
 - **Handbags** in ancient carvings are probably unrelated objects. **The Master of Animals** (a person gripping two beasts) did spread across Egypt and western Asia.
 - **Pictures in the stones** (paw, snake, duck, sun) are treated as cloud watching until they can be tested.
 
