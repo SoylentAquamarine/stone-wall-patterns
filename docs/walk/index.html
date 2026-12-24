@@ -31,6 +31,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
 #talk{background:rgba(14,20,25,.74);padding:.55rem 1rem;max-width:52rem;flex:0 1 auto;line-height:1.35}#es{font-size:1rem;margin:0 0 .2rem}#en{margin:0;color:#ffd9b8;font-size:.97rem}#next{flex:none}
 #pad{position:fixed;left:1rem;bottom:max(7.6rem,env(safe-area-inset-bottom));width:118px;height:118px;border:2px solid rgba(255,255,255,.55);background:rgba(20,29,36,.35);touch-action:none;clip-path:polygon(18% 4%,80% 0,100% 40%,86% 96%,24% 100%,0 52%)}
 #knob{position:absolute;inset:33px;background:rgba(255,255,255,.75);clip-path:polygon(20% 0,85% 8%,100% 60%,70% 100%,10% 90%,0 40%)}
+.lang{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .95rem}select{font:inherit;color:#fff;background:#1d2932;border:1.5px solid rgba(255,255,255,.4);min-height:42px;padding:.2rem .5rem}
 @media(max-width:760px){#bottom{flex-direction:column;align-items:flex-end}#talk{width:100%}#place{width:100%}}
 #fail{position:fixed;inset:0;display:grid;place-content:center;padding:2rem;background:#1d2932;text-align:center}
 </style>
@@ -50,7 +51,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
     <button id="nubs" aria-pressed="false">Mark the nubs</button>
     <details id="menu"><summary>More</summary><div id="panel">
       <div id="stops"></div><hr style="width:100%;border:0;border-top:1px solid rgba(255,255,255,.25)">
-      <button id="sound" aria-pressed="true">Voice on</button><button id="quality"></button><a class="back" href="../sources.html">Sources</a><a class="back" href="../">Back to the project</a>
+      <label class="lang">Guide speaks <select id="lang"></select></label><button id="sound" aria-pressed="true">Voice on</button><button id="quality"></button><a class="back" href="../sources.html">Sources</a><a class="back" href="../">Back to the project</a>
       <small>Drag to look around. Walk with W, A, S, D, or the pad on a touch screen.</small></div></details>
   </div>
   <div id="bottom">
