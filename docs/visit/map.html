@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maps and site plans</title>
+<meta name="description" content="Zoom from the whole continent down to single walls, and open a measured plan of each ancient site.">
+<link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="../style.css">
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+#map{height:min(72vh,760px);background:#dfe6ea;font:inherit;z-index:0}.leaflet-container a{color:#17324d}
+#map .pin{background:#a3401b;color:#fff;padding:.15rem .5rem;font:700 .95rem "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;transform-origin:0 0;border:0}
+#sheet{display:block;background:#f4f7f9;overflow:auto;max-height:92vh}#sheet img{width:100%;display:block;cursor:zoom-in}#sheet.big img{width:260%;max-width:none;cursor:zoom-out}
+#where{max-width:62ch}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="crumb"><a href="../">Stone Wall Patterns</a> / <a href="./">Visit the sites</a></p>
+  <h1>Maps and site plans</h1>
+  <p class="lead">See where each place sits in the world, then zoom in until you can see its walls. Below the map is a measured plan of the whole site.</p>
+</header>
+<section class="pale"><div class="wrap">
+  <div class="bar" id="places" role="group" aria-label="Choose a site"></div>
+  <h2 id="name"></h2><p id="where"></p>
+  <div class="bar" id="zooms" role="group" aria-label="How close"></div>
+  <div id="map" aria-label="Zoomable map"></div>
+</div></section>
+<section><div class="wrap">
+  <h2 id="ptitle"></h2>
+  <p>This is the layout, not a picture: every mapped wall, building and path, with ground heights, dimensions and slices through the land. Click it to look closer.</p>
+  <div class="bar"><a class="go" id="pdf">Download the plan as a PDF</a> <a class="go" id="visit">Visit in 3D</a></div>
+  <div id="sheet"><img id="plan" alt=""></div>
+  <p style="margin-top:1rem">The PDF is a large sheet (A2) and stays sharp when you print it or zoom in. It can also be printed smaller.</p>
+  <p><a href="../sources.html">See every source for the project</a></p>
+</div></section>
+<script src="leaflet/leaflet.js"></script>
+<script>
+const P = {
+  'machu-picchu': { name: 'Machu Picchu', at: [-13.16375, -72.5448], text: 'On a narrow ridge about 2,430 metres up, in a loop of the Urubamba River. Cusco, the Inca capital, is about 75 kilometres to the south-east.' },
+  sacsayhuaman: { name: 'Sacsayhuamán', at: [-13.5079, -71.982], text: 'On the hill right above Cusco, in Peru, about 3,600 metres up. The old Inca city lies just below it, to the south.' },
+  pumapunku: { name: 'Pumapunku', at: [-16.5617, -68.68], text: 'Part of ancient Tiwanaku in Bolivia, on the high plain about 15 kilometres from Lake Titicaca and 3,850 metres up.' },
+  stonehenge: { name: 'Stonehenge', at: [51.17888, -1.82618], text: 'On the open chalk of Salisbury Plain in southern England, about 13 kilometres north of Salisbury.' }
+}, Z = [['Continent', 4], ['Region', 8], ['Valley', 13], ['The site', 17]], $ = id => document.getElementById(id);
+const map = L.map('map', { scrollWheelZoom: false, zoomSnap: .5 });
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 20, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+L.control.scale({ imperial: true }).addTo(map); map.on('click', () => map.scrollWheelZoom.enable());
+let now, near = 0; const drawn = {};
+for (const [k, p] of Object.entries(P)) {
+  L.marker(p.at, { icon: L.divIcon({ className: 'pin', html: p.name, iconAnchor: [0, 0] }), keyboard: false }).addTo(map).on('click', () => pick(k));
+  const b = document.createElement('button'); b.textContent = p.name; b.id = 'p-' + k; b.onclick = () => pick(k); $('places').append(b);
+}
+Z.forEach(([t, z]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => map.flyTo(P[now].at, z, { duration: 1.6 }); $('zooms').append(b); });
+map.on('zoomend', () => { const z = map.getZoom(); [...$('zooms').children].forEach((b, i) => b.setAttribute('aria-pressed', z === Z[i][1])); $('map').classList.toggle('close', z >= 16); });
+async function walls(k) { // our own drawing of the walls, on top of the map
+  if (drawn[k] || k === 'stonehenge') return; drawn[k] = 1; const d = await (await fetch('data/' + k + '.json')).json(), kx = 111320 * Math.cos(d.lat * Math.PI / 180), ll = p => p.map(([x, z]) => [d.lat - z / 110650, d.lon + x / kx]), g = L.layerGroup(), show = () => map.getZoom() >= 15 ? g.addTo(map) : g.remove();
+  d.walls.forEach(w => L.polyline(ll(w.p), { color: w.k === 2 ? '#a3401b' : '#17324d', weight: w.k === 2 ? 4 : 2, interactive: false }).addTo(g)); d.houses.filter(h => h.r).forEach(h => L.polygon(ll(h.p), { color: '#17324d', weight: 1.5, fillColor: '#7d9bb3', fillOpacity: .5, interactive: false }).addTo(g)); map.on('zoomend', show); show();
+}
+function pick(k, first) {
+  now = k; const p = P[k]; for (const q in P) $('p-' + q).setAttribute('aria-pressed', q === k); $('name').textContent = p.name; $('where').textContent = p.text; $('ptitle').textContent = 'Site plan: ' + p.name;
+  $('plan').src = `plans/${k}.svg`; $('plan').alt = `Measured site plan of ${p.name}`; $('pdf').href = `plans/${k}.pdf`; $('visit').href = k === 'stonehenge' ? '../time/' : './?place=' + k; $('sheet').classList.remove('big');
+  history.replaceState(null, '', '?place=' + k); first ? map.setView(p.at, 8) : map.flyTo(p.at, Math.max(8, Math.min(map.getZoom(), 13)), { duration: 2 }); walls(k);
+}
+$('plan').onclick = e => { const s = $('sheet'), r = $('plan').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; if (s.classList.toggle('big')) { s.scrollLeft = fx * s.scrollWidth - s.clientWidth / 2; s.scrollTop = fy * s.scrollHeight - s.clientHeight / 2; } };
+const want = new URLSearchParams(location.search).get('place'); pick(P[want] ? want : 'machu-picchu', true);
+</script>
+</body>
+</html>

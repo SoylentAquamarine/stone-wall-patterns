@@ -11,6 +11,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 13 walls, in Peru, Easter Island, Greece and Turkey |
 | 3D walk | 12 of those walls, with a guide who speaks English or Spanish and a line-drawing mode |
+| Whole sites in 3D | Machu Picchu, Sacsayhuamán and Pumapunku (`docs/visit/`), on foot with the guide or flying as a condor |
 | Time travel | Stonehenge in 3D at ten dates (`docs/time/`), and five whole sites in dated pictures |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
@@ -74,3 +75,4 @@ Each photo keeps its own licence, listed in `photos/CREDITS.md` and `data/catalo
 - 2026-12-24 (America/New_York), Claude: added `PLAN.md` (a review of the whole project), the 3D Stonehenge time slider (`docs/time/`), the page of whole sites in dated pictures, and a weekly scheduled job (`tools/jobs/`). Fixed mistakes the review found: one Cusco wall was counted twice, two doubtful marks at Didyma were counted as clear nubs, and the 3D walk mirrored some walls.
 - 2026-12-24 (America/New_York), Claude: replaced the weekly job with two, a weekly review and a worker every three hours. Added a sources page and put the plan and to-do list on the website.
 - 2026-12-24 (America/New_York), Claude: merged the first scheduled work, showed places with only two pictures side by side with no slider, and limited time sliders to places with plenty of dated pictures.
+- 2026-12-24 (America/New_York), Claude: added whole-site 3D visits built from OpenStreetMap and Copernicus heights (`tools/site_model.py`, `docs/visit/`), a zoomable map and a measured plan of each site (`tools/site_plan.py`), with walking, bird and drone modes. The guide now speaks English by default. Added ChatGPT to the scheduled jobs, with reports and a run log.

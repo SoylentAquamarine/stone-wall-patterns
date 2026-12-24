@@ -42,7 +42,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
   <h1>Walk the walls</h1>
   <p>Stroll past Sacsayhuamán, a Cusco street, Ollantaytambo and beyond with Wayra, your guide. The stones come from real photos. The setting around them is imagined, and some walls are repeated to fill it out.</p>
   <div id="barwrap"><div id="bar"></div></div>
-  <div class="row"><button id="go" disabled>Loading the stones</button><a class="back" href="../">Back to the project</a></div>
+  <div class="row"><button id="go" disabled>Loading the stones</button><a class="back" href="../visit/">Visit other sites</a><a class="back" href="../">Back to the project</a></div>
 </div>
 <div id="hud" hidden>
   <div id="top">
@@ -51,7 +51,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
     <button id="nubs" aria-pressed="false">Mark the nubs</button>
     <details id="menu"><summary>More</summary><div id="panel">
       <div id="stops"></div><hr style="width:100%;border:0;border-top:1px solid rgba(255,255,255,.25)">
-      <label class="lang">Guide speaks <select id="lang"></select></label><button id="sound" aria-pressed="true">Voice on</button><button id="quality"></button><a class="back" href="../sources.html">Sources</a><a class="back" href="../">Back to the project</a>
+      <label class="lang">Guide speaks <select id="lang"></select></label><button id="sound" aria-pressed="true">Voice on</button><button id="quality"></button><a class="back" href="../sources.html">Sources</a><a class="back" href="../visit/">Visit other sites</a><a class="back" href="../">Back to the project</a>
       <small>Drag to look around. Walk with W, A, S, D, or the pad on a touch screen.</small></div></details>
   </div>
   <div id="bottom">
@@ -60,7 +60,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
   </div>
   <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div>
 </div>
-<div id="fail" hidden><p>This walk needs 3D graphics (WebGL 2), and this browser couldn't start them. Try a recent Chrome, Edge or Safari.</p><p><a class="back" href="../">Back to the project</a></p></div>
+<div id="fail" hidden><p>This walk needs 3D graphics (WebGL 2), and this browser couldn't start them. Try a recent Chrome, Edge or Safari.</p><p><a class="back" href="../visit/">Visit other sites</a><a class="back" href="../">Back to the project</a></p></div>
 <script type="module">
 import('./main.js').catch(e => { console.error(e); document.getElementById('fail').hidden = false; });
 </script>

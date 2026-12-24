@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "visit" / "data"
 # centre, half size east-west and north-south in metres, usual step at a terrace wall
 PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2.2),
-          "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2)}
+          "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2),
+          "pumapunku": dict(c=(-16.56170, -68.68000), half=(190, 190), step=1.0)}
 BIG = "Murallas de Sacsayhuamán"          # the three giant zigzag walls
 RINGS, SPOKES = 150, 480
 
@@ -59,7 +60,7 @@ def build(place, c, half, step):
                 houses.append(dict(p=p, ruin=t["building"] == "ruins", name=t.get("name", "")))
             elif t.get("barrier") in ("wall", "retaining_wall", "city_wall"):
                 big = t.get("name") == BIG and t["barrier"] == "retaining_wall"
-                walls.append(dict(p=p, hold=t["barrier"] == "retaining_wall", big=big, old=place != "sacsayhuaman" or "ruins" in t or big))
+                walls.append(dict(p=p, hold=t["barrier"] == "retaining_wall" or (place == "pumapunku" and (len(p) > 5 or t["barrier"] == "city_wall")), big=big, old=place != "sacsayhuaman" or "ruins" in t or big or (len(p) > 15 and np.allclose(p[0], p[-1])) or t["barrier"] == "city_wall"))
 
     # ground: a 1 m grid that keeps the real slope but steps at every wall
     W, H = 2 * half[0] + 1, 2 * half[1] + 1
@@ -71,7 +72,7 @@ def build(place, c, half, step):
     cutx, cuty = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
     for w in walls:
         q = w["p"] + np.array(half)
-        d = 4.6 if w["big"] else step if w["hold"] else .8 if place == "sacsayhuaman" else .4
+        d = 6.0 if w["big"] else step if w["hold"] else .8 if place == "sacsayhuaman" else .4
         for (x0, z0), (x1, z1) in zip(q[:-1], q[1:]):
             L = math.hypot(x1 - x0, z1 - z0)
             if L < .05:
@@ -104,7 +105,7 @@ def build(place, c, half, step):
     for cut, g, a, b in ((cutx[:, :-1], gxv[:, :-1], idx[:, :-1], idx[:, 1:]), (cuty[:-1], gzv[:-1], idx[:-1], idx[1:])):
         c_ = cut.ravel() > 0
         lean = np.clip(g.ravel() / .06, -1, 1)
-        wt = np.where(c_, .035, 1.0)
+        wt = np.where(c_, np.where(cut.ravel() > 5, .25, .035), 1.0)
         link(a.ravel(), b.ravel(), wt, np.where(c_, cut.ravel() * lean, 0.0))
     A = sparse.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), (n, n))
     h, info = cg(A, rhs, x0=h0.ravel(), rtol=1e-7, maxiter=4000, M=sparse.diags(1 / A.diagonal()))
