@@ -22,9 +22,9 @@ export async function start(key) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, HI ? 2 : 1.25)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .15, 14000); scene.fog = new THREE.FogExp2(0xb4c6d4, .000135); U.uFade.value.set(500, 5200);
   const SUN = V(...P.sun).normalize(), sun = new THREE.DirectionalLight(0xffe8c8, 3.6); sun.castShadow = true; sun.shadow.mapSize.setScalar(HI ? 4096 : 2048); sun.shadow.bias = -.0005;
-  scene.add(sun, sun.target, new THREE.HemisphereLight(0xc6dcf0, 0x66694a, .85));
+  scene.add(sun, sun.target, new THREE.HemisphereLight(0xc6dcf0, 0x7a7c62, 1.35));
   const dome = sky(); dome.scale.setScalar(18); dome.material.uniforms.uSun.value = SUN; dome.renderOrder = -1; scene.add(dome);
-  { const s = new THREE.Scene(), d = sky(); d.material.uniforms.uSun.value = SUN; s.add(d); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(s, .04, .1, 1000).texture; scene.environmentIntensity = .42; }
+  { const s = new THREE.Scene(), d = sky(); d.material.uniforms.uSun.value = SUN; s.add(d); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(s, .04, .1, 1000).texture; scene.environmentIntensity = .55; }
 
   // ---------- what covers the ground: red = path, green = trees, blue = floor or bare rock ----------
   const cvs = document.createElement('canvas'), S2 = 2; cvs.width = W * S2; cvs.height = H * S2; const c2 = cvs.getContext('2d', { willReadFrequently: true }); c2.fillStyle = '#000'; c2.fillRect(0, 0, cvs.width, cvs.height); c2.globalCompositeOperation = 'lighter';
@@ -68,15 +68,15 @@ export async function start(key) {
     const m = dress(new THREE.MeshStandardMaterial({ roughness: 1 }), {
       color: `float n=fbm(vWP.xz*.006),f=fbm(vWP.xz*.035+vWP.y*.01),ff=fbm(vWP.xz*.17);float up=abs((vec4(normalize(vNormal),0.)*viewMatrix).y);
         vec3 forest=mix(vec3(.035,.07,.022),vec3(.10,.145,.045),f)*(.55+.9*ff);vec3 dry=mix(vec3(.20,.185,.08),vec3(.36,.30,.155),n)*(.6+.7*f)*(.8+.4*ff);
-        vec3 rock=mix(vec3(.24,.23,.21),vec3(.42,.40,.37),f)*(.6+.75*ff);vec3 c=mix(${P.green ? 'forest' : 'mix(dry,forest,smoothstep(.58,.70,n)*.6)'},dry,smoothstep(${sl.toFixed(1)}-250.,${sl.toFixed(1)}+250.,vWP.y+n*300.));
+        vec3 rock=mix(vec3(.24,.23,.21),vec3(.42,.40,.37),f)*(.6+.75*ff);vec3 c=mix(${P.green ? 'forest' : P.bare ? 'dry' : 'mix(dry,forest,smoothstep(.58,.70,n)*.6)'},dry,smoothstep(${sl.toFixed(1)}-250.,${sl.toFixed(1)}+250.,vWP.y+n*300.));
         c=mix(c,rock,smoothstep(.56,.36,up+(f-.5)*.42+(ff-.5)*.2));c=mix(c,vec3(.86,.89,.94),smoothstep(${snow.toFixed(1)}-60.,${snow.toFixed(1)}+120.,vWP.y+f*160.)*smoothstep(.35,.6,up));diffuseColor.rgb=c;`,
       ink: `{float y=vWP.y*.04;float w=fwidth(y);ln=.6+.4*smoothstep(0.,1.3,abs(fract(y)-.5)/max(w,1e-4));ln=mix(ln,.9,smoothstep(.2,.7,w));}` });
     const M = new THREE.Mesh(g, m); M.receiveShadow = true; M.frustumCulled = false; scene.add(M); }
 
   // ---------- stone ----------
-  const STONE = `vec2 sz=vec2(1.25,1.)*vSize;vec2 sp=vLU/sz;sp.x+=.5*floor(sp.y)*.37;sp+=.16*vec2(vn(sp*1.7),vn(sp*1.7+9.));vec2 iq=floor(sp),fq=fract(sp);float d1=9.,d2=9.,id=0.;
-    for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(a,b);vec2 r=o+.5+.34*(vec2(h21(iq+o),h21(iq+o+7.3))*2.-1.)-fq;float e=max(abs(r.x)*.94,abs(r.y))*.6+length(r)*.4;if(e<d1){d2=d1;d1=e;id=h21(iq+o+3.1);}else if(e<d2)d2=e;}
-    float px=max(fwidth(sp.x),fwidth(sp.y));float gap=smoothstep(.0,.13+px,d2-d1);float keep=smoothstep(.9,.25,px);float puff=smoothstep(0.,.42,d2-d1);`;
+  const STONE = `vec2 sz=vec2(1.25,1.)*vSize;vec2 sp=vLU/sz;float px=max(fwidth(sp.x),fwidth(sp.y));sp+=.16*vec2(vn(sp*1.7),vn(sp*1.7+9.));vec2 iq=floor(sp),fq=fract(sp);float d1=9.,d2=9.,id=0.;
+    for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(a,b);vec2 r=o+.5+vec2(.25*(mod(iq.y+o.y,2.)*2.-1.),0.)+.3*(vec2(h21(iq+o),h21(iq+o+7.3))*2.-1.)*vec2(.8,1.)-fq;float e=max(abs(r.x)*.94,abs(r.y))*.6+length(r)*.4;if(e<d1){d2=d1;d1=e;id=h21(iq+o+3.1);}else if(e<d2)d2=e;}
+    float gap=smoothstep(.0,.13+px,d2-d1);float keep=smoothstep(.9,.25,px);float puff=smoothstep(0.,.42,d2-d1);`;
   const stoneMat = dress(new THREE.MeshStandardMaterial({ roughness: .94, side: THREE.DoubleSide }), {
     color: `${STONE}float n=fbm(vWP.xz*.7+vWP.y*.9),g=vn(vLU*17.)*.6+vn(vLU*41.)*.4;vec3 c=mix(${P.green ? 'vec3(.235,.232,.215),vec3(.44,.435,.405)' : 'vec3(.27,.25,.215),vec3(.47,.44,.38)'},mix(.5,id,keep));
       c*=.72+.34*n+.22*g;c=mix(c,vec3(.17,.18,.13),smoothstep(.56,.75,n)*.45);c*=mix(1.,mix(vSize>1.?.30:.36,1.,gap),keep);c=mix(c,vec3(.16,.18,.08)*(.6+.8*n),smoothstep(.7,.95,abs((vec4(normalize(vNormal),0.)*viewMatrix).y))*smoothstep(.3,.6,n)*.8);diffuseColor.rgb=c;`,
@@ -89,7 +89,7 @@ export async function start(key) {
     mesh(m) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(this.s, 1)); const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; return o; }
   }
   const rag = (x, z) => Math.sin(x * 1.7 + z * 2.3) * .5 + Math.sin(x * .61 - z * .83 + 2) * .5; // broken wall tops
-  const mitre = (p, o, closed) => p.map((q, i) => { const n = p.length, a = i ? p[i - 1] : closed ? p[n - 2] : null, b = i < n - 1 ? p[i + 1] : closed ? p[1] : null, nn = (s, t) => { const x = t[0] - s[0], z = t[1] - s[1], l = Math.hypot(x, z) || 1; return [-z / l, x / l]; }; const u = a && nn(a, q), v = b && nn(q, b); if (!u || !v) { const w = u || v; return [q[0] + w[0] * o, q[1] + w[1] * o]; } let m = [u[0] + v[0], u[1] + v[1]]; const l = Math.hypot(...m) || 1; m = [m[0] / l, m[1] / l]; const k = o / Math.max(.5, m[0] * u[0] + m[1] * u[1]); return [q[0] + m[0] * k, q[1] + m[1] * k]; });
+  const mitre = (p, o, closed) => p.map((q, i) => { const n = p.length, a = i ? p[i - 1] : closed ? p[n - 2] : null, b = i < n - 1 ? p[i + 1] : closed ? p[1] : null, nn = (s, t) => { const x = t[0] - s[0], z = t[1] - s[1], l = Math.hypot(x, z) || 1; return [-z / l, x / l]; }; const u = a && nn(a, q), v = b && nn(q, b); if (!u || !v) { const w = u || v; return [q[0] + w[0] * o, q[1] + w[1] * o]; } let m = [u[0] + v[0], u[1] + v[1]]; const l = Math.hypot(...m) || 1; m = [m[0] / l, m[1] / l]; const k = o / Math.max(.72, m[0] * u[0] + m[1] * u[1]); return [q[0] + m[0] * k, q[1] + m[1] * k]; });
   const walls = new Pile(); let grown = 0;
   // one stretch of wall between an outer and an inner line, following the ground
   function strip(pile, O, I, yBase, yTop, size, step = 1.1, batter = 0) {
@@ -105,7 +105,7 @@ export async function start(key) {
   const lips = new Pile();
   for (const { p, s, held, k } of prep) {
     if (p.length < 2) continue; const closed = Math.hypot(p[0][0] - p.at(-1)[0], p[0][1] - p.at(-1)[1]) < .3, big = k === 2, o = held ? (big ? .75 : .4) : .42, i_ = held ? (big ? .5 : .15) : .42, O = mitre(p, s * o, closed), I = mitre(p, -s * i_, closed);
-    const rise = big ? .3 : k ? .1 : held ? .25 : P.wall, size = big ? 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
+    const rise = big ? .4 : k ? .1 : held ? .25 : P.wall, size = big ? 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
     for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [O[i], O[i + 1], I[i], I[i + 1]], L = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]), nx = -(p[i + 1][1] - p[i][1]) / L * s, nz = (p[i + 1][0] - p[i][0]) / L * s; // n points downhill
       const low = (x, z) => Math.min(G(x + nx, z + nz), G(x, z)) - .6, high = held ? (x, z) => rimAt(x, z, nx, nz) + rise : (x, z) => Math.max(G(x + nx, z + nz), G(x - nx, z - nz)) + rise * (.8 + .25 * rag(x, z)); strip(walls, [a, b], [c, d], low, high, size, 1.2, held ? .09 : 0);
       if (!held) continue; const n = Math.max(1, Math.round(L / 1.2)), at = t => { const x = mix(c[0], d[0], t), z = mix(c[1], d[1], t), y0 = rimAt(mix(p[i][0], p[i + 1][0], t), mix(p[i][1], p[i + 1][1], t), nx, nz) + rise * .5; let r = .6; while (r < 2.6 && G(x - nx * (r + .4), z - nz * (r + .4)) - y0 < .6) r += .4; return [V(x, y0, z), V(x - nx * r, G(x - nx * r, z - nz * r) + .03, z - nz * r)]; };
@@ -150,6 +150,21 @@ export async function start(key) {
     { const [x, z] = find('Caos Granatico'); for (let i = 0; i < 46; i++) { const a = rnd() * 6.3, r = Math.sqrt(rnd()) * 17, s = .5 + rnd() * 1.5; boulder(x + Math.cos(a) * r * .8, z + Math.sin(a) * r, s * 1.2, s * .7, s, rnd() * 6); } }
     { const [x, z] = find('Templo del Condor'); boulder(x - 2.8, z - 1.4, 3.3, 2.6, .9, .5, .1); boulder(x + 2.6, z - 1.8, 3.1, 2.4, .9, -.6, .1); }
     { const [x, z] = find('Templo del Sol'), y = G(x, z), O = [], I = []; for (let i = 0; i <= 18; i++) { const a = -.5 + i / 18 * 3.9; O.push([x + Math.cos(a) * 5.2, z + Math.sin(a) * 4.4]); I.push([x + Math.cos(a) * 4.45, z + Math.sin(a) * 3.65]); } strip(walls, O, I, (a, b) => Math.min(G(a, b), y) - .5, () => y + 3.5, .5, .9, .05); boulder(x, z, 2.5, .7, 2, 0, .1); O.slice(0, -1).forEach((q, i) => boxes.push([...q, ...O[i + 1]])); }
+  } else if (key === 'pumapunku') {
+    const cut = (a, b) => dress(new THREE.MeshStandardMaterial({ roughness: .8 }), { color: `float n=fbm(vWP.xz*1.1+vWP.y*1.3),g=vn(vWP.xy*31.+vWP.z*27.);diffuseColor.rgb=mix(${a},${b},n)*(.82+.26*g);`, ink: 'ln=smoothstep(.02,.3,abs(dot(normalize(normal),normalize(vViewPosition))));' });
+    const red = cut('vec3(.30,.16,.105)', 'vec3(.50,.31,.215)'), grey = cut('vec3(.27,.27,.265)', 'vec3(.47,.465,.45)');
+    const put = (g, m, x, z, y = 0, turn = 0, tilt = 0, roll = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, G(x, z) + y, z); o.rotation.set(tilt, turn, roll, 'YXZ'); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+    // an H-block: 1 m tall, with stepped notches above and below, a hollow behind the crossbar and little niches in the arms
+    const outline = (w, h, nw, nd) => new THREE.Shape([[-w, -h], [-nw, -h], [-nw, -h + nd], [nw, -h + nd], [nw, -h], [w, -h], [w, h], [nw, h], [nw, h - nd], [-nw, h - nd], [-nw, h], [-w, h]].map(q => new THREE.Vector2(...q)));
+    const niche = (s, x, y, w, h) => { const p = new THREE.Path(); p.moveTo(x - w, y - h); p.lineTo(x - w, y + h); p.lineTo(x + w, y + h); p.lineTo(x + w, y - h); p.closePath(); s.holes.push(p); };
+    const front = outline(.5, .5, .2, .24), mid = outline(.5, .5, .15, .19), back = outline(.5, .5, .15, .19); niche(front, 0, 0, .13, .13); for (const a of [-1, 1]) for (const b of [-1, 1]) niche(front, a * .35, b * .3, .055, .075); niche(mid, 0, 0, .085, .085);
+    const parts = [[front, .1, .2], [mid, .1, .1], [back, .34, -.24]].map(([s, d, z]) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: .006, bevelThickness: .006, bevelSegments: 1 }).translate(0, 0, z)); const hBlock = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'uv']) hBlock.setAttribute(n, new THREE.Float32BufferAttribute(parts.flatMap(g => [...g.attributes[n].array]), n === 'uv' ? 2 : 3));
+    const [hx, hz] = find('Bloques en H'); for (let i = 0; i < 9; i++) put(hBlock, grey, hx - 4.6 + i * 1.17, hz - .6 + Math.sin(i * 2.1) * .06, .47, Math.PI + Math.sin(i * 3.3) * .05, 0, Math.sin(i * 1.7) * .012);
+    for (let i = 0; i < 7; i++) put(hBlock, grey, hx - 12 + rnd() * 26, hz + 5 + rnd() * 17, .16, rnd() * 6, -1.5 + rnd() * .1, rnd() * .1);
+    // the stone platform: a row of enormous sandstone slabs, the two biggest at their published sizes
+    let zz = -18; [[5.17, 7.81, 1.07], [6.4, 6.2, .9], [2.5, 7.9, 1.86], [6.6, 6.6, .95], [6.2, 5.6, .85], [5.6, 4.4, .8]].forEach(([w, l, h], i) => { put(new THREE.BoxGeometry(w, h, l), red, 52 + (6.6 - w) / 2 * (i % 2 ? 1 : -1) * .4, zz + l / 2, h / 2 - (h > 1.5 ? .7 : .35), .05 + Math.sin(i * 4) * .025, Math.sin(i * 5) * .02, Math.cos(i * 3) * .025); zz += l + .35; });
+    for (let i = 0; i < 74; i++) { const s = .35 + rnd() * 1.5, r = rnd() < .55, x = 22 + rnd() * 46, z = -27 + rnd() * 54; if (Math.abs(x - 52) < 4.4 && z > -19 && z < 22) continue; if (Math.abs(z - hz) < 4.5 && Math.abs(x - hx) < 8) continue; put(new THREE.BoxGeometry(s * (.8 + rnd()), s * (.3 + rnd() * .5), s * (.7 + rnd() * .8)), r ? red : grey, x, z, s * .1, rnd() * 6, (rnd() - .5) * .24, (rnd() - .5) * .24); }
+    { const [x, z] = find('Puerta'), gate = new THREE.Shape([[-1.5, 0], [-.42, 0], [-.42, 1.8], [.42, 1.8], [.42, 0], [1.5, 0], [1.5, 2.8], [-1.5, 2.8]].map(q => new THREE.Vector2(...q))); niche(gate, -.95, 1.1, .2, .3); niche(gate, .95, 1.1, .2, .3); put(new THREE.ExtrudeGeometry(gate, { depth: .42, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 1 }), grey, x, z, -.08, Math.PI / 2 + .1); }
   } else {
     { const [x, z] = find('Trono del Inka'), y = G(x, z); boulder(x, z - 3.5, 11, 3, 5.5, .1, .28); for (let i = 0; i < 6; i++) block(x - 1 + (i % 2) * .5, y - .5, z + 3.4 - i * .8, 7.4 - i * .9, .7 + i * .42, .9, .05); }
     { const [x, z] = find('Suchuna'); for (let i = 0; i < 9; i++) boulder(x - 26 + i * 6.4 + rnd() * 2, z + Math.sin(i) * 7, 6.5, 1.5 + rnd(), 9 + rnd() * 5, rnd() * .6 - .3, .34); }
@@ -174,8 +189,8 @@ export async function start(key) {
   function say(s) { said = s; const es = language() === 'es'; $('es').hidden = !es; $('es').textContent = s.es; $('en').textContent = s.en; $('talk').hidden = false; talkUntil = speak(s, sound, () => talkUntil = performance.now() + 150); }
   selector($('lang'), () => { if (said && !$('talk').hidden) say(said); });
   function go(i, jump) {
-    const n = P.stops.length; stop = (i + n) % n; const s = P.stops[stop], to = V(s.at[0], G(...s.at) + EYE, s.at[1]), look = V(s.look[0], G(s.look[0], s.look[1]) + s.look[2], s.look[1]), [y, p] = aim(to, look); hush(); $('talk').hidden = true; setMode('walk', true);
-    const d = V(look.x - to.x, 0, look.z - to.z).normalize(), side = V(-d.z, 0, d.x), g = to.clone().addScaledVector(d, 3.7).addScaledVector(side, 1.35); guide.target.set(g.x, 0, g.z); guide.point = look; if (jump || guide.root.position.distanceTo(g) > 30) guide.root.position.set(g.x, 0, g.z);
+    const n = P.stops.length; stop = (i + n) % n; const s = P.stops[stop], to = V(s.at[0], G(...s.at) + EYE + (s.up || 0), s.at[1]), look = V(s.look[0], G(s.look[0], s.look[1]) + s.look[2], s.look[1]), [y, p] = aim(to, look); hush(); $('talk').hidden = true; setMode('walk', true);
+    const d = V(look.x - to.x, 0, look.z - to.z).normalize(), side = V(-d.z, 0, d.x), g = to.clone().addScaledVector(d, 3.9).addScaledVector(side, 2.05); guide.target.set(g.x, 0, g.z); guide.point = look; if (jump || guide.root.position.distanceTo(g) > 30) guide.root.position.set(g.x, 0, g.z);
     if (jump) { pos.copy(to); eyeY = to.y; yaw = y; pitch = p; if (!Q.has('test')) say(s); } else { const L = pos.distanceTo(to); glide = { from: V(pos.x, eyeY, pos.z), to, y0: yaw, y1: yaw + Math.atan2(Math.sin(y - yaw), Math.cos(y - yaw)), p0: pitch, p1: p, t: 0, T: clamp(L / 22, 2.2, 7), up: L > 25 ? L * .22 + 6 : 0, then: () => say(s) }; }
     $('place').textContent = s.name; document.querySelectorAll('#stops button').forEach((b, k) => b.setAttribute('aria-current', k === stop));
   }
@@ -222,7 +237,7 @@ export async function start(key) {
         const sp = mode === 'drone' ? (fast ? 38 : 14) : (fast ? 8 : 3.6), sn = Math.sin(yaw), cs = Math.cos(yaw), l = Math.max(1, Math.hypot(fwd, right)); vel.lerp(tmp.set((-sn * fwd + cs * right) / l * sp, mode === 'drone' ? (K('KeyE') + K('Space') - K('KeyQ') - K('KeyC') + lift.v) * sp * .7 : 0, (-cs * fwd - sn * right) / l * sp), Math.min(1, dt * (mode === 'drone' ? 2.4 : 9)));
         pos.x += vel.x * dt; pos.z += vel.z * dt; const R = Math.hypot(pos.x, pos.z), M = mode === 'drone' ? 1500 : 1e9; if (R > M) { pos.x *= M / R; pos.z *= M / R; }
         if (mode === 'drone') { const g = G(pos.x, pos.z); pos.y = clamp(pos.y + vel.y * dt, g + 1.6, g + 450); eyeY = pos.y; }
-        else { pos.x = clamp(pos.x, -HX + 4, HX - 4); pos.z = clamp(pos.z, -HZ + 4, HZ - 4); bump(); eyeY += (G(pos.x, pos.z) + EYE - eyeY) * Math.min(1, dt * 7); bob += Math.min(1, vel.length() / 3) * dt * 7; }
+        else { pos.x = clamp(pos.x, -HX + 4, HX - 4); pos.z = clamp(pos.z, -HZ + 4, HZ - 4); bump(); const up = Math.hypot(pos.x - P.stops[stop].at[0], pos.z - P.stops[stop].at[1]) < 2 ? P.stops[stop].up || 0 : 0; eyeY += (G(pos.x, pos.z) + EYE + up - eyeY) * Math.min(1, dt * (up || eyeY > G(pos.x, pos.z) + 4 ? 2 : 7)); bob += Math.min(1, vel.length() / 3) * dt * 7; }
       }
       camera.position.set(pos.x, eyeY + (mode === 'walk' ? Math.sin(bob) * .018 : Math.sin(n / 900) * .05), pos.z); camera.rotation.set(pitch, yaw, mode === 'drone' ? -vel.dot(tmp.set(Math.cos(yaw), 0, -Math.sin(yaw))) * .006 : 0, 'YXZ');
     }
@@ -232,7 +247,7 @@ export async function start(key) {
     turf.visible = above < 24; if (turf.visible) mow(camera.position.x - Math.sin(yaw) * 12, camera.position.z - Math.cos(yaw) * 12);
     guide.talk += ((n < talkUntil ? 1 : 0) - guide.talk) * Math.min(1, dt * 6); guide.update(dt, camera.position); guide.root.position.y = G(guide.root.position.x, guide.root.position.z);
     renderer.render(scene, camera);
-    const show = names || mode !== 'walk', used = []; tags.map((t, i) => { const s = P.stops[i]; tmp.set(s.look[0], G(s.look[0], s.look[1]) + 9, s.look[1]); const d = tmp.distanceTo(camera.position); tmp.project(camera); return { t, d, x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, on: show && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1 }; }).sort((a, b) => a.d - b.d).forEach(q => { q.on &&= !used.some(u => Math.abs(u.x - q.x) < 170 && Math.abs(u.y - q.y) < 30); if (q.on) { used.push(q); q.t.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-100%)`; } q.t.hidden = !q.on; });
+    const show = names || mode !== 'walk', used = []; tags.map((t, i) => { const s = P.stops[i]; tmp.set(s.look[0], G(s.look[0], s.look[1]) + 9, s.look[1]); const d = tmp.distanceTo(camera.position); tmp.project(camera); return { t, d, x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, on: s.tag !== 0 && show && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1 }; }).sort((a, b) => a.d - b.d).forEach(q => { q.on &&= !used.some(u => Math.abs(u.x - q.x) < 170 && Math.abs(u.y - q.y) < 30); if (q.on) { used.push(q); q.t.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-100%)`; } q.t.hidden = !q.on; });
   }
   $('help').textContent = TIPS.walk; pad.hidden = !touch; go(0, true); frame(last + 16); $('load').hidden = true; $('hud').hidden = false;
   if (Q.has('test')) window.T = { frame: (k = 1) => { for (let i = 0; i < k; i++) frame(last + 45); }, go: i => go(i, true), mode: m => setMode(m, m === 'walk'), cam(x, z, h, lx, lz, lh = 0) { setMode('drone'); pos.set(x, G(x, z) + h, z);[yaw, pitch] = aim(pos, V(lx, G(lx, lz) + lh, lz)); vel.set(0, 0, 0); this.frame(3); }, roofs: v => roofs.visible = v, ink: v => { U.uWipe.value = wipeTo = v ? 9500 : -2; }, bird(x, z, h, y) { setMode('bird'); fly.p.set(x, G(x, z) + h, z); fly.yaw = y; fly.climb = 0; fly.boost = 0; fly.snap = 0; this.frame(8); }, key: (k, v) => keys[k] = v, info: () => ({ ...renderer.info.render, p: camera.position.toArray().map(v => +v.toFixed(1)) }) };
