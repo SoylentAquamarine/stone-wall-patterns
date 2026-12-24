@@ -2,7 +2,7 @@
 param([switch]$DryRun)   # -DryRun does everything except push and open the pull request
 $ErrorActionPreference = 'Continue'
 $repo = 'SoylentAquamarine/stone-wall-patterns'
-$base = Join-Path $env:LOCALAPPDATA 'stone-wall-job'; $copy = Join-Path $base 'repo'
+$base = Join-Path $env:USERPROFILE '.stone-wall-job'; $copy = Join-Path $base 'repo'
 New-Item -ItemType Directory -Force $base | Out-Null
 function Log($m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $m" | Tee-Object -FilePath (Join-Path $base 'log.txt') -Append }
 if (Test-Path (Join-Path $base 'PAUSE')) { Log 'paused'; exit 0 }
