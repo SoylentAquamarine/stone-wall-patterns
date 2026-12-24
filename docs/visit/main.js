@@ -55,11 +55,12 @@ export async function start(key) {
     ink: `{float y=vWP.y*.5;float w=fwidth(y);float a=abs(fract(y)-.5)/max(w,1e-4);ln=.62+.38*smoothstep(0.,1.3,a);ln=mix(ln,.93,smoothstep(.25,.8,w));}`
   });
   const o1 = groundMat.onBeforeCompile; groundMat.onBeforeCompile = s => { o1(s); s.uniforms.uCover = { value: covTex }; s.fragmentShader = 'uniform sampler2D uCover;\n' + s.fragmentShader; };
+  const tiles = []; const detail = () => { for (const t of tiles) t.m.visible = (Math.hypot(t.x - camera.position.x, t.z - camera.position.z, Math.max(0, camera.position.y - G(t.x, t.z))) < 150) === t.fine; };
   { // ground in tiles, so only what is in view gets drawn
-    const T = 58, st = HI ? 1 : 2; for (let z0 = 0; z0 < H - 1; z0 += T) for (let x0 = 0; x0 < W - 1; x0 += T) {
+    const T = 58; for (const st of HI ? [1, 2] : [2]) for (let z0 = 0; z0 < H - 1; z0 += T) for (let x0 = 0; x0 < W - 1; x0 += T) {
       const nx = Math.min(T, W - 1 - x0) / st, nz = Math.min(T, H - 1 - z0) / st, p = [], nr = [], ix = []; if (nx < 1 || nz < 1) continue;
       for (let j = 0; j <= Math.floor(nz); j++) for (let i = 0; i <= Math.floor(nx); i++) { const a = x0 + i * st, b = z0 + j * st; p.push(a - HX, dcell(a, b), b - HZ); const v = V(cell(a - 1, b) - cell(a + 1, b), 2, cell(a, b - 1) - cell(a, b + 1)).normalize(); nr.push(v.x, v.y, v.z); if (i < Math.floor(nx) && j < Math.floor(nz)) { const k = Math.floor(nx) + 1, q = j * k + i; ix.push(q, q + k, q + 1, q + 1, q + k, q + k + 1); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(p.length / 3 * 2), 2)); g.setIndex(ix); const m = new THREE.Mesh(g, groundMat); m.receiveShadow = true; m.castShadow = true; scene.add(m);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(p.length / 3 * 2), 2)); g.setIndex(ix); const m = new THREE.Mesh(g, groundMat); m.receiveShadow = true; m.castShadow = true; m.matrixAutoUpdate = false; scene.add(m); if (HI) tiles.push({ m, fine: st === 1, x: x0 + T / 2 - HX, z: z0 + T / 2 - HZ });
     } }
   { // the real mountains
     const p = [], ix = []; for (let r = 0; r < NR; r++) for (let s = 0; s < NS; s++) { const a = s / NS * 6.283185, R = far[r * NS + s]; p.push(Math.cos(a) * R, far[NR * NS + r * NS + s] - (r ? 0 : .6), Math.sin(a) * R); if (r < NR - 1) { const t = (s + 1) % NS, q = r * NS; ix.push(q + s, q + t, q + NS + s, q + t, q + NS + t, q + NS + s); } }
@@ -173,7 +174,7 @@ export async function start(key) {
 
   // ---------- trees and grass ----------
   { const spots = [], want = HI ? 2600 : 900; for (let i = 0; i < want * 14 && spots.length < want; i++) { const x = (rnd() * 2 - 1) * (HX + 170), z = (rnd() * 2 - 1) * (HZ + 170), inn = Math.abs(x) < HX - 2 && Math.abs(z) < HZ - 2, s = slopeAt(x, z); if (inn ? !(cov(x, z, 1) > 100 && cov(x, z, 0) < 50) : P.green ? s < .35 : rnd() > .1) continue; if (D.houses.some(h => Math.hypot(h.p[0][0] - x, h.p[0][1] - z) < 11)) continue; spots.push([x, z]); }
-    const g = new THREE.IcosahedronGeometry(1, HI ? 2 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .2 * Math.sin(x * 5 + y * 3) * Math.sin(z * 6 + y * 4); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals();
+    const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .2 * Math.sin(x * 5 + y * 3) * Math.sin(z * 6 + y * 4); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals();
     const m = new THREE.InstancedMesh(g, dress(new THREE.MeshStandardMaterial({ roughness: 1 }), { color: 'diffuseColor.rgb*=.45+.9*vn(vWP.xz*3.+vWP.y*2.7);', ink: 'ln=.5+.5*smoothstep(.15,.5,abs(dot(normalize(normal),normalize(vViewPosition))));' }), spots.length), o = new THREE.Object3D(), c = new THREE.Color(); spots.forEach(([x, z], i) => { const s = 1.8 + rnd() * 2.6; o.position.set(x, G(x, z) + s * .75, z); o.scale.set(s, s * (1 + rnd() * .6), s); o.rotation.y = rnd() * 6; o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.23 + rnd() * .07, .42, .13 + rnd() * .09)); }); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
   const TILE = 34, NG = HI ? 26000 : 7000, seeds = Array.from({ length: NG }, () => [Math.random() * TILE, Math.random() * TILE, .6 + Math.random() * .9, Math.random() * 6.3, 1e9, 1e9]); let turf;
   { const v = [], uv = [], nr = [], ix = []; for (let b = 0; b < 7; b++) { const a = b * 2.4, r = .07 * (b % 3), hh = .1 + .04 * (b % 3), w = .008, c = Math.cos(a), s = Math.sin(a), o = v.length / 3; v.push(c * r - s * w, -.03, s * r + c * w, c * r + s * w, -.03, s * r - c * w, c * (r + .06), hh, s * (r + .06)); nr.push(0, 1, 0, 0, 1, 0, 0, 1, 0); uv.push(0, 0, 1, 0, .5, 1); ix.push(o, o + 1, o + 2); }
@@ -220,8 +221,8 @@ export async function start(key) {
 
   // keep it smooth: draw fewer pixels on slower machines, more on faster ones
   const most = Math.min(devicePixelRatio, HI ? 2 : 1.25); let sharp = most, slow = 0, count = 0, before = 0, shade = '', ticks = 0;
-  function pace(n) { const d = n - before; before = n; if (d > 250) return; slow += d; if (++count < 30) return; const ms = slow / count; slow = count = 0; const want = ms > 24 ? sharp * Math.max(.75, Math.sqrt(20 / ms)) : ms < 17.5 && sharp < most ? sharp * 1.06 : sharp, to = clamp(want, Math.min(.6, most), most); if (Math.abs(to - sharp) > .03) { sharp = to; renderer.setPixelRatio(sharp); size(); } }
-  let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);
+  function pace(n) { const d = n - before; before = n; if (d > 250) return; slow += d; if (++count < 30) return; const ms = slow / count; slow = count = 0; const want = ms > 24 ? sharp * Math.max(.75, Math.sqrt(20 / ms)) : ms < 17.5 && sharp < most ? sharp * 1.06 : sharp, to = clamp(want, Math.min(.85, most), most); if (Math.abs(to - sharp) > .03) { sharp = to; renderer.setPixelRatio(sharp); size(); } }
+  const mown = { x: 1e9, z: 0, yaw: 0 }; let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);
   function frame(n) {
     const dt = Math.min(.05, (n - last) / 1000); last = n; U.uTime.value += dt; const K = k => keys[k] || 0, fast = K('ShiftLeft') || K('ShiftRight');
     let fwd = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - stick.y, right = K('KeyD') - K('KeyA') + stick.x, turn = K('ArrowRight') - K('ArrowLeft');
@@ -247,7 +248,7 @@ export async function start(key) {
     U.uEye.value.copy(camera.position); dome.position.copy(camera.position); const u = U.uWipe; if (u.value < wipeTo) u.value = Math.min(wipeTo, u.value + dt * (9 + Math.max(0, u.value) * 1.9)); else if (u.value > wipeTo) u.value = Math.max(wipeTo, u.value - dt * (9 + u.value * 1.9));
     const above = camera.position.y - G(camera.position.x, camera.position.z), rad = clamp(Math.round(above / 25) * 25 + 48, 48, 330), sc = sun.shadow.camera; if (sc.right !== rad) { Object.assign(sc, { left: -rad, right: rad, top: rad, bottom: -rad, near: 1, far: 1300 }); sc.updateProjectionMatrix(); sun.shadow.normalBias = rad / 900; }
     const q = rad / 8, cx = camera.position.x - Math.sin(yaw) * rad * .62, cz = camera.position.z - Math.cos(yaw) * rad * .62; sun.target.position.set(Math.round(cx / q) * q, 0, Math.round(cz / q) * q); sun.target.position.y = G(sun.target.position.x, sun.target.position.z); sun.position.copy(sun.target.position).addScaledVector(SUN, 650);
-    turf.visible = above < 24; if (turf.visible) mow(camera.position.x - Math.sin(yaw) * 12, camera.position.z - Math.cos(yaw) * 12);
+    detail(); turf.visible = above < 24; if (turf.visible && Math.hypot(camera.position.x - mown.x, camera.position.z - mown.z) + Math.abs(yaw - mown.yaw) * 6 > .6) { Object.assign(mown, { x: camera.position.x, z: camera.position.z, yaw }); mow(camera.position.x - Math.sin(yaw) * 12, camera.position.z - Math.cos(yaw) * 12); }
     guide.talk += ((n < talkUntil ? 1 : 0) - guide.talk) * Math.min(1, dt * 6); guide.update(dt, camera.position); guide.root.position.y = G(guide.root.position.x, guide.root.position.z);
     const sk = sun.target.position.x + ',' + sun.target.position.z + ',' + rad + roofs.visible; if (sk !== shade || (++ticks % (above < 24 ? 3 : 8) === 0 && (mode === 'walk' || above < 40))) { shade = sk; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
