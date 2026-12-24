@@ -3,12 +3,14 @@
 For each wall: colour photo (c), surface direction (n), depth (h) and line drawing (l).
 The depth is estimated: each stone is rounded toward its joints, nubs are raised, and
 fine roughness comes from the photo's light and dark. It is not a 3D scan.
+Marks we aren't sure about are drawn as rings but not raised.
+Name walls to redo only those: python tools/relief.py didyma-01
 """
-import json
+import json, sys
 from pathlib import Path
 import cv2
 import numpy as np
-from trace import ROOT, imread
+from trace import ROOT, imread, load_labels
 
 OUT = ROOT / "docs" / "walk" / "tex"
 # wall: (texture width, roundness, joint depth reach)
@@ -18,8 +20,11 @@ WALLS = {"sacsayhuaman-01": (2048, 1, .3), "sacsayhuaman-02": (2048, 1, .3), "sa
          "vinapu-01": (1600, .35, .07), "delphi-01": (2048, .35, .07), "didyma-01": (1536, .4, .08)}
 OUT.mkdir(parents=True, exist_ok=True)
 traces = json.loads((ROOT / "data" / "traces.json").read_text(encoding="utf-8"))
-meta = {}
+only = sys.argv[1:] or list(WALLS)
+meta = json.loads((OUT / "walls.json").read_text(encoding="utf-8")) if (OUT / "walls.json").exists() else {}
 for key, (W, amount, reach) in WALLS.items():
+    if key not in only:
+        continue
     spec = traces[key]
     img = imread(ROOT / "photos" / "hires" / f'{spec["photo"]}.jpg')
     H0, W0 = img.shape[:2]
@@ -27,7 +32,7 @@ for key, (W, amount, reach) in WALLS.items():
     img = img[int(b * H0):int(d * H0), int(a * W0):int(c * W0)]
     H = round(img.shape[0] * W / img.shape[1])
     img = cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA if img.shape[1] > W else cv2.INTER_CUBIC)
-    lab0 = np.load(ROOT / "docs" / "drawings" / key / "labels.npy")
+    lab0 = load_labels(ROOT / "docs" / "drawings" / key)
     lab = cv2.resize(lab0.astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST).astype(np.int32)
     solid = lab < 1000
     # crop to the traced stones
@@ -54,8 +59,10 @@ for key, (W, amount, reach) in WALLS.items():
     yy, xx = np.mgrid[0:h, 0:w]
     nubs = [[(x * k - x0) / w, (y * k - y0) / h, kind] for x, y, kind in spec.get("nubs", [])]
     for u, v, kind in nubs:
+        if kind != "c":
+            continue
         size = w / 150 if key.endswith("long-wall") else w / 48
-        height += (.5 if kind == "c" else .2) * np.exp(-(((xx - u * w) / size) ** 2 + ((yy - v * h) / (size * .7)) ** 2) ** 1.6)
+        height += .5 * np.exp(-(((xx - u * w) / size) ** 2 + ((yy - v * h) / (size * .7)) ** 2) ** 1.6)
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
     fine = cv2.GaussianBlur(g, (0, 0), 1) - cv2.GaussianBlur(g, (0, 0), w / 160)
     height = np.clip(.08 + .62 * height + .22 * np.clip(fine, -.3, .3), .02, 1)

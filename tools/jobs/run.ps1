@@ -65,7 +65,9 @@ $leak = git diff --cached -U0 | Where-Object { $_ -match '^\+' -and $_ -notmatch
 if ($leak) { Log 'thrown away: it contained something that looks personal'; exit 1 }
 # rebuild the pages, but never run code that an AI changed and nobody has read
 $code = @(git diff --cached --name-only origin/main | Where-Object { $_ -match '\.py$' })
-if (-not $code) { python -X utf8 tools\build_site.py | Out-Null; if ($LASTEXITCODE) { git checkout -q -- docs photos; Log 'note: pages were not rebuilt' }; git add -A }
+if (-not $code) { python -X utf8 tools\build_site.py | Out-Null; if ($LASTEXITCODE) { git checkout -q -- docs photos; Log 'note: pages were not rebuilt'; $result += "`n`n**Warning:** the pages could not be rebuilt, so they are out of date in this change." }
+  $check = python -X utf8 tools\check_site.py 2>&1 | Out-String; if ($LASTEXITCODE) { Log 'note: the site check found problems'; $result += "`n`n**Warning from the site check:**`n" + $check.Trim() }; git add -A }
+else { $result += "`n`n**Note:** this changes code, so the pages were not rebuilt. Read the code first, then run ``python tools/build_site.py``." }
 $title = (($result -split "`n")[0] -replace '[#*"`]', '').Trim(); if ($title.Length -gt 70 -or -not $title -or $Job -eq 'review') { $title = if ($Job -eq 'review') { "$name weekly review" } else { "$name worker: one item from the to-do list" } }
 # paper trail: one line per run, kept with the project
 $log = Join-Path $copy 'reports\LOG.md'; New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null

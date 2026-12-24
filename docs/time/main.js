@@ -2,6 +2,7 @@ import * as THREE from '../walk/three.module.min.js';
 import { U, dress, sky } from '../walk/world.js';
 import { Guide } from '../walk/guide.js';
 import { speak, hush, language, selector } from '../walk/voice.js';
+import { Condor } from '../visit/condor.js';
 import { TIMES, stones, DIG, axis, polar } from './stones.js';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), touch = matchMedia('(pointer:coarse)').matches;
@@ -149,17 +150,28 @@ place(T);
 { const g = new THREE.IcosahedronGeometry(1, 2), m = new THREE.InstancedMesh(g, dress(new THREE.MeshStandardMaterial({ color: 0x46543a, roughness: 1 }), { color: 'diffuseColor.rgb*=.5+.8*vn(vWP.xz*.7+vWP.y);', ink: 'ln=.8;' }), 420), o = new THREE.Object3D(); let k = 0;
   for (let i = 0; i < 420; i++) { const a = Math.floor(rnd() * 9) * .74 + rnd() * .33, r = 300 + rnd() * 110; o.position.set(Math.cos(a) * r, land(Math.cos(a) * r, Math.sin(a) * r) + 2, Math.sin(a) * r); o.scale.set(6 + rnd() * 5, 5 + rnd() * 5, 6 + rnd() * 5); o.updateMatrix(); m.setMatrixAt(k++, o.matrix); } m.frustumCulled = false; scene.add(m); }
 
-const guide = new Guide(), V = (x, y, z) => new THREE.Vector3(x, y, z); scene.add(guide.root);
+const guide = new Guide(), V = (x, y, z) => new THREE.Vector3(x, y, z); scene.add(guide.root); const condor = new Condor(); condor.root.visible = false; scene.add(condor.root);
 // ---------- views ----------
 const ax = (a, b, y = 1.66) => V(axis[0] * a - axis[1] * b, y, axis[1] * a + axis[0] * b);
 const VIEWS = [['Outside the circle', ax(27, -13), V(0, 2.4, 0)], ['Inside', ax(3.6, 2.2), V(...(([x, z]) => [x, 3.6, z])([-6.5, 3.8]))], ['From the Heel Stone', ax(84, -5), V(0, 2, 0)], ['From above', ax(46, -40, 34), V(0, 0, 0)]];
 let yaw = 0, pitch = 0, glide = null, fly = false, drawing = false, wipeTo = -2, sound = true, started = false, playing = false; const pos = V(0, 1.66, 30), vel = V(0, 0, 0), keys = {}, stick = { x: 0, y: 0 };
 const aim = (p, look) => { const d = look.clone().sub(p); return [Math.atan2(-d.x, -d.z), Math.atan2(d.y, Math.hypot(d.x, d.z))]; };
-function view(i, jump) { const [, p, look] = VIEWS[i], [y, q] = aim(p, look); fly = p.y > 5; if (jump) { pos.copy(p); yaw = y; pitch = q; } else glide = { from: pos.clone(), to: p.clone(), y0: yaw, y1: yaw + Math.atan2(Math.sin(y - yaw), Math.cos(y - yaw)), p0: pitch, p1: q, t: 0 }; stand(p, look); }
+const air = { on: false, p: V(0, 20, 40), yaw: 0, climb: 0, bank: 0, speed: 14, lift: 0 };
+function soar(on) { if (air.on === on) return; air.on = on; condor.root.visible = on; $('bird').setAttribute('aria-pressed', on); $('birdtip').hidden = !on; clearTimeout(soar.t); soar.t = setTimeout(() => $('birdtip').hidden = true, 9000); glide = null; if (on) { air.p.set(pos.x, Math.max(16, camera.position.y + 12), pos.z); air.yaw = yaw; air.climb = .2; air.lift = 1.5; air.fresh = true; } }
+$('bird').onclick = () => { if (air.on) { soar(false); view(0); } else soar(true); };
+function flight(dt) {
+  const turn = Math.max(-1, Math.min(1, (keys.KeyD || 0) + (keys.ArrowRight || 0) - (keys.KeyA || 0) - (keys.ArrowLeft || 0) + stick.x)), up = Math.max(-1, Math.min(1, (keys.KeyW || 0) + (keys.ArrowUp || 0) - (keys.KeyS || 0) - (keys.ArrowDown || 0) - stick.y)), R = Math.hypot(air.p.x, air.p.z), g = height(air.p.x, air.p.z); let want = turn;
+  if (R > 170) { const d = Math.atan2(air.p.x, air.p.z) - air.yaw; want = Math.max(-1, Math.min(1, -Math.atan2(Math.sin(d), Math.cos(d)) * 1.5)); }
+  air.lift = Math.max(0, air.lift - dt); air.bank += (want * .75 - air.bank) * Math.min(1, dt * 2.6); air.yaw -= air.bank * 1.25 * dt; let c = up * .6 + (air.lift > 0 ? .25 : 0); if (air.p.y - g < 9) c = Math.max(c, (9 - air.p.y + g) * .14); if (air.p.y > 150) c = Math.min(c, -.1);
+  air.climb += (c - air.climb) * Math.min(1, dt * 2.2); air.speed += ((keys.ShiftLeft ? 28 : 13) - air.climb * 9 - air.speed) * Math.min(1, dt); air.p.x -= Math.sin(air.yaw) * Math.cos(air.climb) * air.speed * dt; air.p.z -= Math.cos(air.yaw) * Math.cos(air.climb) * air.speed * dt; air.p.y = Math.max(g + 3, air.p.y + Math.sin(air.climb) * air.speed * dt);
+  condor.root.position.copy(air.p); condor.root.rotation.set(air.climb, air.yaw, -air.bank, 'YXZ'); condor.update(dt, Math.max(0, Math.min(1, air.climb * 1.7))); const q = air.climb * .55 - .32, at = V(air.p.x + Math.sin(air.yaw) * Math.cos(q) * 5.2, air.p.y - Math.sin(q) * 5.2 + .3, air.p.z + Math.cos(air.yaw) * Math.cos(q) * 5.2);
+  if (air.fresh) { camera.position.copy(at); air.fresh = false; } camera.position.lerp(at, Math.min(1, dt * 7)); const [y, p] = aim(camera.position, V(air.p.x, air.p.y + .7, air.p.z)); camera.rotation.set(p, y, -air.bank * .28, 'YXZ'); pos.set(air.p.x, air.p.y, air.p.z); yaw = air.yaw; pitch = 0; U.uEye.value.copy(camera.position); dome.position.set(pos.x, 0, pos.z);
+}
+function view(i, jump) { soar(false); const [, p, look] = VIEWS[i], [y, q] = aim(p, look); fly = p.y > 5; if (jump) { pos.copy(p); yaw = y; pitch = q; } else glide = { from: pos.clone(), to: p.clone(), y0: yaw, y1: yaw + Math.atan2(Math.sin(y - yaw), Math.cos(y - yaw)), p0: pitch, p1: q, t: 0 }; stand(p, look); }
 function stand(p, look) { const d = look.clone().sub(p).setY(0).normalize(), s = V(-d.z, 0, d.x), g = p.clone().addScaledVector(d, fly ? 30 : 4.1).addScaledVector(s, 1.9); guide.target.set(g.x, 0, g.z); guide.point = V(0, 3, 0); if (!started) guide.root.position.copy(guide.target); }
 VIEWS.forEach(([n], i) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { view(i); $('menu').open = false; }; $('views').append(b); });
 
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && /Arrow/.test(e.code)) return; keys[e.code] = 1; if (e.code === 'KeyL') draw(); }); addEventListener('keyup', e => keys[e.code] = 0); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && /Arrow/.test(e.code)) return; keys[e.code] = 1; if (e.code === 'KeyL') draw(); if (e.code === 'KeyB') $('bird').click(); if (air.on && /Arrow/.test(e.code)) e.preventDefault(); }); addEventListener('keyup', e => keys[e.code] = 0); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
 const cv = $('view'); let drag = null;
 cv.addEventListener('pointerdown', e => { if (drag) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', e => { if (!drag || drag.id !== e.pointerId) return; const k = touch ? .0052 : .0036; yaw += (e.clientX - drag.x) * k; pitch = Math.max(-1.3, Math.min(1.25, pitch + (e.clientY - drag.y) * k)); drag.x = e.clientX; drag.y = e.clientY; if (glide) glide = null; });
@@ -192,6 +204,7 @@ let last = performance.now(), bob = 0;
 function frame(n) {
   const dt = Math.min(.05, (n - last) / 1000); last = n; U.uTime.value += dt;
   if (T !== now) { const far = Math.abs(now - T), v = dt * Math.max(.42, far * .55); T = far <= v ? now : T + Math.sign(now - T) * v; place(T); }
+  if (air.on) flight(dt); else {
   if (glide) { const g = glide; g.t = Math.min(1, g.t + dt / 3.2); const e = ease(g.t); pos.lerpVectors(g.from, g.to, e); yaw = g.y0 + (g.y1 - g.y0) * e; pitch = g.p0 + (g.p1 - g.p0) * e; if (g.t >= 1) glide = null; }
   const f = (keys.KeyW || keys.ArrowUp || 0) - (keys.KeyS || keys.ArrowDown || 0) - stick.y, r = (keys.KeyD || 0) - (keys.KeyA || 0) + stick.x; yaw += ((keys.ArrowLeft || 0) - (keys.ArrowRight || 0)) * dt * 1.7;
   if (Math.abs(f) + Math.abs(r) > .05) glide = null;
@@ -202,11 +215,12 @@ function frame(n) {
   }
   bob += Math.min(1, vel.length() / 3) * dt * 7; const eye = (fly || (glide && glide.from.y > 5) ? pos.y : 1.66) + height(pos.x, pos.z);
   camera.position.set(pos.x, eye + Math.sin(bob) * .018, pos.z); camera.rotation.set(pitch, yaw, 0, 'YXZ'); U.uEye.value.copy(camera.position); dome.position.set(pos.x, 0, pos.z);
+  }
   const u = U.uWipe; if (u.value < wipeTo) u.value = Math.min(wipeTo, u.value + dt * (8 + Math.max(0, u.value) * 1.4)); else if (u.value > wipeTo) u.value = Math.max(wipeTo, Math.min(u.value, 90) - dt * (9 + Math.min(u.value, 90) * .9));
   const R = Math.hypot(pos.x, pos.z), k = R > 60 ? Math.min(1, 24 / R) : 0; sun.target.position.set(Math.round(pos.x * k), 0, Math.round(pos.z * k)); sun.position.copy(sun.target.position).addScaledVector(SUN, 70);
   guide.talk += ((n < talkUntil ? 1 : 0) - guide.talk) * Math.min(1, dt * 6); guide.update(dt, camera.position); guide.root.position.y = height(guide.root.position.x, guide.root.position.z);
   renderer.render(scene, camera);
 }
 view(0, true); show(TIMES.length - 1); $('go').disabled = false; $('go').textContent = 'Step inside';
-if (Q.has('test')) window.T = { set(i, v, w = -2, g = 0) { started = true; now = i; T = i; place(T); started = false; view(v, true); show(i); $('start').hidden = true; $('hud').hidden = false; U.uWipe.value = wipeTo = w; guessU.value = g; talkUntil = 1e12; for (let k = 0; k < 6; k++) frame(last + 40); }, step(n) { for (let k = 0; k < n; k++) frame(last + 50); return T; } , to(i) { show(i); }, info: () => JSON.stringify(renderer.info.render) };
+if (Q.has('test')) window.T = { set(i, v, w = -2, g = 0) { started = true; now = i; T = i; place(T); started = false; view(v, true); show(i); $('start').hidden = true; $('hud').hidden = false; U.uWipe.value = wipeTo = w; guessU.value = g; talkUntil = 1e12; for (let k = 0; k < 6; k++) frame(last + 40); }, step(n) { for (let k = 0; k < n; k++) frame(last + 50); return T; } , to(i) { show(i); }, soar, keys, at: () => camera.position.toArray(), info: () => JSON.stringify(renderer.info.render) };
 else renderer.setAnimationLoop(frame);

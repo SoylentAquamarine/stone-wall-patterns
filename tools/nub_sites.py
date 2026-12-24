@@ -7,6 +7,7 @@ and height at that point, which softens the effect of camera angle.
 import json, statistics as st
 from pathlib import Path
 import numpy as np
+from trace import load_labels
 
 ROOT = Path(__file__).resolve().parent.parent
 SITES = {"Cusco, Inca Roca palace": ["cusco-05-long-wall"], "Ollantaytambo": ["ollantaytambo-01", "ollantaytambo-02-gate"],
@@ -16,7 +17,7 @@ for site, keys in SITES.items():
     rows, per = [], {}
     for k in keys:
         folder = ROOT / "docs" / "drawings" / k
-        d, lab = json.loads((folder / "stones.json").read_text(encoding="utf-8")), np.load(folder / "labels.npy")
+        d, lab = json.loads((folder / "stones.json").read_text(encoding="utf-8")), load_labels(folder)
         H, W = lab.shape
         for x, y, kind in d["nubs"]:
             # a nub overhangs the joint below it, so read the stone just above its middle

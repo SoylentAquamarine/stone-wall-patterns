@@ -6,8 +6,8 @@ export const PLACES = {
     blurb: 'The whole ridge-top town, with its real terraces, houses and mountains.',
     stops: [
       { name: 'The classic view', at: [14, 146], look: [-34, -110, 0], tag: 0,
-        en: "Hello! I'm Wayra, and this is Machu Picchu! All of it. Every terrace and house stands where the real one stands. That sharp peak behind the town is Huayna Picchu.",
-        es: '¡Hola! Soy Wayra, ¡y esto es Machu Picchu! Entero. Cada terraza y cada casa está donde está la de verdad. Ese pico detrás del pueblo es Huayna Picchu.' },
+        en: "Hello! I'm Wayra, and this is Machu Picchu! The terraces and houses stand where the map puts the real ones. That sharp peak behind the town is Huayna Picchu.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Machu Picchu! Las terrazas y las casas están donde el mapa pone las de verdad. Ese pico detrás del pueblo es Huayna Picchu.' },
       { name: 'The terraces', at: [92, 24], look: [88, 62, 0],
         en: 'These steps held the mountain in place and grew food. Under the soil the builders laid gravel and stone chips, so heavy rain drains away and nothing slides.',
         es: 'Estos escalones sostenían la montaña y daban comida. Debajo de la tierra pusieron grava y piedra picada, para que la lluvia se escurra y nada se caiga.' },
@@ -35,8 +35,8 @@ export const PLACES = {
     blurb: 'The three giant zigzag walls, the hilltop towers and the great circle.',
     stops: [
       { name: 'The great field', at: [-34, 2], look: [6, 58, 3], tag: 0,
-        en: "Hello! I'm Wayra, and this is Sacsayhuamán! Three giant zigzag walls, one above the other, running for hundreds of metres. Every bend is where the real bend is.",
-        es: '¡Hola! Soy Wayra, ¡y esto es Sacsayhuamán! Tres muros gigantes en zigzag, uno encima del otro, a lo largo de cientos de metros. Cada esquina está donde está la de verdad.' },
+        en: "Hello! I'm Wayra, and this is Sacsayhuamán! Three giant zigzag walls, one above the other, running for hundreds of metres. The bends follow a map of the real ones.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Sacsayhuamán! Tres muros gigantes en zigzag, uno encima del otro, a lo largo de cientos de metros. Las esquinas siguen un mapa de las de verdad.' },
       { name: 'Under the zigzag', at: [-62, 24], look: [-58, 42, 2.5],
         en: 'Now stand right underneath. The biggest stones are down here, at the outer corners. Some are taller than two people, and may weigh over a hundred tons!',
         es: 'Ahora pónganse justo debajo. Las piedras más grandes están aquí, en las esquinas de afuera. ¡Algunas son más altas que dos personas y pueden pesar más de cien toneladas!' },
@@ -72,5 +72,5 @@ export const PLACES = {
   }
 };
 export const MORE = [
-  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'Every surviving stone in its place, with a slider through 5,000 years.' },
+  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'The surviving stones, placed from a plan, with a slider through 5,000 years.' },
   { name: 'The wall gallery', where: 'Peru, Greece and Easter Island', img: '../img/walk.jpg', url: '../walk/', blurb: 'Real walls up close, made from photos, on an imagined path.' }];

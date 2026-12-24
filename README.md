@@ -9,7 +9,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 | | |
 |---|---|
 | Photos catalogued | 3,294, all from Wikimedia Commons |
-| Walls traced | 14 photos of 13 walls, in Peru, Easter Island, Greece and Turkey |
+| Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
 | 3D walk | 12 of those walls, with a guide who speaks English or Spanish and a line-drawing mode |
 | Whole sites in 3D | Machu Picchu, Sacsayhuamán and Pumapunku (`docs/visit/`), on foot with the guide or flying as a condor |
 | Time travel | Stonehenge in 3D at ten dates (`docs/time/`), and five whole sites in dated pictures |
@@ -29,12 +29,17 @@ First findings, all from small samples:
 - `data/stones.csv`: one row of measurements per stone
 - `data/nub_test.json`, `data/nub_sites.json`: results of the nub tests
 - `docs/`: the website, including the 3D walk (`docs/walk/`) and `docs/drawings/` with a photo, line drawing (SVG) and measurements for each wall
+- `data/overlaps.json`: stones that appear in more than one photo
+- `data/maps/`: map lines and land heights for the 3D sites, with their licences
+- `data/site-candidates.md`: places considered for a 3D visit
+- `docs/visit/`: the whole-site visits, maps and plans. `docs/time/`: Stonehenge through time
+- `reports/`: weekly reviews and the run log. `tools/jobs/`: the scheduled jobs
 - `photos/`: downloaded photos, credited in `photos/CREDITS.md`
 - `tools/`: the programs
 
 ## Run it
 
-You need Python 3 with `opencv-python` and `numpy`.
+You need Python 3 with `opencv-python` and `numpy`. The site models and plans also need `scipy` and `matplotlib`, and the Stonehenge plan needs Node.
 
 ```
 python tools/collect.py catalog       # look for new photos (slow on purpose)
@@ -43,8 +48,12 @@ python tools/trace.py                 # make the drawings
 python tools/analyze.py               # measure them
 python tools/nub_code.py              # run the nub tests
 python tools/nub_sites.py             # compare nubs between sites
+python tools/overlaps.py              # link stones seen in two photos
 python tools/relief.py                # make the 3D textures
+python tools/site_model.py            # build the whole sites from data/maps
+python tools/site_plan.py             # draw the measured plans
 python tools/build_site.py            # rebuild the pages
+python tools/check_site.py            # look for broken links and stale numbers
 ```
 
 To add a wall, download its photo, add an entry to `data/traces.json`, name it in `tools/build_site.py`, then run the commands from `trace.py` down. Walls with a `width` setting, and the 3D textures, need a sharp copy of the photo in `photos/hires/` (not stored here).
@@ -61,11 +70,7 @@ Each photo keeps its own licence, listed in `photos/CREDITS.md` and `data/catalo
 
 ## Still to do
 
-- Trace more walls, including the Italian ones at Alatri and Norba
-- Measure the nubs at Segesta, Sicily
-- Try photo-based 3D capture (Gaussian splats) where enough photos overlap
-- Find photos with a scale, so scoop marks can be measured
-- Test whether animal shapes turn up more in Inca walls than Greek ones
+See [TODO.md](TODO.md) and the reasons in [PLAN.md](PLAN.md).
 
 ## Changelog
 
@@ -76,3 +81,4 @@ Each photo keeps its own licence, listed in `photos/CREDITS.md` and `data/catalo
 - 2026-12-24 (America/New_York), Claude: replaced the weekly job with two, a weekly review and a worker every three hours. Added a sources page and put the plan and to-do list on the website.
 - 2026-12-24 (America/New_York), Claude: merged the first scheduled work, showed places with only two pictures side by side with no slider, and limited time sliders to places with plenty of dated pictures.
 - 2026-12-24 (America/New_York), Claude: added whole-site 3D visits built from OpenStreetMap and Copernicus heights (`tools/site_model.py`, `docs/visit/`), a zoomable map and a measured plan of each site (`tools/site_plan.py`), with walking, bird and drone modes. The guide now speaks English by default. Added ChatGPT to the scheduled jobs, with reports and a run log.
+- 2026-12-24 (America/New_York), Claude: merged the first ChatGPT work. Counted stones that appear in two photos once, stored the stone labels, removed the last mirrored wall, redid the Didyma textures, made walls solid in the visits, added a condor at Stonehenge, a site check (`tools/check_site.py`) and `data/maps/README.md`.

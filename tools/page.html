@@ -38,7 +38,7 @@
 
 <section class="pale" id="walls"><div class="wrap">
   <h2>Explore the walls</h2>
-  <p>Pick a wall, then tap any stone to see its measurements. So far {{walls}} walls are traced, with {{stones}} stones outlined. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
+  <p>Pick a wall, then tap any stone to see its measurements. So far {{walls}} photos are traced, showing {{differentwalls}} different stretches of wall and about {{stones}} different stones. Two pairs of photos show the same stones, so we count each stone once. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
@@ -51,6 +51,8 @@
   <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
   <div class="scroll">{{table}}</div>
   <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. The comparison isn't fully fair, because some walls were outlined by hand and others by software, and that affects the count of sides. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
+  <h3>How steady are these measurements?</h3>
+  <p>Two pairs of photos happen to show the same stones, which gives us a fair test. Of {{checked}} stones that are whole in both photos, {{sameshape}} came out the same shape both times, {{samesides}} got the same number of sides, and {{sameflag}} got the same small-stone result. So one stone in five can switch between square-cut and irregular just from a new photo and a new outline.</p>
   <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
 </div></section>
 

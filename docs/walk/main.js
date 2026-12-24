@@ -121,7 +121,7 @@ async function street() {
 async function ollanta() {
   const z = -103, g = await wall('ollantaytambo-02-gate', 4.6, { depth: .22 }), w = g.userData.w, x0 = -(.529 - .5) * w;
   g.position.set(x0, -.08, z); scene.add(g);
-  const b = g.clone(); b.rotation.y = Math.PI; b.scale.x = -1; b.position.z = z - 1.1; scene.add(b);
+  const b = g.clone(); b.rotation.y = Math.PI; b.position.x = -b.position.x; b.position.z = z - 1.1; scene.add(b);
   const X = u => x0 + (u - .5) * w, fill = (u0, u1, v0, v1) => box((u1 - u0) * w, (v1 - v0) * 4.6, 1.0, X((u0 + u1) / 2), v0 * 4.6 - .08, z - .55);
   fill(.045, .425, .06, .985); fill(.425, .69, .79, .965); fill(.645, .72, .05, .8); fill(.72, .88, .1, .58);
   solids.push([-30, z - 1.4, X(.436), z + .4], [X(.632), z - 1.4, 30, z + .4]);

@@ -222,7 +222,11 @@ export async function start(key) {
   // keep it smooth: draw fewer pixels on slower machines, more on faster ones
   const most = Math.min(devicePixelRatio, HI ? 2 : 1.25); let sharp = most, slow = 0, count = 0, before = 0, shade = '', ticks = 0;
   function pace(n) { const d = n - before; before = n; if (d > 250) return; slow += d; if (++count < 30) return; const ms = slow / count; slow = count = 0; const want = ms > 24 ? sharp * Math.max(.75, Math.sqrt(20 / ms)) : ms < 17.5 && sharp < most ? sharp * 1.06 : sharp, to = clamp(want, Math.min(.85, most), most); if (Math.abs(to - sharp) > .03) { sharp = to; renderer.setPixelRatio(sharp); size(); } }
-  const mown = { x: 1e9, z: 0, yaw: 0 }; let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);
+  const mown = { x: 1e9, z: 0, yaw: 0 }; const fence = []; prep.forEach(({ p, s, held, k }) => { const rise = held ? 0 : k ? .1 : P.wall; if (!held && rise < 1) return; for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > .1) fence.push({ a, L, ux: (b[0] - a[0]) / L, uz: (b[1] - a[1]) / L, nx: -(b[1] - a[1]) / L * s, nz: (b[0] - a[0]) / L * s, held }); } });
+  function stopAt() { // you can't walk up through a wall; you can hop down one, and paths go through
+    for (const f of fence) { const x = pos.x - f.a[0], z = pos.z - f.a[1], t = x * f.ux + z * f.uz; if (t < -.4 || t > f.L + .4) continue; const d = x * f.nx + z * f.nz; if (Math.abs(d) > 1.1) continue; const px = f.a[0] + f.ux * clamp(t, 0, f.L), pz = f.a[1] + f.uz * clamp(t, 0, f.L); if (cov(px, pz, 0) > 60 || cov(px + f.nx, pz + f.nz, 0) > 60) continue;
+      if (f.held) { if (d < 0 || G(px - f.nx * 1.7, pz - f.nz * 1.7) - G(px + f.nx * 1.4, pz + f.nz * 1.4) < .9) continue; pos.x += f.nx * (1.1 - d); pos.z += f.nz * (1.1 - d); } else { const r = .75, e = d < 0 ? -1 : 1; if (Math.abs(d) < r) { pos.x += f.nx * e * (r - Math.abs(d)); pos.z += f.nz * e * (r - Math.abs(d)); } } } }
+  let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);
   function frame(n) {
     const dt = Math.min(.05, (n - last) / 1000); last = n; U.uTime.value += dt; const K = k => keys[k] || 0, fast = K('ShiftLeft') || K('ShiftRight');
     let fwd = K('KeyW') + K('ArrowUp') - K('KeyS') - K('ArrowDown') - stick.y, right = K('KeyD') - K('KeyA') + stick.x, turn = K('ArrowRight') - K('ArrowLeft');
@@ -241,7 +245,7 @@ export async function start(key) {
         const sp = mode === 'drone' ? (fast ? 38 : 14) : (fast ? 8 : 3.6), sn = Math.sin(yaw), cs = Math.cos(yaw), l = Math.max(1, Math.hypot(fwd, right)); vel.lerp(tmp.set((-sn * fwd + cs * right) / l * sp, mode === 'drone' ? (K('KeyE') + K('Space') - K('KeyQ') - K('KeyC') + lift.v) * sp * .7 : 0, (-cs * fwd - sn * right) / l * sp), Math.min(1, dt * (mode === 'drone' ? 2.4 : 9)));
         pos.x += vel.x * dt; pos.z += vel.z * dt; const R = Math.hypot(pos.x, pos.z), M = mode === 'drone' ? 1500 : 1e9; if (R > M) { pos.x *= M / R; pos.z *= M / R; }
         if (mode === 'drone') { const g = G(pos.x, pos.z); pos.y = clamp(pos.y + vel.y * dt, g + 1.6, g + 450); eyeY = pos.y; }
-        else { pos.x = clamp(pos.x, -HX + 4, HX - 4); pos.z = clamp(pos.z, -HZ + 4, HZ - 4); bump(); const up = Math.hypot(pos.x - P.stops[stop].at[0], pos.z - P.stops[stop].at[1]) < 2 ? P.stops[stop].up || 0 : 0; eyeY += (G(pos.x, pos.z) + EYE + up - eyeY) * Math.min(1, dt * (up || eyeY > G(pos.x, pos.z) + 4 ? 2 : 7)); bob += Math.min(1, vel.length() / 3) * dt * 7; }
+        else { pos.x = clamp(pos.x, -HX + 4, HX - 4); pos.z = clamp(pos.z, -HZ + 4, HZ - 4); stopAt(); bump(); const up = Math.hypot(pos.x - P.stops[stop].at[0], pos.z - P.stops[stop].at[1]) < 2 ? P.stops[stop].up || 0 : 0; eyeY += (G(pos.x, pos.z) + EYE + up - eyeY) * Math.min(1, dt * (up || eyeY > G(pos.x, pos.z) + 4 ? 2 : 7)); bob += Math.min(1, vel.length() / 3) * dt * 7; }
       }
       camera.position.set(pos.x, eyeY + (mode === 'walk' ? Math.sin(bob) * .018 : Math.sin(n / 900) * .05), pos.z); camera.rotation.set(pitch, yaw, mode === 'drone' ? -vel.dot(tmp.set(Math.cos(yaw), 0, -Math.sin(yaw))) * .006 : 0, 'YXZ');
     }

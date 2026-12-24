@@ -23,6 +23,15 @@ OUT = ROOT / "docs" / "drawings"  # served by the web page
 WIDTH = 1100
 
 
+def save_labels(folder, lab):
+    """Which stone each pixel belongs to, as a 16-bit PNG (nothing is lost)."""
+    cv2.imencode(".png", lab.astype(np.uint16), [cv2.IMWRITE_PNG_COMPRESSION, 9])[1].tofile(str(folder / "labels.png"))
+
+
+def load_labels(folder):
+    return cv2.imdecode(np.fromfile(str(folder / "labels.png"), np.uint8), cv2.IMREAD_UNCHANGED).astype(np.int32)
+
+
 def imread(path):
     return cv2.imdecode(np.fromfile(str(path), np.uint8), cv2.IMREAD_COLOR)
 
@@ -183,7 +192,7 @@ def trace(key, spec, cat):
     folder = OUT / key
     folder.mkdir(parents=True, exist_ok=True)
     imwrite(folder / "photo.jpg", img)
-    np.save(folder / 'labels.npy', lab.astype(np.int16))
+    save_labels(folder, lab)
     over = img.copy()
     for s in stones:
         cv2.polylines(over, [np.array(s["outline"])], True, (40, 40, 255), 2, cv2.LINE_AA)

@@ -81,13 +81,21 @@ sun = {1: "#f0b95a", 2: "#f0b95a", 3: "#f0b95a", 4: "#f0b95a", 5: "#dd7a2c"}
 snake = {i: "#8fae84" for i in (18, 19, 20, 21, 22, 23)} | {25: "#47663f"}
 pno = load("data/nub_sites.json")
 SHOW = {"Cusco, Inca Roca palace": "Peru", "Ollantaytambo": "Peru", "Didyma, Temple of Apollo": "Greek", "Delphi, theatre wall": "Greek"}
-sitetable = ('<table><tr><th>Place</th><th>Builders</th><th class="n">Clear nubs</th><th class="n">Stones with one</th><th class="n">Stones with two</th><th class="n">Typical height up the stone</th></tr>' + "".join(
-    f'<tr><td>{k}</td><td>{"Inca" if v == "Peru" else v}</td><td class="n">{pno[k]["clear"]}</td><td class="n">{pno[k]["stones_with_one"]}</td><td class="n">{pno[k]["stones_with_two"]}</td><td class="n">{pno[k]["median_up"]:.0%}</td></tr>' for k, v in SHOW.items()) + "</table>")
+sitetable = ('<table><tr><th>Place</th><th>Builders</th><th class="n">Clear nubs</th><th class="n">Stones with one</th><th class="n">Stones with two</th><th class="n">Typical height up the stone</th><th class="n">Nubs measured for height</th></tr>' + "".join(
+    f'<tr><td>{k}</td><td>{"Inca" if v == "Peru" else v}</td><td class="n">{pno[k]["clear"]}</td><td class="n">{pno[k]["stones_with_one"]}</td><td class="n">{pno[k]["stones_with_two"]}</td><td class="n">{pno[k]["median_up"]:.0%}</td><td class="n">{pno[k]["measured_up"]} of {pno[k]["clear"]}</td></tr>' for k, v in SHOW.items()) + "</table>")
 pair, up = nub["pair_positions"], pno["Ollantaytambo"]["median_up"]
+greek = "".join(f'<i style="left:{m["across"]:.0%};bottom:{m["up"]:.0%}"></i>' for k, v in SHOW.items() if v == "Greek" for m in pno[k]["marks"] if m["kind"] == "c" and m["across"] is not None and m["up"] is not None)
 blocks = (f'<div><div class="block"><span>Typical wide Inca stone</span><i style="left:{pair["left"]:.0%};bottom:{up:.0%}"></i><i style="left:{pair["right"]:.0%};bottom:{up:.0%}"></i></div></div>'
-          f'<div><div class="block"><span>Typical Greek block</span><i style="left:50%;bottom:{pno["Didyma, Temple of Apollo"]["median_up"]:.0%}"></i></div></div>')
+          f'<div><div class="block"><span>Greek nubs we could place, on one block</span>{greek}</div></div>')
 save("segesta.jpg", crop(photo(23934157), 0, .25, 1, .85))
-fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls), stones=sum(len(d["stones"]) for k, d in walls.items() if k != SAME_WALL) + len(load("docs/drawings/delphi-03-theatre/stones.json")["stones"]), catalogue=f"{len(cat):,}", table=table,
+# the same stone measured from two photos shows how far our numbers can be trusted
+twice = load("data/overlaps.json")
+both = []
+for o in twice["pairs"]:
+    A, B = ({t["id"]: t for t in load(f"docs/drawings/{o[k]}/stones.json")["stones"]} for k in "ab")
+    both += [(A[i], B[j]) for i, j, _ in o["same"] if not A[i]["cut_off"] and not B[j]["cut_off"]]
+same = lambda k: sum(a[k] == b[k] for a, b in both)
+fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls) + 1, stones=twice["unique_stones"], outlines=twice["outlines"], differentwalls=len(walls) + 1 - len(twice["pairs"]), checked=len(both), sameshape=same("shape"), samesides=same("sides"), sameflag=same("small_connector"), catalogue=f"{len(cat):,}", table=table,
             nubstones=nub["stones"], nubclear=nub["clear"], nubbroken=nub["marks"] - nub["clear"],
             nublow=nub["height"]["within_bottom_quarter"], nubheight=nub["height"]["n"],
             nubratio=f'{nub["clear_only"]["mean_two"] / nub["clear_only"]["mean_one"]:.1f}',
@@ -100,11 +108,13 @@ fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls), stones=sum(len
             data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 def inline(t):
     t = html.escape(t, quote=False)
-    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    code = []
+    t = re.sub(r"`([^`]+)`", lambda m: code.append(m[1]) or f"\x00{len(code) - 1}\x00", t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r'(?<!["=>])(https?://[^\s;,<]*[^\s;,<.)])', lambda m: f'<a href="{m[1]}">{re.sub("^https?://(www[.])?", "", m[1])}</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-    return re.sub(r"(?<![*\w])\*([^*]+)\*(?![*\w])", r"<em>\1</em>", t)
+    t = re.sub(r"(?<![*\w])\*([^*]+)\*(?![*\w])", r"<em>\1</em>", t)
+    return re.sub("\x00(\\d+)\x00", lambda m: f"<code>{code[int(m[1])]}</code>", t)
 
 
 def markdown(path):
@@ -114,6 +124,9 @@ def markdown(path):
     out, kind = [], None
     for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
         line = re.sub(r"^\s*>\s?", "", line)
+        if kind == "ol" and re.match(r"\s+[-*] ", line):  # a list inside a numbered item
+            out[-1] = re.sub(r"(</ul>)?</li>$", "", out[-1]) + ("" if out[-1].endswith("</ul></li>") else "<ul>") + f"<li>{inline(line.strip()[2:])}</li></ul></li>"
+            continue
         head, item = re.match(r"(#+) (.*)", line), re.match(r"\s*(?:([-*])|\d+\.) (.*)", line)
         row = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else None
         new = ("ul" if item[1] else "ol") if item else "table" if row else None
