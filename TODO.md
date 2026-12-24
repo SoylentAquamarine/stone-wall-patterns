@@ -4,7 +4,6 @@ Written by the weekly review on 24 December 2026. The worker takes the first unt
 
 ## For the worker
 
-- [ ] **Didyma nubs in the 3D walk.** In `docs/walk/tex/walls.json`, in the `didyma-01` entry, change the kind of `[0.4967, 0.152, "c"]` and `[0.53, 0.8175, "c"]` to `"b"`. They are the two square marks already downgraded in `data/traces.json` (`[745, 290, "b"]` and `[795, 1560, "b"]` on a 1,500-pixel-wide image). Change nothing else and keep the file on one line. Done when `didyma-01` lists four `"c"` and two `"b"`.
 - [ ] **Wrong trilithon on the sites page.** In `tools/sites.html`, the 1958 Stonehenge caption and alt text say "the year the great trilithon was lifted back up". The one put back in 1958 was the west trilithon (stones 57 and 58, lintel 158), which fell in January 1797. The Great Trilithon is stones 55 and 56. Confirm with https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/ and reword both. Done when neither says "great trilithon".
 - [ ] **Greek nubs: halfway up, not proven central.** `data/nub_sites.json` shows the clear Greek nubs sit about halfway up their blocks (typical 0.43 at Didyma, 0.48 at Delphi). But only 5 of the 8 can be placed across the block, because the others run off the photo, and those 5 range from 0.28 to 0.56. In `tools/nubs.html`, reword "close to the middle", the heading "Low and paired, or single and central" and the lead, and fix "near the middle" in `README.md`, so they say "about halfway up" and give the range across. Done when no sentence claims the nubs sit in the middle across the block.
 - [ ] **Coricancha camera angle.** The Coricancha photo (Commons 8906113) is taken at a steep angle: the courses run sharply towards the left, so far stones look smaller. Its only flagged "small stone among bigger ones" (stone 8, centre at about x 94, y 287) is one of those far stones, so the flag is probably caused by the angle. In `tools/page.html`, add one or two plain sentences saying so in the "Square or irregular?" section, and soften "among the most regular". Done when the page warns that this photo is oblique and that its flagged small stone is probably not real.
@@ -65,6 +64,7 @@ Written by the weekly review on 24 December 2026. The worker takes the first unt
 
 ## Done
 
+- [x] Didyma nubs in the 3D walk: in `docs/walk/tex/walls.json`, `didyma-01` now lists four `"c"` and two `"b"` (the two square marks), file still one line.
 - [x] Weekly review, 24 December 2026: checked Engelbach's figures in his own text (5 mm an hour confirmed), the 1797 and 1958 Stonehenge dates, and the pages of Protzen 1987. Rewrote `PLAN.md` and started this list.
 - [x] Added a sources page, and put the plan and to-do list on the website.
 - [x] Split the scheduled job into a weekly review and a worker every three hours.
