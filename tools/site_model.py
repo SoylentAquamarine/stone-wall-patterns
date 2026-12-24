@@ -1,0 +1,146 @@
+"""Turn open map data into the 3D sites: python tools/site_model.py
+Reads data/maps/ (wall and building lines from OpenStreetMap, heights from the Copernicus 30 m model)
+and writes docs/visit/data/<place>.json, <place>-ground.bin (1 m grid, centimetres) and <place>-far.bin (the real skyline)."""
+import json, math
+from pathlib import Path
+import cv2
+import numpy as np
+from scipy import ndimage, sparse
+from scipy.sparse.linalg import cg
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "visit" / "data"
+# centre, half size east-west and north-south in metres, usual step at a terrace wall
+PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2.2),
+          "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2)}
+BIG = "Murallas de Sacsayhuamán"          # the three giant zigzag walls
+RINGS, SPOKES = 150, 480
+
+
+def build(place, c, half, step):
+    la0, lo0 = c
+    kx, ky = 111320 * math.cos(math.radians(la0)), 110650
+    m = json.loads((ROOT / f"data/maps/{place}-heights.json").read_text())
+    dem = cv2.imread(str(ROOT / f"data/maps/{place}-heights.png"), -1).astype(np.float64) * m["unit"] + m["min"]
+    bad = dem < 500
+    if bad.any():
+        dem = dem[tuple(ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True))]
+    smooth = ndimage.spline_filter(dem, order=3)
+
+    def real(x, z):  # metres above sea level at x east, z south of the centre
+        lon, lat = lo0 + x / kx, la0 - z / ky
+        return ndimage.map_coordinates(smooth, [(lat - m["north"]) / m["dy"] - .5, (lon - m["west"]) / m["dx"] - .5], order=3, prefilter=False, mode="nearest")
+
+    osm = json.loads((ROOT / f"data/maps/{place}-osm.json").read_text(encoding="utf-8"))["features"]
+    xy = lambda pts: np.array([[(a - lo0) * kx, -(b - la0) * ky] for a, b in pts])
+    inside = lambda p, pad=0: (abs(p[:, 0]) < half[0] - pad).all() and (abs(p[:, 1]) < half[1] - pad).all()
+    walls, houses, woods, paths, names = [], [], [], [], []
+    for f in osm:
+        t = f["tags"]
+        if "point" in f:
+            p = xy([f["point"]])
+            if inside(p):
+                names.append([t["name"], *p[0].round(1).tolist()])
+        lines = [f["line"]] if "line" in f else [l for _, l in f.get("rel", [])]
+        for l in lines:
+            p = xy(l)
+            if len(p) < 2:
+                continue
+            if t.get("natural") in ("wood", "scrub") or t.get("landuse") == "forest":
+                woods.append(p)
+            if "highway" in t:
+                paths.append((p, t["highway"]))
+                continue
+            if not inside(p, 3):
+                continue
+            if "building" in t:
+                if t.get("name") == "Muyuqmarka":
+                    continue
+                houses.append(dict(p=p, ruin=t["building"] == "ruins", name=t.get("name", "")))
+            elif t.get("barrier") in ("wall", "retaining_wall", "city_wall"):
+                big = t.get("name") == BIG and t["barrier"] == "retaining_wall"
+                walls.append(dict(p=p, hold=t["barrier"] == "retaining_wall", big=big, old=place != "sacsayhuaman" or "ruins" in t or big))
+
+    # ground: a 1 m grid that keeps the real slope but steps at every wall
+    W, H = 2 * half[0] + 1, 2 * half[1] + 1
+    gx, gz = np.meshgrid(np.arange(W) - half[0], np.arange(H) - half[1])
+    h0 = real(gx.astype(float), gz.astype(float))
+    lab, near = np.zeros((H, W), np.int32), np.zeros((H, W), np.uint8)
+    jump = np.zeros((H, W), np.float32)
+    # each cell edge crossed by a wall is cut; cutx is between (i,j),(i,j+1), cuty between (i,j),(i+1,j)
+    cutx, cuty = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+    for w in walls:
+        q = w["p"] + np.array(half)
+        d = 4.6 if w["big"] else step if w["hold"] else .8 if place == "sacsayhuaman" else .4
+        for (x0, z0), (x1, z1) in zip(q[:-1], q[1:]):
+            L = math.hypot(x1 - x0, z1 - z0)
+            if L < .05:
+                continue
+            for i in range(int(math.floor(min(z0, z1))), int(math.ceil(max(z0, z1))) + 1):   # grid rows it crosses
+                if min(z0, z1) <= i < max(z0, z1):
+                    x = x0 + (i - z0) / (z1 - z0) * (x1 - x0)
+                    j = int(math.floor(x))
+                    if 0 <= i < H and 0 <= j < W - 1:
+                        cutx[i, j] = max(cutx[i, j], d)
+            for j in range(int(math.floor(min(x0, x1))), int(math.ceil(max(x0, x1))) + 1):
+                if min(x0, x1) <= j < max(x0, x1):
+                    z = z0 + (j - x0) / (x1 - x0) * (z1 - z0)
+                    i = int(math.floor(z))
+                    if 0 <= j < W and 0 <= i < H - 1:
+                        cuty[i, j] = max(cuty[i, j], d)
+        cv2.polylines(near, [np.round(q).astype(np.int32)], False, 1, 1)
+    far = ndimage.distance_transform_edt(near == 0)
+    trust = np.where(far < 6, 1 / 14 ** 2, np.clip((far - 6) / 10, 0, 1) ** 2 * .5 + 1 / 14 ** 2)
+    # push the steps apart: which side is higher comes from the real slope
+    s = ndimage.gaussian_filter(h0, 7)
+    gzv, gxv = np.gradient(s)
+    n = W * H
+    idx = np.arange(n).reshape(H, W)
+    rows, cols, vals, rhs = [idx.ravel()], [idx.ravel()], [trust.ravel()], (trust * h0).ravel().copy()
+
+    def link(a, b, wt, d):  # wants h[b] - h[a] = d
+        rows.extend([a, b, a, b]); cols.extend([a, b, b, a]); vals.extend([wt, wt, -wt, -wt])
+        np.add.at(rhs, a, -wt * d); np.add.at(rhs, b, wt * d)
+    for cut, g, a, b in ((cutx[:, :-1], gxv[:, :-1], idx[:, :-1], idx[:, 1:]), (cuty[:-1], gzv[:-1], idx[:-1], idx[1:])):
+        c_ = cut.ravel() > 0
+        lean = np.clip(g.ravel() / .06, -1, 1)
+        wt = np.where(c_, .035, 1.0)
+        link(a.ravel(), b.ravel(), wt, np.where(c_, cut.ravel() * lean, 0.0))
+    A = sparse.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), (n, n))
+    h, info = cg(A, rhs, x0=h0.ravel(), rtol=1e-7, maxiter=4000, M=sparse.diags(1 / A.diagonal()))
+    h = h.reshape(H, W)
+    edge = np.minimum.reduce([gx + half[0], half[0] - gx, gz + half[1], half[1] - gz])
+    k = np.clip(edge / 25, 0, 1); k = k * k * (3 - 2 * k)
+    h = h0 * (1 - k) + h * k
+    base = math.floor(h.min()) - 5
+    steps = np.abs(np.diff(h, axis=0))[cuty[:-1] > 0]
+    print(place, "walls", len(walls), "houses", len(houses), "cg", info, "relief", round(h.min()), round(h.max()), "typical step", np.percentile(steps, [10, 50, 90]).round(2))
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.round((h - base) * 100).astype("<u2").tofile(OUT / f"{place}-ground.bin")
+
+    # skyline: rings around the site, finer near it
+    r = np.geomspace(min(half) * .93, 8900, RINGS)
+    a = np.arange(SPOKES) / SPOKES * 2 * math.pi
+    # the inner rings follow the square edge of the grid so the two meet
+    sq = np.minimum(half[0] / np.maximum(abs(np.cos(a)), 1e-9), half[1] / np.maximum(abs(np.sin(a)), 1e-9)) - 1
+    mix = np.clip(np.linspace(1, -2.0, RINGS), 0, 1)[:, None]
+    R = np.maximum(sq[None] * (r[:, None] / r[0]), 0) * mix + r[:, None] * (1 - mix)
+    R = np.maximum.accumulate(R, 0)
+    X, Z = R * np.cos(a), R * np.sin(a)
+    Y = real(X, Z)
+    X.astype("<f4"); far_out = np.concatenate([R.astype("<f4").ravel(), (Y - base).astype("<f4").ravel()])
+    far_out.astype("<f4").tofile(OUT / f"{place}-far.bin")
+
+    r1 = lambda p: np.round(p, 2).tolist()
+    json.dump(dict(place=place, lat=la0, lon=lo0, base=base, half=list(half), rings=RINGS, spokes=SPOKES,
+                   walls=[dict(p=r1(w["p"]), k=2 if w["big"] else 1 if w["hold"] else 0) for w in walls if w["old"]],
+                   houses=[dict(p=r1(g["p"]), r=int(g["ruin"]), n=g["name"]) for g in houses],
+                   paths=[dict(p=r1(np.clip(p, [-half[0], -half[1]], half)), k=k) for p, k in paths if (abs(p) < np.array(half) * 1.0).all(1).any()],
+                   woods=[r1(p) for p in woods], names=names),
+              open(OUT / f"{place}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return h, walls, houses, names, half
+
+
+if __name__ == "__main__":
+    for k, v in PLACES.items():
+        build(k, **v)

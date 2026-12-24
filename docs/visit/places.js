@@ -1,0 +1,59 @@
+// Every place you can visit. To add one: add its map to tools/site_model.py, run it, then describe it here.
+// at = where you stand, look = what you face (x east, z south, h metres above the ground there)
+export const PLACES = {
+  'machu-picchu': {
+    name: 'Machu Picchu', where: 'Peru', img: 'machu-picchu.jpg', sun: [.62, .60, -.42], green: true, wall: 1.7, bird: [250, 95, 300],
+    blurb: 'The whole ridge-top town, with its real terraces, houses and mountains.',
+    stops: [
+      { name: 'The classic view', at: [38, 172], look: [-40, -60, 0],
+        en: "Hello! I'm Wayra, and this is Machu Picchu! All of it. Every terrace and house stands where the real one stands. That sharp peak behind the town is Huayna Picchu.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Machu Picchu! Entero. Cada terraza y cada casa está donde está la de verdad. Ese pico detrás del pueblo es Huayna Picchu.' },
+      { name: 'The terraces', at: [70, 92], look: [120, 60, 0],
+        en: 'These steps held the mountain in place and grew food. Under the soil the builders laid gravel and stone chips, so heavy rain drains away and nothing slides.',
+        es: 'Estos escalones sostenían la montaña y daban comida. Debajo de la tierra pusieron grava y piedra picada, para que la lluvia se escurra y nada se caiga.' },
+      { name: 'The city gate', at: [-30, 122], look: [-24, 100, 1.5],
+        en: 'This was the main way into town. A traveller on the Inca road came in here and saw the whole city open up.',
+        es: 'Esta era la entrada principal. Quien llegaba por el camino inca entraba por aquí y veía aparecer toda la ciudad.' },
+      { name: 'Temple of the Sun', at: [20, 47], look: [5.6, 36.5, 2],
+        en: 'The curved wall is the Temple of the Sun. Around the June solstice, the morning sun shines through one of its windows. Below it is a cave with finely cut stone.',
+        es: 'El muro curvo es el Templo del Sol. Cerca del solsticio de junio, el sol de la mañana entra por una de sus ventanas. Debajo hay una cueva con piedra muy bien labrada.' },
+      { name: 'The Sacred Plaza', at: [-50, 0], look: [-64, -20, 2],
+        en: 'Here are the biggest cut stones in town: the Main Temple, and beside it the Temple of the Three Windows, which look toward the sunrise.',
+        es: 'Aquí están las piedras labradas más grandes: el Templo Principal y, al lado, el Templo de las Tres Ventanas, que miran hacia el amanecer.' },
+      { name: 'Intihuatana', at: [-88, -66], look: [-95.7, -74.7, 1],
+        en: 'The Intihuatana, carved from the living rock! The name means something like "the place where the sun is tied". What it was really for is still debated.',
+        es: '¡El Intihuatana, tallado en la roca viva! El nombre quiere decir algo como "donde se amarra el sol". Todavía se discute para qué servía.' },
+      { name: 'The Sacred Rock', at: [-97, -207], look: [-108, -222, 1.5],
+        en: 'The Sacred Rock. Look at its top edge, then at the mountains behind. Many visitors think the shape copies the skyline. Do you see it?',
+        es: 'La Roca Sagrada. Miren el borde de arriba y luego las montañas de atrás. Muchos piensan que copia su forma. ¿Lo ven?' },
+      { name: 'Temple of the Condor', at: [38, -8], look: [27.8, -19.2, 1],
+        en: 'The Temple of the Condor. The rocks spread out like two great wings. And speaking of condors, press the bird, and you can fly one!',
+        es: 'El Templo del Cóndor. Las rocas se abren como dos grandes alas. Y hablando de cóndores: ¡toquen el pájaro y podrán volar uno!' }]
+  },
+  sacsayhuaman: {
+    name: 'Sacsayhuamán', where: 'Peru', img: 'sacsayhuaman.jpg', sun: [.45, .62, -.5], green: false, wall: .8, bird: [-60, 60, -170],
+    blurb: 'The three giant zigzag walls, the hilltop towers and the great circle.',
+    stops: [
+      { name: 'The great field', at: [-30, -2], look: [-20, 60, 3],
+        en: "Hello! I'm Wayra, and this is Sacsayhuamán! Three giant zigzag walls, one above the other, running for hundreds of metres. Every bend is where the real bend is.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Sacsayhuamán! Tres muros gigantes en zigzag, uno encima del otro, a lo largo de cientos de metros. Cada esquina está donde está la de verdad.' },
+      { name: 'Under the zigzag', at: [-62, 24], look: [-58, 42, 2.5],
+        en: 'Now stand right underneath. The biggest stones are down here, at the outer corners. Some are taller than two people, and may weigh over a hundred tons!',
+        es: 'Ahora pónganse justo debajo. Las piedras más grandes están aquí, en las esquinas de afuera. ¡Algunas son más altas que dos personas y pueden pesar más de cien toneladas!' },
+      { name: 'The round tower', at: [-62, 112], look: [-88, 126, .5],
+        en: 'Three rings of stone! This was the base of Muyuqmarka, a tall round tower. After the conquest it was pulled down, and stones from up here went to build Cusco.',
+        es: '¡Tres anillos de piedra! Esta era la base de Muyuqmarka, una torre redonda muy alta. Después de la conquista la derribaron, y muchas piedras de aquí arriba se usaron para construir el Cusco.' },
+      { name: "The Inca's Throne", at: [-6, -58], look: [-8.6, -75, 1],
+        en: "People call this rock the Inca's Throne. Steps and seats are cut into it, sharp and clean. Did a ruler sit here to watch ceremonies? It's a nice story, but nobody knows.",
+        es: 'A esta roca la llaman el Trono del Inca. Tiene escalones y asientos tallados, muy limpios. ¿Se sentaba aquí el Inca a ver ceremonias? Es una linda historia, pero nadie lo sabe.' },
+      { name: 'The rock slide', at: [18, -112], look: [5, -131, 0],
+        en: 'Suchuna, the slide! The bare rock here is smooth and grooved, and people really do slide down it.',
+        es: '¡Suchuna, el resbaladero! La roca aquí es lisa y tiene canales, ¡y la gente de verdad se desliza!' },
+      { name: 'The great circle', at: [74, -176], look: [74, -212, 0],
+        en: 'This great circle is called the Qocha, which means lake. It was buried for centuries. Many researchers think it held water.',
+        es: 'A este gran círculo lo llaman Qocha, que significa laguna. Estuvo enterrado por siglos. Muchos investigadores creen que guardaba agua.' }]
+  }
+};
+export const MORE = [
+  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'Every surviving stone in its place, with a slider through 5,000 years.' },
+  { name: 'The wall gallery', where: 'Peru, Greece and Easter Island', img: '../img/walk.jpg', url: '../walk/', blurb: 'Real walls up close, made from photos, on an imagined path.' }];

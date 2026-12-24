@@ -1,6 +1,7 @@
 import * as THREE from '../walk/three.module.min.js';
 import { U, dress, sky } from '../walk/world.js';
 import { Guide } from '../walk/guide.js';
+import { speak, hush, language, selector } from '../walk/voice.js';
 import { TIMES, stones, DIG, axis, polar } from './stones.js';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), touch = matchMedia('(pointer:coarse)').matches;
@@ -167,14 +168,14 @@ const pad = $('pad'), knob = $('knob'); let pid = null; const padMove = e => { c
 pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapture(pid); padMove(e); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) padMove(e); }); ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { pid = null; stick.x = stick.y = 0; knob.style.transform = ''; }));
 
 // ---------- talking and the slider ----------
-let talkUntil = 0, voice = null; const speech = 'speechSynthesis' in window, pick = () => { const v = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); voice = v.find(x => /es.(PE|419|MX|US|CO)/i.test(x.lang)) || v[0] || null; };
-if (speech) { pick(); speechSynthesis.onvoiceschanged = pick; }
-function say(s) { talkUntil = performance.now() + 1200 + s.length * 66; if (speech) { speechSynthesis.cancel(); if (sound && voice) { const u = new SpeechSynthesisUtterance(s); u.lang = voice.lang; u.voice = voice; u.pitch = 1.12; u.onend = () => talkUntil = performance.now() + 150; talkUntil = performance.now() + 60000; speechSynthesis.speak(u); } } }
+let talkUntil = 0;
+function say(t) { talkUntil = speak(t, sound, () => talkUntil = performance.now() + 150); }
+selector($('lang'), () => show(now));
 const KNOW = { seen: 'Seen: recorded in photographs or surveys', documented: 'Documented: from excavation or historical records', guessed: 'Partly guessed: missing stones are filled in' };
 function show(i, quiet) {
   now = i; const t = TIMES[i]; $('slide').value = i; $('slide').setAttribute('aria-valuetext', t.big + ': ' + t.head);
-  $('year').textContent = t.big; $('headline').textContent = t.head; $('text').textContent = t.text; $('guess').textContent = t.guess; $('guess').hidden = !t.guess; $('know').textContent = KNOW[t.know]; $('know').className = t.know; $('es').textContent = '“' + t.es + '”';
-  document.querySelectorAll('#ticks button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (started && !quiet) say(t.es);
+  $('year').textContent = t.big; $('headline').textContent = t.head; $('text').textContent = t.text; $('guess').textContent = t.guess; $('guess').hidden = !t.guess; $('know').textContent = KNOW[t.know]; $('know').className = t.know; $('es').hidden = language() !== 'es'; $('es').textContent = '“' + t.es + '”';
+  document.querySelectorAll('#ticks button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (started && !quiet) say(t);
 }
 $('slide').max = TIMES.length - 1; $('slide').oninput = e => { stopPlay(); show(+e.target.value); };
 TIMES.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.y < 0 ? -t.y + ' BC' : t.y === 2026 ? 'Today' : t.y; b.onclick = () => { stopPlay(); show(i); }; $('ticks').append(b); });
@@ -182,7 +183,7 @@ let timer = 0; const stopPlay = () => { playing = false; clearTimeout(timer); $(
 $('play').onclick = () => { if (playing) return stopPlay(); playing = true; $('play').textContent = 'Pause'; if (now === TIMES.length - 1) show(0); else show(now + 1); const step = () => { if (!playing) return; if (performance.now() < talkUntil + 1500 || Math.abs(T - now) > .01) return timer = setTimeout(step, 400); if (now >= TIMES.length - 1) return stopPlay(); show(now + 1); timer = setTimeout(step, 3500); }; timer = setTimeout(step, 3500); };
 function draw() { drawing = !drawing; wipeTo = drawing ? 1300 : -2; $('draw').setAttribute('aria-pressed', drawing); $('draw').textContent = drawing ? 'Show realistic' : 'Show line drawing'; }
 $('draw').onclick = draw; $('mark').onclick = () => { guessU.value = guessU.value ? 0 : 1; $('mark').setAttribute('aria-pressed', !!guessU.value); };
-$('sound').onclick = () => { sound = !sound; $('sound').textContent = sound ? 'Voice on' : 'Voice off'; $('sound').setAttribute('aria-pressed', sound); if (!sound && speech) speechSynthesis.cancel(); talkUntil = Math.min(talkUntil, performance.now() + 2500); };
+$('sound').onclick = () => { sound = !sound; $('sound').textContent = sound ? 'Voice on' : 'Voice off'; $('sound').setAttribute('aria-pressed', sound); if (!sound) hush(); talkUntil = Math.min(talkUntil, performance.now() + 2500); };
 $('info').onclick = () => { const c = $('card').classList.toggle('small'); $('info').textContent = c ? 'Read more' : 'Read less'; };
 $('go').onclick = () => { started = true; $('start').hidden = true; $('hud').hidden = false; pad.hidden = !touch; view(0); show(TIMES.length - 1); };
 

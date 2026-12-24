@@ -1,7 +1,7 @@
 // Shared look: every material can turn into a line drawing, spreading out from the visitor.
 import * as THREE from './three.module.min.js';
 
-export const U = { uWipe: { value: -2 }, uEye: { value: new THREE.Vector3() }, uTime: { value: 0 } };
+export const U = { uWipe: { value: -2 }, uEye: { value: new THREE.Vector3() }, uTime: { value: 0 }, uFade: { value: new THREE.Vector2(30, 130) } };
 export const PAPER = 'vec3(.965,.955,.925)', INK = 'vec3(.13,.16,.19)';
 
 const NOISE = `
@@ -23,7 +23,7 @@ export function dress(mat, opts = {}) {
         #endif
         vWP=(modelMatrix*wq).xyz; vLU=uv;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vWP; varying vec2 vLU; uniform float uWipe; uniform vec3 uEye; uniform float uTime;
+      varying vec3 vWP; varying vec2 vLU; uniform float uWipe; uniform vec3 uEye; uniform float uTime; uniform vec2 uFade;
       ${opts.line ? 'uniform sampler2D uLine;' : ''}${NOISE}`)
       .replace('#include <map_fragment>', `#include <map_fragment>\n${opts.color || ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${opts.bump || ''}`)
@@ -34,7 +34,7 @@ export function dress(mat, opts = {}) {
         ${opts.line ? 'ln=texture2D(uLine,vLU).r;' : opts.ink || 'ln=smoothstep(.12,.42,abs(dot(normalize(normal),normalize(vViewPosition))));'}
         float shade=.86+.14*clamp(dot(normal,normalize(vec3(.4,.7,.5))),0.,1.);
         vec3 page=mix(${INK},${PAPER}*shade,ln);
-        page=mix(page,${PAPER},smoothstep(30.,130.,wd)*.85);
+        page=mix(page,${PAPER},smoothstep(uFade.x,uFade.y,wd)*.85);
         gl_FragColor.rgb=mix(gl_FragColor.rgb,page,wm);
         gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.64,.26,.11),smoothstep(.7,0.,abs(wd-uWipe))*step(.5,uWipe)*step(uWipe,150.)*.8);`);
   };
