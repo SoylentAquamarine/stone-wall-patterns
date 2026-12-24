@@ -23,6 +23,8 @@ if (-not $p.WaitForExit(25 * 60000)) { Stop-Process -Id $p.Id -Force; Log 'stopp
 $r = Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($p.ExitCode -or $r.is_error) { Log "failed: $($r.result)"; exit 1 }
 git add -A; $files = @(git diff --cached --name-only)
+# rebuild the pages, but never run code that Claude just changed and nobody has read
+if ($files -and -not ($files -match '\.py$')) { python -X utf8 tools\build_site.py | Out-Null; git add -A; $files = @(git diff --cached --name-only | Where-Object { $_ -notmatch '^(docs/[a-z]+\.html|photos/CREDITS\.md)$' }) }
 if (-not $files) { Log 'nothing to change'; exit 0 }
 if ($files.Count -gt 6 -or ($files -match '^(photos/|data/catalog\.json|tools/jobs/(run\.ps1|brief\.md)|\.github/|wrangler)')) { Log "stopped: touched files it shouldn't: $($files -join ', ')"; exit 1 }
 $body = Join-Path $base 'pr.md'; [IO.File]::WriteAllText($body, $r.result + "`n`nMade by the scheduled Claude Code job. Nothing is live until you merge this.")
