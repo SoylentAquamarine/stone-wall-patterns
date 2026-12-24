@@ -114,7 +114,10 @@
   "name": "Machu Picchu",
   "place": "Urubamba, Peru",
   "categories": [
-   "Machu Picchu"
+   "Machu Picchu",
+   "Machu Picchu in the 1920s",
+   "Machu Picchu in the 1930s",
+   "Hiram Bingham (1875-1956)"
   ]
  },
  "coricancha": {
@@ -141,6 +144,21 @@
    "Pashupati seal",
    "Göbekli Tepe",
    "Staff God"
+  ]
+ },
+ "stonehenge": {
+  "name": "Stonehenge",
+  "place": "Wiltshire, England",
+  "categories": [
+   "Stonehenge in the 17th century",
+   "Stonehenge in the 18th century",
+   "Stonehenge in the 19th century",
+   "Stonehenge in the 1900s",
+   "Stonehenge in the 1910s",
+   "Stonehenge in the 1920s",
+   "Stonehenge in the 1950s",
+   "Stonehenge from the north east",
+   "Stonehenge from the inside"
   ]
  }
 }
