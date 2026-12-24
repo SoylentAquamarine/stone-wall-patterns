@@ -19,7 +19,7 @@ export async function start(key) {
   const G = (x, z) => Math.abs(x) < HX - 1 && Math.abs(z) < HZ - 1 ? inner(x, z) : outer(x, z);
 
   const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, HI ? 2 : 1.25)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, HI ? 2 : 1.25)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .15, 14000); scene.fog = new THREE.FogExp2(0xb4c6d4, .000135); U.uFade.value.set(500, 5200);
   const SUN = V(...P.sun).normalize(), sun = new THREE.DirectionalLight(0xffe8c8, 3.6); sun.castShadow = true; sun.shadow.mapSize.setScalar(HI ? 4096 : 2048); sun.shadow.bias = -.0005;
   scene.add(sun, sun.target, new THREE.HemisphereLight(0xc6dcf0, 0x7a7c62, 1.35));
@@ -218,6 +218,9 @@ export async function start(key) {
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 74 : 60; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   function bump() { for (const [x0, z0, x1, z1] of boxes) { if (Math.abs(x0 - pos.x) > 30 || Math.abs(z0 - pos.z) > 30) continue; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz, t = clamp(((pos.x - x0) * dx + (pos.z - z0) * dz) / L, 0, 1), ax = pos.x - x0 - dx * t, az = pos.z - z0 - dz * t, d = Math.hypot(ax, az), inside = (dx * az - dz * ax) > 0, R = inside ? 1.05 : .32; if (d < R && d > 1e-4) { pos.x += ax / d * (R - d); pos.z += az / d * (R - d); } } }
 
+  // keep it smooth: draw fewer pixels on slower machines, more on faster ones
+  const most = Math.min(devicePixelRatio, HI ? 2 : 1.25); let sharp = most, slow = 0, count = 0, before = 0, shade = '', ticks = 0;
+  function pace(n) { const d = n - before; before = n; if (d > 250) return; slow += d; if (++count < 30) return; const ms = slow / count; slow = count = 0; const want = ms > 24 ? sharp * Math.max(.75, Math.sqrt(20 / ms)) : ms < 17.5 && sharp < most ? sharp * 1.06 : sharp, to = clamp(want, Math.min(.6, most), most); if (Math.abs(to - sharp) > .03) { sharp = to; renderer.setPixelRatio(sharp); size(); } }
   let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);
   function frame(n) {
     const dt = Math.min(.05, (n - last) / 1000); last = n; U.uTime.value += dt; const K = k => keys[k] || 0, fast = K('ShiftLeft') || K('ShiftRight');
@@ -246,10 +249,11 @@ export async function start(key) {
     const q = rad / 8, cx = camera.position.x - Math.sin(yaw) * rad * .62, cz = camera.position.z - Math.cos(yaw) * rad * .62; sun.target.position.set(Math.round(cx / q) * q, 0, Math.round(cz / q) * q); sun.target.position.y = G(sun.target.position.x, sun.target.position.z); sun.position.copy(sun.target.position).addScaledVector(SUN, 650);
     turf.visible = above < 24; if (turf.visible) mow(camera.position.x - Math.sin(yaw) * 12, camera.position.z - Math.cos(yaw) * 12);
     guide.talk += ((n < talkUntil ? 1 : 0) - guide.talk) * Math.min(1, dt * 6); guide.update(dt, camera.position); guide.root.position.y = G(guide.root.position.x, guide.root.position.z);
+    const sk = sun.target.position.x + ',' + sun.target.position.z + ',' + rad + roofs.visible; if (sk !== shade || (++ticks % (above < 24 ? 3 : 8) === 0 && (mode === 'walk' || above < 40))) { shade = sk; renderer.shadowMap.needsUpdate = true; }
     renderer.render(scene, camera);
     const show = names || mode !== 'walk', used = []; tags.map((t, i) => { const s = P.stops[i]; tmp.set(s.look[0], G(s.look[0], s.look[1]) + 9, s.look[1]); const d = tmp.distanceTo(camera.position); tmp.project(camera); return { t, d, x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, on: s.tag !== 0 && show && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1 }; }).sort((a, b) => a.d - b.d).forEach(q => { q.on &&= !used.some(u => Math.abs(u.x - q.x) < 170 && Math.abs(u.y - q.y) < 30); if (q.on) { used.push(q); q.t.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-100%)`; } q.t.hidden = !q.on; });
   }
   $('help').textContent = TIPS.walk; pad.hidden = !touch; go(0, true); frame(last + 16); $('load').hidden = true; $('hud').hidden = false;
   if (Q.has('test')) window.T = { frame: (k = 1) => { for (let i = 0; i < k; i++) frame(last + 45); }, go: i => go(i, true), mode: m => setMode(m, m === 'walk'), cam(x, z, h, lx, lz, lh = 0) { setMode('drone'); pos.set(x, G(x, z) + h, z);[yaw, pitch] = aim(pos, V(lx, G(lx, lz) + lh, lz)); vel.set(0, 0, 0); this.frame(3); }, roofs: v => roofs.visible = v, ink: v => { U.uWipe.value = wipeTo = v ? 9500 : -2; }, bird(x, z, h, y) { setMode('bird'); fly.p.set(x, G(x, z) + h, z); fly.yaw = y; fly.climb = 0; fly.boost = 0; fly.snap = 0; this.frame(8); }, key: (k, v) => keys[k] = v, info: () => ({ ...renderer.info.render, p: camera.position.toArray().map(v => +v.toFixed(1)) }) };
-  else renderer.setAnimationLoop(frame);
+  else renderer.setAnimationLoop(n => { pace(n); frame(n); });
 }
