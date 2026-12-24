@@ -5,3 +5,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | When (New York) | Who | Model | Job | What |
 |---|---|---|---|---|
 | 2026-12-24 10:09 | ChatGPT | gpt-6.3-astra | review | ChatGPT weekly review |
+| 2026-12-24 10:11 | ChatGPT | gpt-6.2-sol | work | Whole-site galleries show all four views |
