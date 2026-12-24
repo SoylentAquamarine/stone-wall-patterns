@@ -8,63 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
-<style>
-:root{--granite:#dde2e3;--pale:#eff2f2;--ink:#1d2932;--slate:#33434e;--moss:#47663f;--iron:#a3421c;--line:#a9b4b8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--granite);color:var(--ink);font:400 1.12rem/1.65 Literata,Georgia,serif}
-h1,h2,h3,button,nav,th,.stat{font-family:"Familjen Grotesk",system-ui,sans-serif}
-h1{font-size:clamp(2.7rem,8vw,6rem);line-height:.95;letter-spacing:-.035em;margin:0;max-width:11ch}
-h2{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 1.1rem;max-width:20ch}
-h3{font-size:1.3rem;line-height:1.25;margin:2rem 0 .4rem}
-p{max-width:66ch;margin:0 0 1.1rem}
-a{color:inherit;text-underline-offset:.18em}
-img{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid var(--iron);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
-header{padding:clamp(1.5rem,4vw,3rem) 0 0}
-.lead{font-size:1.28rem;margin:1.4rem 0 2rem;max-width:56ch}
-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding:1.1rem 0;font-weight:500}
-section{padding:clamp(3rem,7vw,5.5rem) 0}
-.pale{background:var(--pale)}
-.dark{background:var(--ink);color:#e7ecee}
-figure{margin:0}
-figcaption{font-size:.9rem;line-height:1.5;padding:.6rem 0 0;max-width:72ch;opacity:.86}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2rem 2.5rem;align-items:start;margin-top:2rem}
-.slider{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
-.slider .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at,50%))}
-.slider .bar{position:absolute;top:0;bottom:0;left:var(--at,50%);width:4px;margin-left:-2px;background:var(--iron);pointer-events:none}
-.slider .bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;background:var(--iron);clip-path:polygon(18% 6%,80% 0,100% 44%,78% 98%,22% 92%,0 48%)}
-.slider input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.slider:focus-within{outline:3px solid var(--iron);outline-offset:3px}
-.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
-button{font-size:1rem;font-weight:500;color:var(--ink);background:transparent;border:1.5px solid var(--slate);padding:.5rem .9rem;cursor:pointer;min-height:44px}
-button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stage{position:relative;background:#fff}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
-.stage polygon{fill:rgba(255,255,255,0);stroke:var(--iron);stroke-width:2.5;stroke-linejoin:round;cursor:pointer}
-.stage.lines img{visibility:hidden}
-.stage.lines polygon{stroke:var(--ink);fill:#fff}
-.stage.lines polygon.squared{fill:#cfdde3}
-.stage.lines polygon.small{fill:#e2a27f}
-.stage polygon:hover{fill:rgba(163,66,28,.25)}
-.stage polygon.on{fill:rgba(163,66,28,.55)!important}
-.read{min-height:3.4em;margin-top:1rem}
-.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.95rem;margin:.8rem 0 0;padding:0;list-style:none}
-.key i{display:inline-block;width:1.1em;height:.85em;margin-right:.45em;border:1.5px solid var(--ink)}
-.scroll{overflow-x:auto;margin:1.5rem 0}
-table{border-collapse:collapse;min-width:640px;width:100%;font-size:1rem;line-height:1.45}
-th,td{text-align:left;vertical-align:top;padding:.7rem 1.2rem .7rem 0;border-bottom:1px solid var(--line)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.guess{border-left:5px solid var(--moss);padding:.2rem 0 .2rem 1.2rem;margin:1.6rem 0}
-.guess p:last-child{margin:0}
-.dark .guess{border-color:#9dbb8f}
-.flat svg{display:block;width:100%;height:auto;background:#fff}
-.flat polygon{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;fill:#fff}
-.credits{font-size:.92rem;line-height:1.5;padding-left:1.1rem}
-.credits li{margin:.35rem 0;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap">
@@ -77,8 +21,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <input type="range" min="0" max="100" value="55" aria-label="Slide between the photo and the line drawing">
   </div>
   <figcaption>Sacsayhuamán, above Cusco, Peru. Drag to compare the photo with its line drawing. Photo: {{credit:542355}}</figcaption>
-  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="#nubs">Nubs</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
+  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="nubs.html">Nubs around the world</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="imagery.html">Handbags and big cats</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
 </header>
+
+<section class="dark" id="walk"><div class="wrap">
+  <h2>Walk among the stones</h2>
+  <p>We rebuilt the walls in 3D from the photos and line drawings. Stroll past Sacsayhuamán, down a Cusco street and through the gateway at Ollantaytambo with Wayra, a guide who speaks Spanish with English captions. One button turns the whole world into a line drawing.</p>
+  <a class="go" href="walk/">Start the 3D walk</a>
+  <figure class="hero3d"><a href="walk/"><img src="img/walk.jpg" loading="lazy" alt="A 3D scene of the Ollantaytambo gateway with a wild-haired guide in a striped poncho"></a><figcaption>The stones come from real photos. Their depth is estimated and the setting is imagined, so this isn't a survey of the real sites.</figcaption></figure>
+</div></section>
 
 <section class="pale" id="walls"><div class="wrap">
   <h2>Explore the walls</h2>
@@ -122,10 +73,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <h3>But we found no message</h3>
   <p>If the nubs were writing or counting, one stone's number should tell you something about the next. Reading left to right as 0, 1 or 2 nubs, it doesn't: random shuffles of the same stones looked at least as orderly {{seqchance}} of the time. The distance between the two nubs of a pair isn't a fixed unit either. It varies about fourfold.</p>
   <p>This only tests the simplest kind of code, on one wall, marked by one observer from a photo. It can't rule out something cleverer.</p>
-  <h3>What the rule suggests</h3>
-  <p><strong>Lifting and fitting.</strong> The rule matches what you'd want for levering a block up: one push point on a narrow stone, two on a wide one, both near the bottom. The site Earth As We Know It reached the same conclusion from other walls. It adds that about half the surviving nubs on Hatunrumiyoc street are chipped from below, as if by a pry bar. Builders in Egypt and Greece left similar lumps, called lifting bosses.</p>
-  <p><strong>Leftovers from the quarry.</strong> One independent writer, Jonatan Rydh, suggests they are stumps of stone legs that held the block up while it was cut free. He offers no archaeological study for it.</p>
-  <p><strong>Why are they still there?</strong> At Machu Picchu one stone was abandoned while its nubs were being chipped off, so many were meant to go. Those that stayed may show a job never finished, or somebody may have liked them.</p>
+  <h3>Then we looked further afield</h3>
+  <p>The same kind of nub turns up at Ollantaytambo, and on Greek walls too, but in a different place on the block.</p>
+  <a class="go" href="nubs.html">Compare nubs around the world</a>
 </div></section>
 
 <section class="dark" id="scoops"><div class="wrap">
@@ -171,9 +121,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <h2>How it was made</h2>
   <ol>
     <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
-    <li><p>Claude, an AI model, picks photos taken nearly face-on and marks each stone. On four walls the outline was then traced by software that follows the dark joints. On the other five, where the software struggled, Claude drew the outlines.</p></li>
+    <li><p>Claude, an AI model, picks photos taken nearly face-on and marks each stone. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
     <li><p>Another program measures each outline: sides, neighbours, size and how box-like it is.</p></li>
   </ol>
+  <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
   <h3>What to be careful about</h3>
   <p>Outlines are good to a few pixels, not exact. The photos aren't corrected for camera angle, so far-off stones look smaller. There is no scale in most photos, so sizes compare stones within one wall only. Deciding what counts as one stone is sometimes a judgement, and nobody has checked these drawings at the site.</p>
 </div></section>
@@ -190,7 +141,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <li>Jonatan Rydh, <a href="https://jonatanrydh.github.io/nubs-essay">essay on nubs</a>.</li>
     <li>Fertur Travel, <a href="https://www.fertur-travel.com/blog/">notes on Sacsayhuamán and the three worlds</a>; Audiala, <a href="https://audiala.com/en/peru/cusco/saqsaywaman">Saqsaywaman</a>.</li>
   </ul>
-  <h3>Photos on this page</h3>
+  <h3>Photos on this site and in the 3D walk</h3>
   <p>Photos were resized and some were cropped. Line drawings are adapted from them and carry the same licence as the photo they came from.</p>
   <ul class="credits">{{credits}}</ul>
   <p>Code, data and the full photo catalogue are in the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns">project repository</a>.</p>

@@ -2,21 +2,22 @@
 
 An archive of ancient walls built from irregular fitted stones, such as Sacsayhuamán in Peru. It collects openly licensed photos, turns them into line drawings, and measures the patterns.
 
-**Web page:** https://soylentaquamarine.github.io/stone-wall-patterns/
+**Website:** https://stone-wall-patterns.stephen-pleasants.workers.dev/
 
 ## What's here so far
 
 | | |
 |---|---|
-| Photos catalogued | 1,785, all from Wikimedia Commons, at 10 places |
-| Walls traced | 9 (Sacsayhuamán, Cusco, Easter Island, Delphi) |
-| Stones outlined | 258 |
-| Nub survey | 78 stones on the Inca Roca palace wall, Cusco |
+| Photos catalogued | 3,100, all from Wikimedia Commons |
+| Walls traced | 14, in Peru, Easter Island, Greece and Turkey |
+| 3D walk | 12 of those walls, with a Spanish-speaking guide and a line-drawing mode |
+| Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
 First findings, all from small samples:
 
-- **Nubs follow a builder's rule.** They sit low, and wide stones tend to have two. No left-to-right code was found.
+- **Nubs differ by region.** On the Inca walls they sit about a tenth of the way up the stone and wide stones often have two. On the Greek walls there is one per block, near the middle. No code was found.
 - **Scoop marks differ by place.** Aswan's are evenly spaced, about 30 cm. Longyou's are chisel lines in bands of about 60 cm. No published size was found for Sacsayhuamán's.
+- **Handbags** in ancient carvings are probably unrelated objects. **The Master of Animals** (a person gripping two beasts) did spread across Egypt and western Asia.
 - **Pictures in the stones** (paw, snake, duck, sun) are treated as cloud watching until they can be tested.
 
 ## Folders
@@ -24,8 +25,8 @@ First findings, all from small samples:
 - `data/catalog.json`: every photo found, with its author and licence
 - `data/traces.json`: the marks and outlines for each traced wall
 - `data/stones.csv`: one row of measurements per stone
-- `data/nub_test.json`: results of the nub tests
-- `docs/`: the web page, including `docs/drawings/` with a photo, line drawing (SVG) and measurements for each wall
+- `data/nub_test.json`, `data/nub_sites.json`: results of the nub tests
+- `docs/`: the website, including the 3D walk (`docs/walk/`) and `docs/drawings/` with a photo, line drawing (SVG) and measurements for each wall
 - `photos/`: downloaded photos, credited in `photos/CREDITS.md`
 - `tools/`: the programs
 
@@ -39,10 +40,12 @@ python tools/collect.py download ID   # fetch one by its catalogue number
 python tools/trace.py                 # make the drawings
 python tools/analyze.py               # measure them
 python tools/nub_code.py              # run the nub tests
-python tools/build_site.py            # rebuild the web page
+python tools/nub_sites.py             # compare nubs between sites
+python tools/relief.py                # make the 3D textures
+python tools/build_site.py            # rebuild the pages
 ```
 
-To add a wall, download its photo, add an entry to `data/traces.json`, name it in `tools/build_site.py`, then run the last four commands.
+To add a wall, download its photo, add an entry to `data/traces.json`, name it in `tools/build_site.py`, then run the commands from `trace.py` down. Walls with a `width` setting, and the 3D textures, need a sharp copy of the photo in `photos/hires/` (not stored here).
 
 ## Limits
 
@@ -56,11 +59,14 @@ Each photo keeps its own licence, listed in `photos/CREDITS.md` and `data/catalo
 
 ## Still to do
 
-- Trace more walls, including Ollantaytambo and the Italian ones at Alatri and Norba
-- Survey nubs on a second wall, to see if the rule holds
+- Trace more walls, including the Italian ones at Alatri and Norba
+- Measure the nubs at Segesta, Sicily
+- Try photo-based 3D capture (Gaussian splats) where enough photos overlap
 - Find photos with a scale, so scoop marks can be measured
 - Test whether animal shapes turn up more in Inca walls than Greek ones
 
 ## Changelog
 
 - 2026-12-24 (America/New_York), Claude: created the project. Catalogued 1,785 photos, traced 9 walls, ran the nub tests, and built the web page.
+- 2026-12-24 (America/New_York), Claude: added the 3D walk with a guide, five more traced walls, the nub comparison between Peru and Greece, and the page on handbags and big cats. Added Cloudflare settings (`wrangler.jsonc`).
+- 2026-12-24 (America/New_York), Claude: hand-trimmed one stray corner in `docs/walk/tex/cusco-05-long-wall-h.png`. Running `relief.py` again will bring it back.

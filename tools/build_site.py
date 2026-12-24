@@ -12,7 +12,7 @@ nub = load("data/nub_test.json")
 NAMES = {"sacsayhuaman-01": "Sacsayhuamán, big oval stone", "sacsayhuaman-02": "Sacsayhuamán, rough faces",
          "sacsayhuaman-03-snake": "Sacsayhuamán, the snake", "sacsayhuaman-04-duck": "Sacsayhuamán, the duck",
          "sacsayhuaman-05-paw": "Sacsayhuamán, the paw", "cusco-01-inca-roca": "Cusco, Inca Roca palace",
-         "cusco-04-coricancha": "Cusco, Coricancha", "vinapu-01": "Easter Island, Vinapu", "delphi-01": "Greece, Delphi"}
+         "cusco-04-coricancha": "Cusco, Coricancha", "cusco-05-long-wall": "Cusco, Inca Roca (long)", "ollantaytambo-01": "Ollantaytambo, big wall", "ollantaytambo-02-gate": "Ollantaytambo, gateway", "vinapu-01": "Easter Island, Vinapu", "delphi-01": "Greece, Delphi", "didyma-01": "Didyma, Greek temple"}
 used = set()
 
 
@@ -78,7 +78,15 @@ table = ('<table><tr><th>Wall</th><th class="n">Whole stones</th><th class="n">S
 paw = {1: "#c9b48a", 2: "#c9b48a", 3: "#c9b48a", 4: "#c9b48a", 5: "#a98f5f"}
 sun = {1: "#f0b95a", 2: "#f0b95a", 3: "#f0b95a", 4: "#f0b95a", 5: "#dd7a2c"}
 snake = {i: "#8fae84" for i in (18, 19, 20, 21, 22, 23)} | {25: "#47663f"}
-fill = dict(walls=len(walls), stones=sum(len(d["stones"]) for d in walls.values()), catalogue=f"{len(cat):,}", table=table,
+pno = load("data/nub_sites.json")
+SHOW = {"Cusco, Inca Roca palace": "Peru", "Ollantaytambo": "Peru", "Didyma, Temple of Apollo": "Greek", "Delphi, theatre wall": "Greek"}
+sitetable = ('<table><tr><th>Place</th><th>Builders</th><th class="n">Clear nubs</th><th class="n">Stones with one</th><th class="n">Stones with two</th><th class="n">Typical height up the stone</th></tr>' + "".join(
+    f'<tr><td>{k}</td><td>{"Inca" if v == "Peru" else v}</td><td class="n">{pno[k]["clear"]}</td><td class="n">{pno[k]["stones_with_one"]}</td><td class="n">{pno[k]["stones_with_two"]}</td><td class="n">{pno[k]["median_up"]:.0%}</td></tr>' for k, v in SHOW.items()) + "</table>")
+pair, up = nub["pair_positions"], pno["Ollantaytambo"]["median_up"]
+blocks = (f'<div><div class="block"><span>Typical wide Inca stone</span><i style="left:{pair["left"]:.0%};bottom:{up:.0%}"></i><i style="left:{pair["right"]:.0%};bottom:{up:.0%}"></i></div></div>'
+          f'<div><div class="block"><span>Typical Greek block</span><i style="left:50%;bottom:{pno["Didyma, Temple of Apollo"]["median_up"]:.0%}"></i></div></div>')
+save("segesta.jpg", crop(photo(23934157), 0, .25, 1, .85))
+fill = dict(sitetable=sitetable, blocks=blocks, walls=len(walls) + 1, stones=sum(len(d["stones"]) for d in walls.values()) + len(load("docs/drawings/delphi-03-theatre/stones.json")["stones"]), catalogue=f"{len(cat):,}", table=table,
             nubstones=nub["stones"], nubclear=nub["clear"], nubbroken=nub["marks"] - nub["clear"],
             nublow=nub["height"]["within_bottom_quarter"], nubheight=nub["height"]["n"],
             nubratio=f'{nub["clear_only"]["mean_two"] / nub["clear_only"]["mean_one"]:.1f}',
@@ -89,11 +97,16 @@ fill = dict(walls=len(walls), stones=sum(len(d["stones"]) for d in walls.values(
             sun=drawing("sacsayhuaman-05-paw", sun, "The same stones coloured as a rising sun"),
             snake=drawing("sacsayhuaman-03-snake", snake, "A row of stones coloured as a snake"),
             data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-page = (ROOT / "tools" / "page.html").read_text(encoding="utf-8")
-page = re.sub(r"\{\{credit:(\d+)\}\}", lambda m: credit(m[1]), page)
-fill["credits"] = "".join(f"<li>{html.escape(cat[p]['title'][5:])}. {credit(p)}</li>" for p in sorted(used))
-page = re.sub(r"\{\{(\w+)\}\}", lambda m: str(fill[m[1]]), page)
-(DOCS / "index.html").write_text(page, encoding="utf-8")
+def build(template, name):
+    page = (ROOT / "tools" / template).read_text(encoding="utf-8")
+    page = re.sub(r"\{\{credit:(\d+)\}\}", lambda m: credit(m[1]), page)
+    fill["credits"] = "".join(f"<li>{html.escape(cat[p]['title'][5:])}. {credit(p)}</li>" for p in sorted(used))
+    page = re.sub(r"\{\{(\w+)\}\}", lambda m: str(fill[m[1]]), page)
+    (DOCS / name).write_text(page, encoding="utf-8")
+
+
+for template, name in (("nubs.html", "nubs.html"), ("imagery.html", "imagery.html"), ("page.html", "index.html")):
+    build(template, name)
 (DOCS / ".nojekyll").write_text("")
 
 # credits for every photo stored in the repository
@@ -102,4 +115,4 @@ for k, c in sorted(cat.items(), key=lambda t: (t[1]["site"], t[0])):
     if c.get("file"):
         lines.append(f"- `{c['file']}`: [{c['title'][5:]}]({c['page'].replace('(', '%28').replace(')', '%29')}), {author(c)}, {c['license']} {c['license_url']}".rstrip())
 (ROOT / "photos" / "CREDITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-print("page built:", len(page) // 1024, "KB;", len(used), "photos credited")
+print("pages built;", len(used), "photos credited")

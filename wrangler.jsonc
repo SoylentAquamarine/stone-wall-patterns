@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers static site. Pushing to main deploys the docs folder.
+  "name": "stone-wall-patterns",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./docs", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}
