@@ -22,10 +22,10 @@
 <polygon data-id="19" points="1172,1677 767,1678 768,1891 764,1897 765,1901 1138,1906 1201,1843 1204,1834" fill="#d9e2e6"/>
 <polygon data-id="20" points="1175,1677 1180,1714 1205,1830 1204,1846 1208,1861 1236,1862 1499,1852 1499,1675" fill="#d9e2e6"/>
 </g>
-<circle cx="745" cy="290" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="745" cy="290" r="14" fill="none" stroke="#a3421c" stroke-width="4.5"/>
 <circle cx="355" cy="610" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
 <circle cx="1145" cy="655" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
 <circle cx="795" cy="985" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
 <circle cx="1300" cy="980" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
-<circle cx="795" cy="1560" r="14" fill="#a3421c" stroke="#a3421c" stroke-width="4.5"/>
+<circle cx="795" cy="1560" r="14" fill="none" stroke="#a3421c" stroke-width="4.5"/>
 </svg>
