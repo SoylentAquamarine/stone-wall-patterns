@@ -34,6 +34,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
   <a class="back" href="../">Stone Wall Patterns</a>
   <h1>Where shall we go?</h1>
   <p>Pick a site. Wayra will show you round on foot, or you can click the bird and fly over it as a condor. In the whole sites, walls and houses stand where the real ones do, and the mountains are the real mountains.</p>
+  <p><a class="back" href="map.html">See maps and measured plans</a></p>
   <div class="cards" id="cards"></div>
   <p style="margin-top:1.6rem">Wall positions come from maps made by <a style="color:#ffd9b8" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and land heights from the Copernicus satellites. Wall heights, doorways and the look of each stone are our estimates. <a style="color:#ffd9b8" href="../sources.html">See the sources</a>.</p>
 </main>
@@ -48,7 +49,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
     <button id="draw" aria-pressed="false">Line drawing</button>
     <details id="menu"><summary>More</summary><div id="panel"><div id="stops"></div>
       <button id="roofs" aria-pressed="false">Add the thatched roofs</button><button id="names" aria-pressed="false">Show place names</button><button id="sound" aria-pressed="true">Voice on</button>
-      <label class="lang">Guide speaks <select id="lang"></select></label><a class="back" href="./">Choose another site</a><a class="back" href="../sources.html">Sources</a>
+      <label class="lang">Guide speaks <select id="lang"></select></label><a class="back" id="mapl" href="map.html">Map and site plan</a><a class="back" href="./">Choose another site</a><a class="back" href="../sources.html">Sources</a>
       <small id="help"></small><small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Heights: Copernicus DEM.</small></div></details></div>
   <div id="bottom"><div id="talk" hidden aria-live="polite"><p id="es" lang="es"></p><p id="en"></p></div><div id="tip" hidden></div><button id="next">Next stop</button></div>
   <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div><div id="lift" hidden><button id="up" aria-label="Go up">Up</button><button id="down" aria-label="Go down">Down</button></div>
@@ -57,7 +58,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
 import { PLACES, MORE } from './places.js';
 const place = new URLSearchParams(location.search).get('place'), $ = id => document.getElementById(id);
 if (PLACES[place]) {
-  document.title = PLACES[place].name; document.body.classList.add('in'); $('choose').hidden = true; $('load').hidden = false;
+  document.title = PLACES[place].name; document.body.classList.add('in'); $('choose').hidden = true; $('load').hidden = false; $('mapl').href = 'map.html?place=' + place;
   import('./main.js').then(m => m.start(place)).catch(e => { console.error(e); $('load').innerHTML = 'This place needs 3D graphics (WebGL 2), and it couldn\'t start here. Try a recent Chrome, Edge or Safari.<p><a class="back" href="./">Choose another site</a></p>'; });
 } else for (const [k, p] of [...Object.entries(PLACES), ...MORE.map(m => ['', m])]) {
   const a = document.createElement('a'); a.href = p.url || '?place=' + k; a.className = p.url ? 'minor' : ''; a.style.backgroundImage = `url(${p.img})`;
