@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Visit the sites</title>
+<meta name="description" content="Walk through whole ancient sites in 3D with a guide, or fly over them as a condor.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1c2a25;color:#fff;font:500 1rem/1.42 "Familjen Grotesk",system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:none}#view:active{cursor:grabbing}.in #view{display:block}.in{overflow:hidden}[hidden]{display:none!important}
+button,summary,.back,select{font:inherit;color:#fff;background:rgba(18,28,24,.8);border:1.5px solid rgba(255,255,255,.4);padding:.45rem .9rem;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+button:hover,summary:hover,.back:hover{background:#1d2f27}button[aria-pressed=true]{background:#fff;color:#1c2a25}:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
+svg{width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#choose{padding:clamp(1.2rem,4vw,3.5rem);max-width:84rem;margin:auto}h1{font-size:clamp(2.6rem,7.5vw,5.6rem);line-height:.94;letter-spacing:-.04em;margin:.6rem 0 1rem;max-width:14ch}#choose>p{max-width:58ch;font-size:1.12rem;margin:0 0 1.6rem}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}.cards a{grid-column:span 3;color:#fff;text-decoration:none;position:relative;min-height:clamp(250px,33vw,430px);background:#2d4038 center/cover;display:flex;align-items:flex-end}.cards a.minor{min-height:clamp(190px,20vw,270px)}
+.cards a>span{padding:4rem 1.2rem 1.1rem;background:linear-gradient(transparent,rgba(10,18,15,.9));width:100%}.cards strong{display:block;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.05;letter-spacing:-.02em}.cards a:hover strong{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:2px}.cards small{font-size:1rem;display:block;max-width:44ch}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:#1c2a25;z-index:5;font-size:1.4rem;text-align:center;padding:2rem}
+#top{position:fixed;left:0;right:0;top:0;padding:max(.7rem,env(safe-area-inset-top)) .8rem;display:flex;flex-wrap:wrap;gap:.5rem;pointer-events:none}#top>*{pointer-events:auto}#place{font-weight:700;font-size:1.3rem;padding:.4rem .3rem;margin-right:auto;text-shadow:0 1px 8px #000,0 0 2px #000}
+.modes{display:flex}.modes button+button{border-left:0}
+details{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}#panel{position:absolute;right:0;top:calc(100% + .4rem);width:16rem;max-height:74vh;overflow:auto;background:rgba(18,28,24,.95);padding:.5rem;display:grid;z-index:3}
+#panel button,#panel .back{width:100%;border-color:transparent;background:transparent}#panel button:hover,#panel .back:hover{background:rgba(255,255,255,.12)}#panel button[aria-pressed=true],#stops button[aria-current=true]{background:rgba(255,255,255,.18);color:#fff}#stops{display:grid;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:.3rem}
+.lang{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.3rem .9rem}#panel small{padding:.4rem .9rem}#panel small a{color:#ffd9b8}
+#bottom{position:fixed;left:0;right:0;bottom:0;padding:.8rem .8rem max(.8rem,env(safe-area-inset-bottom));display:flex;gap:.7rem;align-items:flex-end;justify-content:center;pointer-events:none}#bottom>*{pointer-events:auto}
+#talk,#tip{background:rgba(12,20,17,.78);padding:.6rem 1rem;max-width:50rem}#talk p{margin:0}#es{color:#ffd9b8}#next{background:#b0481f;border-color:#b0481f;font-weight:700;flex:none}#next:hover{background:#963a16}
+#pad{position:fixed;left:1rem;bottom:max(8.4rem,env(safe-area-inset-bottom));width:124px;height:124px;border:2px solid rgba(255,255,255,.55);background:rgba(18,28,24,.35);touch-action:none;clip-path:polygon(18% 4%,80% 0,100% 40%,86% 96%,24% 100%,0 52%)}#knob{position:absolute;inset:35px;background:rgba(255,255,255,.75);clip-path:polygon(20% 0,85% 8%,100% 60%,70% 100%,10% 90%,0 40%)}
+#lift{position:fixed;right:1rem;bottom:max(8.4rem,env(safe-area-inset-bottom));display:grid;gap:.5rem}
+.tag{position:fixed;left:0;top:0;padding:.1rem .5rem;background:rgba(12,20,17,.74);font-size:.92rem;white-space:nowrap;pointer-events:none;will-change:transform}
+@media(max-width:760px){.cards a{grid-column:1/-1}.modes button span,#draw span{display:none}#place{width:100%}#bottom{flex-direction:column;align-items:flex-end}#talk,#tip{width:100%}}
+</style>
+</head>
+<body>
+<main id="choose">
+  <a class="back" href="../">Stone Wall Patterns</a>
+  <h1>Where shall we go?</h1>
+  <p>Pick a site. Wayra will show you round on foot, or you can click the bird and fly over it as a condor. In the whole sites, walls and houses stand where the real ones do, and the mountains are the real mountains.</p>
+  <div class="cards" id="cards"></div>
+  <p style="margin-top:1.6rem">Wall positions come from maps made by <a style="color:#ffd9b8" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and land heights from the Copernicus satellites. Wall heights, doorways and the look of each stone are our estimates. <a style="color:#ffd9b8" href="../sources.html">See the sources</a>.</p>
+</main>
+<canvas id="view" aria-label="3D model of the site"></canvas>
+<div id="load" hidden>Raising the walls</div>
+<div id="hud" hidden>
+  <div id="top"><div id="place"></div>
+    <div class="modes" role="group" aria-label="How to move">
+      <button id="walk" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 1-7 4 3 3 1M11 8l-4 2v4M10 14l4 3 1 4"/></svg><span>Walk</span></button>
+      <button id="bird" aria-pressed="false" aria-label="Fly as a condor"><svg viewBox="0 0 24 24"><path d="M2 8c4-2 7 0 10 5 3-5 6-7 10-5-3 1-5 3-6 6l-4 5-4-5C7 11 5 9 2 8z"/></svg><span>Bird</span></button>
+      <button id="drone" aria-pressed="false" aria-label="Fly a drone"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M7 8l3 3h4l3-3M7 16l3-3h4l3 3"/></svg><span>Drone</span></button></div>
+    <button id="draw" aria-pressed="false">Line drawing</button>
+    <details id="menu"><summary>More</summary><div id="panel"><div id="stops"></div>
+      <button id="roofs" aria-pressed="false">Add the thatched roofs</button><button id="names" aria-pressed="false">Show place names</button><button id="sound" aria-pressed="true">Voice on</button>
+      <label class="lang">Guide speaks <select id="lang"></select></label><a class="back" href="./">Choose another site</a><a class="back" href="../sources.html">Sources</a>
+      <small id="help"></small><small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Heights: Copernicus DEM.</small></div></details></div>
+  <div id="bottom"><div id="talk" hidden aria-live="polite"><p id="es" lang="es"></p><p id="en"></p></div><div id="tip" hidden></div><button id="next">Next stop</button></div>
+  <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div><div id="lift" hidden><button id="up" aria-label="Go up">Up</button><button id="down" aria-label="Go down">Down</button></div>
+</div>
+<script type="module">
+import { PLACES, MORE } from './places.js';
+const place = new URLSearchParams(location.search).get('place'), $ = id => document.getElementById(id);
+if (PLACES[place]) {
+  document.title = PLACES[place].name; document.body.classList.add('in'); $('choose').hidden = true; $('load').hidden = false;
+  import('./main.js').then(m => m.start(place)).catch(e => { console.error(e); $('load').innerHTML = 'This place needs 3D graphics (WebGL 2), and it couldn\'t start here. Try a recent Chrome, Edge or Safari.<p><a class="back" href="./">Choose another site</a></p>'; });
+} else for (const [k, p] of [...Object.entries(PLACES), ...MORE.map(m => ['', m])]) {
+  const a = document.createElement('a'); a.href = p.url || '?place=' + k; a.className = p.url ? 'minor' : ''; a.style.backgroundImage = `url(${p.img})`;
+  const s = document.createElement('span'); for (const [t, v] of [['strong', p.name], ['small', p.where + '. ' + p.blurb]]) { const e = document.createElement(t); e.textContent = v; s.append(e); } a.append(s); $('cards').append(a);
+}
+</script>
+</body>
+</html>
