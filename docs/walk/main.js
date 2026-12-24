@@ -135,8 +135,8 @@ async function ollanta() {
   }
   R.castShadow = R.receiveShadow = true; scene.add(R);
   const t = await wall('ollantaytambo-01', 4.8, { depth: .36 }); t.position.set(-4.4, -.1, -116); t.rotation.y = Math.PI / 2 - .12; scene.add(t); solids.push([-14, -120, -3.6, -112]);
-  const bank = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), turf); bank.scale.set(5.5, 3.3, 7.5); bank.position.set(-9.6, -.4, -116); bank.receiveShadow = true; scene.add(bank);
-  const berm = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), turf); berm.scale.set(1.5, 1.95, 2.5); berm.position.set(-4.1, -.25, -112.3); berm.receiveShadow = true; scene.add(berm);
+  const bank = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), slope); bank.scale.set(5.5, 3.3, 7.5); bank.position.set(-9.6, -.4, -116); bank.receiveShadow = true; scene.add(bank);
+  const berm = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), slope); berm.scale.set(1.5, 1.95, 2.5); berm.position.set(-4.1, -.25, -112.3); berm.receiveShadow = true; scene.add(berm);
 }
 // ---------- 4. Other places ----------
 async function stand(key, h, x, z, ry, depth) {
