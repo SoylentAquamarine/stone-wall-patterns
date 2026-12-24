@@ -19,7 +19,7 @@ used = set()
 
 def author(c):
     m = re.search(r"provided\. (.+?) assumed", c["author"])
-    return m[1] if m else c["author"] or "unknown author"
+    return m[1] if m else (c["author"] or "unknown author").replace("Unknown authorUnknown author", "Unknown author")
 
 
 def credit(pid):
