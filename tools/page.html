@@ -43,7 +43,7 @@
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
   <div class="pick"><button id="mode" aria-pressed="false">Show line drawing</button></div>
-  <p class="read" id="read" aria-live="polite">Tap a stone to see its measurements.</p>
+  <p class="read" id="read" aria-live="polite" tabindex="-1">Tap a stone to see its measurements.</p>
 </div></section>
 
 <section id="shapes"><div class="wrap">
@@ -63,6 +63,14 @@
   <h3>Were they keystones?</h3>
   <p>Some stones like this probably were the last ones in. The architect Jean-Pierre Protzen studied how Inca walls were put together and named specific wedge-shaped blocks at Sacsayhuamán that acted as keystones. He worked out the order from the angles of the joints, and concluded that these keystones were pushed in from the front. He also warned that his conclusions were tentative, because he had analysed only one wall.</p>
   <div class="guess"><p>Our measure is much simpler. It flags a stone that is small for its wall and touches at least three clearly bigger neighbours. That finds candidates, not proven keystones: a small stone could also be a patch, a leveller or a later repair. The rule needs a wide view of the wall, so it can't judge the Vinapu close-up.</p></div>
+  <h3>One block, two results</h3>
+  <p>Find the block just above the large oval stone at Sacsayhuamán. It is <strong>stone 15 in the oval view</strong> and <strong>stone 12 in the snake view</strong>. Its outline covers 0.64 times the median area in the oval view and 0.46 times the median in the snake view. The median is the middle area of the whole stones in each photo.</p>
+  <p>The block meets the neighbour test in both photos. Only the snake view puts it below the 0.60 size cutoff, so only that view flags it. The result depends on how large the block looks next to the stones measured in each photo. What the builders used the block for is still unknown.</p>
+  <div class="pick">
+    <button type="button" data-wall="sacsayhuaman-01" data-stone="15">Oval view, stone 15</button>
+    <button type="button" data-wall="sacsayhuaman-03-snake" data-stone="12">Snake view, stone 12</button>
+  </div>
+  <p>Saved measurements for the <a href="drawings/sacsayhuaman-01/stones.json">oval view</a> and <a href="drawings/sacsayhuaman-03-snake/stones.json">snake view</a>. See the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a> and <a href="sources.html#connector-comparison">photo records</a>.</p>
 </div></section>
 
 <section id="nubs"><div class="wrap">
@@ -177,10 +185,22 @@ for (const k in W) {
   const b = document.createElement('button');
   b.textContent = W[k].name; b.dataset.k = k; b.onclick = () => show(k); pick.append(b);
 }
-stage.addEventListener('click', e => {
-  const p = e.target.closest('polygon'); if (!p) return;
+function selectStone(p) {
   stage.querySelectorAll('.on').forEach(x => x.classList.remove('on')); p.classList.add('on');
   read.textContent = say(W[pick.querySelector('[aria-pressed=true]').dataset.k].st[p.dataset.i]);
+}
+stage.addEventListener('click', e => {
+  const p = e.target.closest('polygon'); if (p) selectStone(p);
+});
+document.querySelectorAll('#small button[data-stone]').forEach(button => {
+  button.addEventListener('click', () => {
+    const { wall, stone } = button.dataset;
+    const index = W[wall].st.findIndex(s => s.i === Number(stone));
+    show(wall);
+    selectStone(stage.querySelector(`polygon[data-i="${index}"]`));
+    read.focus({ preventScroll: true });
+    stage.scrollIntoView();
+  });
 });
 mode.onclick = () => {
   const on = stage.classList.toggle('lines');

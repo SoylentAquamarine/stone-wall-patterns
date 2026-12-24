@@ -10,3 +10,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-24 11:12 | ChatGPT | gpt-6.2-sol | work | Sources and rebuild instructions corrected |
 | 2026-12-24 12:40 | Claude | sonnet | work | Greek nub wording fixed |
 | 2026-12-24 14:11 | ChatGPT | gpt-6.2-sol | work | Corrected the Aswan trench description |
+| 2026-12-24 17:12 | ChatGPT | gpt-6.2-sol | work | One Sacsayhuamán block, two flag results |
