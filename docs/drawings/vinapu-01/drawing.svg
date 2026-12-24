@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 825" role="img" aria-label="Line drawing vinapu-01">
+<rect width="1100" height="825" fill="#fbfaf6"/>
+<g stroke="#26231f" stroke-width="2.6" stroke-linejoin="round">
+<polygon data-id="1" points="0,0 0,372 185,379 401,381 409,347 418,0" fill="#d9e2e6"/>
+<polygon data-id="2" points="419,0 411,343 803,337 870,330 1099,320 1099,0" fill="#d9e2e6"/>
+<polygon data-id="3" points="797,340 793,337 413,345 409,348 401,384 403,460 409,464 487,482 617,495 768,499 776,494 784,483 794,422" fill="#d9e2e6"/>
+<polygon data-id="4" points="0,373 0,824 783,824 776,557 768,501 617,496 487,483 409,465 402,460 400,386 396,383 185,380" fill="#ffffff"/>
+<polygon data-id="5" points="1099,321 870,331 799,339 795,422 785,483 770,501 778,580 784,824 1099,824" fill="#d9e2e6"/>
+</g></svg>

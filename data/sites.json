@@ -1,0 +1,12 @@
+{
+ "sacsayhuaman": {"name": "Sacsayhuamán", "place": "Cusco, Peru", "categories": ["Details of Sacsayhuamán", "Sacsayhuamán"]},
+ "cusco-streets": {"name": "Hatunrumiyoc street, Cusco", "place": "Cusco, Peru", "categories": ["Hatunrumiyoc street"]},
+ "inca-other": {"name": "Other Inca walls", "place": "Peru and Bolivia", "categories": ["Inca walls", "Polygonal masonry in South America"]},
+ "ollantaytambo": {"name": "Ollantaytambo", "place": "Urubamba, Peru", "categories": ["Ollantaytambo"]},
+ "vinapu": {"name": "Ahu Vinapu", "place": "Easter Island, Chile", "categories": ["Ahu Vinapu"]},
+ "alatri": {"name": "Alatri", "place": "Lazio, Italy", "categories": ["Mura poligonali (Alatri)"]},
+ "norba": {"name": "Norba", "place": "Lazio, Italy", "categories": ["Mura poligonali (Norba)"]},
+ "delphi": {"name": "Polygonal wall, Delphi", "place": "Phocis, Greece", "categories": ["Polygonal wall (Delphi)"]},
+ "aswan": {"name": "Unfinished obelisk, Aswan", "place": "Aswan, Egypt", "categories": ["Unfinished obelisk in Aswan", "Unfinished obelisk", "Unfinished Obelisk"]},
+ "longyou": {"name": "Longyou Caves", "place": "Zhejiang, China", "categories": ["Longyou Caves", "Longyou Grottoes"]}
+}

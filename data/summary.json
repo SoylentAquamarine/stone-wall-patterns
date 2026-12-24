@@ -1,0 +1,121 @@
+{
+ "cusco-01-inca-roca": {
+  "photo": 62992332,
+  "stones": 57,
+  "whole": 37,
+  "squared": 14,
+  "median_sides": 5,
+  "max_sides": 7,
+  "median_neighbours": 5,
+  "size_ratio": 38.0,
+  "connectors": [
+   6,
+   21,
+   30,
+   35,
+   46,
+   49,
+   52,
+   57
+  ]
+ },
+ "cusco-04-coricancha": {
+  "photo": 8906113,
+  "stones": 24,
+  "whole": 8,
+  "squared": 5,
+  "median_sides": 4.5,
+  "max_sides": 6,
+  "median_neighbours": 5.5,
+  "size_ratio": 10.3,
+  "connectors": [
+   8
+  ]
+ },
+ "delphi-01": {
+  "photo": 2096661,
+  "stones": 32,
+  "whole": 12,
+  "squared": 1,
+  "median_sides": 6.0,
+  "max_sides": 9,
+  "median_neighbours": 6.0,
+  "size_ratio": 31.3,
+  "connectors": []
+ },
+ "sacsayhuaman-01": {
+  "photo": 542355,
+  "stones": 31,
+  "whole": 11,
+  "squared": 6,
+  "median_sides": 5,
+  "max_sides": 8,
+  "median_neighbours": 6,
+  "size_ratio": 19.0,
+  "connectors": [
+   7
+  ]
+ },
+ "sacsayhuaman-02": {
+  "photo": 34893411,
+  "stones": 23,
+  "whole": 6,
+  "squared": 3,
+  "median_sides": 4.5,
+  "max_sides": 6,
+  "median_neighbours": 5.0,
+  "size_ratio": 5.9,
+  "connectors": [
+   5,
+   11
+  ]
+ },
+ "sacsayhuaman-03-snake": {
+  "photo": 32905727,
+  "stones": 36,
+  "whole": 20,
+  "squared": 11,
+  "median_sides": 4.5,
+  "max_sides": 7,
+  "median_neighbours": 4.5,
+  "size_ratio": 21.2,
+  "connectors": [
+   12
+  ]
+ },
+ "sacsayhuaman-04-duck": {
+  "photo": 132830980,
+  "stones": 41,
+  "whole": 19,
+  "squared": 6,
+  "median_sides": 5,
+  "max_sides": 11,
+  "median_neighbours": 6,
+  "size_ratio": 14.6,
+  "connectors": [
+   29
+  ]
+ },
+ "sacsayhuaman-05-paw": {
+  "photo": 30583225,
+  "stones": 9,
+  "whole": 3,
+  "squared": 0,
+  "median_sides": 6,
+  "max_sides": 7,
+  "median_neighbours": 3,
+  "size_ratio": 3.0,
+  "connectors": []
+ },
+ "vinapu-01": {
+  "photo": 8900454,
+  "stones": 5,
+  "whole": 1,
+  "squared": 1,
+  "median_sides": 4,
+  "max_sides": 4,
+  "median_neighbours": 4,
+  "size_ratio": 1.0,
+  "connectors": []
+ }
+}

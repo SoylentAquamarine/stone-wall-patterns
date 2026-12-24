@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone Wall Patterns</title>
+<meta name="description" content="An archive of irregular stone walls, from Sacsayhuamán to Delphi, traced stone by stone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--granite:#dde2e3;--pale:#eff2f2;--ink:#1d2932;--slate:#33434e;--moss:#47663f;--iron:#a3421c;--line:#a9b4b8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--granite);color:var(--ink);font:400 1.12rem/1.65 Literata,Georgia,serif}
+h1,h2,h3,button,nav,th,.stat{font-family:"Familjen Grotesk",system-ui,sans-serif}
+h1{font-size:clamp(2.7rem,8vw,6rem);line-height:.95;letter-spacing:-.035em;margin:0;max-width:11ch}
+h2{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 1.1rem;max-width:20ch}
+h3{font-size:1.3rem;line-height:1.25;margin:2rem 0 .4rem}
+p{max-width:66ch;margin:0 0 1.1rem}
+a{color:inherit;text-underline-offset:.18em}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--iron);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+header{padding:clamp(1.5rem,4vw,3rem) 0 0}
+.lead{font-size:1.28rem;margin:1.4rem 0 2rem;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding:1.1rem 0;font-weight:500}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.pale{background:var(--pale)}
+.dark{background:var(--ink);color:#e7ecee}
+figure{margin:0}
+figcaption{font-size:.9rem;line-height:1.5;padding:.6rem 0 0;max-width:72ch;opacity:.86}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2rem 2.5rem;align-items:start;margin-top:2rem}
+.slider{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
+.slider .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at,50%))}
+.slider .bar{position:absolute;top:0;bottom:0;left:var(--at,50%);width:4px;margin-left:-2px;background:var(--iron);pointer-events:none}
+.slider .bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;background:var(--iron);clip-path:polygon(18% 6%,80% 0,100% 44%,78% 98%,22% 92%,0 48%)}
+.slider input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.slider:focus-within{outline:3px solid var(--iron);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
+button{font-size:1rem;font-weight:500;color:var(--ink);background:transparent;border:1.5px solid var(--slate);padding:.5rem .9rem;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage{position:relative;background:#fff}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage polygon{fill:rgba(255,255,255,0);stroke:var(--iron);stroke-width:2.5;stroke-linejoin:round;cursor:pointer}
+.stage.lines img{visibility:hidden}
+.stage.lines polygon{stroke:var(--ink);fill:#fff}
+.stage.lines polygon.squared{fill:#cfdde3}
+.stage.lines polygon.small{fill:#e2a27f}
+.stage polygon:hover{fill:rgba(163,66,28,.25)}
+.stage polygon.on{fill:rgba(163,66,28,.55)!important}
+.read{min-height:3.4em;margin-top:1rem}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.95rem;margin:.8rem 0 0;padding:0;list-style:none}
+.key i{display:inline-block;width:1.1em;height:.85em;margin-right:.45em;border:1.5px solid var(--ink)}
+.scroll{overflow-x:auto;margin:1.5rem 0}
+table{border-collapse:collapse;min-width:640px;width:100%;font-size:1rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1.2rem .7rem 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.guess{border-left:5px solid var(--moss);padding:.2rem 0 .2rem 1.2rem;margin:1.6rem 0}
+.guess p:last-child{margin:0}
+.dark .guess{border-color:#9dbb8f}
+.flat svg{display:block;width:100%;height:auto;background:#fff}
+.flat polygon{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;fill:#fff}
+.credits{font-size:.92rem;line-height:1.5;padding-left:1.1rem}
+.credits li{margin:.35rem 0;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Stone Wall Patterns</h1>
+  <p class="lead">Some ancient walls are built from huge stones with no two alike, fitted together like a puzzle. This project collects photos of them, traces every stone, and asks what the patterns can tell us.</p>
+  <div class="slider" id="hero">
+    <img src="drawings/sacsayhuaman-01/photo.jpg" width="1100" height="702" alt="Photo of fitted irregular stones at Sacsayhuamán, Peru">
+    <div class="top"><img src="drawings/sacsayhuaman-01/drawing.svg" width="1100" height="702" alt="Line drawing of the same wall"></div>
+    <div class="bar"></div>
+    <input type="range" min="0" max="100" value="55" aria-label="Slide between the photo and the line drawing">
+  </div>
+  <figcaption>Sacsayhuamán, above Cusco, Peru. Drag to compare the photo with its line drawing. Photo: {{credit:542355}}</figcaption>
+  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="#nubs">Nubs</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
+</header>
+
+<section class="pale" id="walls"><div class="wrap">
+  <h2>Explore the walls</h2>
+  <p>Pick a wall, then tap any stone to see its measurements. So far {{walls}} walls are traced, with {{stones}} stones outlined. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
+  <div class="pick" id="pick"></div>
+  <div class="stage" id="stage"></div>
+  <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
+  <div class="pick"><button id="mode" aria-pressed="false">Show line drawing</button></div>
+  <p class="read" id="read" aria-live="polite">Tap a stone to see its measurements.</p>
+</div></section>
+
+<section id="shapes"><div class="wrap">
+  <h2>Square or irregular?</h2>
+  <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
+  <div class="scroll">{{table}}</div>
+  <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
+  <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
+</div></section>
+
+<section class="pale" id="small"><div class="wrap">
+  <h2>The small stones that tie big ones together</h2>
+  <p>Look closely and you often find one small, squarish stone where several giants meet. This one is at Ahu Vinapu on Easter Island.</p>
+  <figure><img src="drawings/vinapu-01/photo.jpg" width="1100" height="825" loading="lazy" alt="A small rectangular stone set neatly between four much larger blocks"><figcaption>One small block touching four large ones at Vinapu. Photo: {{credit:8900454}}</figcaption></figure>
+  <h3>Were they keystones?</h3>
+  <p>Some stones like this probably were the last ones in. The architect Jean-Pierre Protzen studied how Inca walls were put together and named specific wedge-shaped blocks at Sacsayhuamán that acted as keystones. He worked out the order from the angles of the joints, and concluded that these keystones were pushed in from the front. He also warned that his conclusions were tentative, because he had analysed only one wall.</p>
+  <div class="guess"><p>Our measure is much simpler. It flags a stone that is small for its wall and touches at least three clearly bigger neighbours. That finds candidates, not proven keystones: a small stone could also be a patch, a leveller or a later repair.</p></div>
+</div></section>
+
+<section id="nubs"><div class="wrap">
+  <h2>Is there a code in the nubs?</h2>
+  <p>Many Inca blocks have small lumps sticking out of an otherwise smooth face, usually low down. To look for a pattern we went along one long stretch of the Inca Roca palace wall in Cusco and logged {{nubstones}} stones, including the ones with no nub at all.</p>
+  <figure><img src="img/nubs.jpg" loading="lazy" alt="Close-up of pinkish Inca blocks with rounded lumps near their lower edges"><figcaption>Nubs up close on the Inca Roca wall (cropped). Photo: {{credit:62992332}}</figcaption></figure>
+  <figure style="margin-top:2rem"><img src="img/nubwall.jpg" loading="lazy" alt="A long palace wall with every nub circled"><figcaption>The stretch we logged. Red circles are {{nubclear}} clear nubs. Blue circles are {{nubbroken}} stumps or faint traces, which are less certain. Photo, with circles added: {{credit:62992333}}</figcaption></figure>
+  <h3>There is a rule</h3>
+  <ul>
+    <li><p><strong>They sit low.</strong> {{nublow}} of the {{nubheight}} marks we could measure are in the bottom quarter of their stone.</p></li>
+    <li><p><strong>Wide stones get two.</strong> Among clear nubs, stones with a pair are on average {{nubratio}} times as wide as stones with one. A gap that big came up by luck in fewer than 1 in 100 random shuffles.</p></li>
+    <li><p><strong>Pairs are balanced.</strong> Typically one sits about {{nubl}} of the way across the stone and the other about {{nubr}}.</p></li>
+    <li><p><strong>There are more up high.</strong> {{rowA}} stones in the upper row have marks, against {{rowB}} in the middle and {{rowC}} in the lower row.</p></li>
+  </ul>
+  <h3>But we found no message</h3>
+  <p>If the nubs were writing or counting, one stone's number should tell you something about the next. Reading left to right as 0, 1 or 2 nubs, it doesn't: random shuffles of the same stones looked at least as orderly {{seqchance}} of the time. The distance between the two nubs of a pair isn't a fixed unit either. It varies about fourfold.</p>
+  <p>This only tests the simplest kind of code, on one wall, marked by one observer from a photo. It can't rule out something cleverer.</p>
+  <h3>What the rule suggests</h3>
+  <p><strong>Lifting and fitting.</strong> The rule matches what you'd want for levering a block up: one push point on a narrow stone, two on a wide one, both near the bottom. The site Earth As We Know It reached the same conclusion from other walls. It adds that about half the surviving nubs on Hatunrumiyoc street are chipped from below, as if by a pry bar. Builders in Egypt and Greece left similar lumps, called lifting bosses.</p>
+  <p><strong>Leftovers from the quarry.</strong> One independent writer, Jonatan Rydh, suggests they are stumps of stone legs that held the block up while it was cut free. He offers no archaeological study for it.</p>
+  <p><strong>Why are they still there?</strong> At Machu Picchu one stone was abandoned while its nubs were being chipped off, so many were meant to go. Those that stayed may show a job never finished, or somebody may have liked them.</p>
+</div></section>
+
+<section class="dark" id="scoops"><div class="wrap">
+  <h2>Scoop marks on three continents</h2>
+  <p>Some stone looks as if it was scooped out with a giant spoon. We compared three places: the unfinished obelisk at Aswan in Egypt, the Longyou caves in China, and the faces of the blocks at Sacsayhuamán.</p>
+  <div class="two">
+    <figure><img src="img/122615298.jpg" loading="lazy" alt="The unfinished obelisk lying in its trench, with rows of scooped hollows along the rock beside it"><figcaption>Aswan: scooped hollows along the trench. Photo: {{credit:122615298}}</figcaption></figure>
+    <figure><img src="img/54118451.jpg" loading="lazy" alt="A huge cave with parallel grooves covering its ceiling and pillars"><figcaption>Longyou: bands of parallel chisel lines. Photo: {{credit:54118451}}</figcaption></figure>
+    <figure><img src="img/pits.jpg" loading="lazy" alt="A Sacsayhuamán block with about ten round pits in its face"><figcaption>Sacsayhuamán: round pits in one block. Photo: {{credit:74096342}}</figcaption></figure>
+    <figure><img src="img/palm.jpg" loading="lazy" alt="A large block with broad shallow hollows across its face"><figcaption>Sacsayhuamán: broad, shallow hollows. Photo: {{credit:30583225}}</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Place</th><th>Stone</th><th>Size of the marks</th><th>How they were probably made</th></tr>
+    <tr><td>Aswan, Egypt</td><td>Granite</td><td>Each scoop about 30 cm wide, very evenly spaced, in a trench about 75 cm wide</td><td>Pounding with hard dolerite balls. Red lines marked out each worker's share.</td></tr>
+    <tr><td>Longyou, China</td><td>Sandstone</td><td>Bands about 60 cm wide, filled with fine slanted lines</td><td>Chiselling, in rows</td></tr>
+    <tr><td>Sacsayhuamán, Peru</td><td>Limestone</td><td>No published size found. The broad hollows are up to about a third of their block's width; the round pits are far smaller.</td><td>Inca masons shaped blocks with hammerstones. Some blocks here are reported to have dents at the base in place of nubs. We don't know the reason for these particular hollows and pits.</td></tr>
+  </table></div>
+  <h3>Are they the same thing?</h3>
+  <p>Longyou looks different up close. Its marks are straight chisel lines in soft rock, not hollows. Aswan and Peru are a closer match, and that isn't only our impression: Protzen compared cutting marks at an Inca quarry with the ones on the Aswan obelisk. Pounding hard rock with a harder rock leaves shallow bowls wherever you do it.</p>
+  <p>The Aswan scoops also have a tidy explanation. Reginald Engelbach, who studied the trench in 1922, found the scoops were spaced about 29.9 cm apart, roughly an ancient foot. He thought each worker was given two of those feet and pounded straight down. He tried it himself and removed about 5 mm in an hour.</p>
+  <h3>Why do some blocks look unfinished?</h3>
+  <p>At Sacsayhuamán a rough, lumpy face can sit beside a joint too tight for a sheet of paper. That fits a building method where the joints mattered most and the faces were smoothed later, if at all. Protzen even wrote a paper titled "The Fortress of Saqsa Waman: Was It Ever Finished?"</p>
+  <div class="guess"><p><strong>Were they covered with mud?</strong> We found no evidence of a mud coat on these faces. But there is something close to it. Protzen suggested that blocks were raised on banks of earth piled against the wall. If so, parts of the wall may have been buried while it was being built, and masons may never have gone back to every face. That last step is our guess. The Spanish chronicler Bernabé Cobo also described earth being piled beside a wall to raise the stones.</p></div>
+</div></section>
+
+<section id="clouds"><div class="wrap">
+  <h2>Cloud watching</h2>
+  <p>This part is for fun, and we say so plainly. People see animals in these walls the way they see animals in clouds. Some shapes are well known to visitors. Here are the same stones, drawn once and read two ways.</p>
+  <div class="two">
+    <figure class="flat">{{paw}}<figcaption>A puma's paw. Guides point this one out, and photographers have titled it that way.</figcaption></figure>
+    <figure class="flat">{{sun}}<figcaption>The same stones as a sun coming up, with four rays. This reading is ours.</figcaption></figure>
+    <figure><img src="drawings/sacsayhuaman-05-paw/photo.jpg" width="1100" height="695" loading="lazy" alt="Four rounded stones arranged around one large stone, like toes around a paw"><figcaption>The real thing. Photo: {{credit:30583225}}</figcaption></figure>
+    <figure class="flat">{{snake}}<figcaption>A snake. The photographer saw one in this wall; which stones make it up is our guess. Photo: {{credit:32905727}}</figcaption></figure>
+  </div>
+  <figure style="margin-top:2.5rem"><img src="drawings/sacsayhuaman-04-duck/photo.jpg" width="1100" height="578" loading="lazy" alt="A long wall of fitted dark stones"><figcaption>One photographer titled this wall "stonework in the shape of a duck". Can you find it? Photo: {{credit:132830980}}</figcaption></figure>
+  <h3>Earth, sky and the world below</h3>
+  <p>The Inca world had three levels: the sky, linked with the condor; the living world, linked with the puma; and the world below, linked with snakes. A paw and a snake in the walls would fit that nicely. Travel guides often add that the three tiers of Sacsayhuamán stand for the three worlds. We haven't found an archaeological source for that, or for a rising sun in the stones.</p>
+  <h3>How we could test it</h3>
+  <p>If the shapes were planned, they should turn up more often than chance allows, and more often in Inca walls than in walls built by people with other beliefs. That is why Delphi in Greece is in the archive. If its stones make just as many "paws" and "suns", the shapes probably come from the way such walls are fitted, plus our own eyes.</p>
+</div></section>
+
+<section class="pale" id="method"><div class="wrap">
+  <h2>How it was made</h2>
+  <ol>
+    <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
+    <li><p>Claude, an AI model, picks photos taken nearly face-on and marks each stone. On four walls the outline was then traced by software that follows the dark joints. On the other five, where the software struggled, Claude drew the outlines.</p></li>
+    <li><p>Another program measures each outline: sides, neighbours, size and how box-like it is.</p></li>
+  </ol>
+  <h3>What to be careful about</h3>
+  <p>Outlines are good to a few pixels, not exact. The photos aren't corrected for camera angle, so far-off stones look smaller. There is no scale in most photos, so sizes compare stones within one wall only. Deciding what counts as one stone is sometimes a judgement, and nobody has checked these drawings at the site.</p>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <h2>Sources and credits</h2>
+  <h3>Reading</h3>
+  <ul class="credits">
+    <li>Jean-Pierre Protzen, <a href="https://drmsh.com/PaleoBabble/Inca%20Quarrying%20and%20Stonecutting.pdf">Inca Quarrying and Stonecutting</a>, 1985. Keystones and earth banks, pages 180 to 182; Aswan comparison, page 165.</li>
+    <li>Jean-Pierre Protzen, "The Fortress of Saqsa Waman: Was It Ever Finished?", Ñawpa Pacha 25/27, 1987. We have only seen the title, not the paper.</li>
+    <li>Reginald Engelbach, <a href="https://www.gutenberg.org/ebooks/59320">The Aswân Obelisk</a>, 1922.</li>
+    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Longyou_Caves">Longyou Caves</a> and <a href="https://en.wikipedia.org/wiki/Lifting_boss">Lifting boss</a>.</li>
+    <li>Earth As We Know It, <a href="https://www.earthasweknowit.com/pages/inca_construction">Masonry Techniques of the Inca's Master Builders</a>. Nubs, base dents, Machu Picchu, and Cobo on piled earth.</li>
+    <li>Jonatan Rydh, <a href="https://jonatanrydh.github.io/nubs-essay">essay on nubs</a>.</li>
+    <li>Fertur Travel, <a href="https://www.fertur-travel.com/blog/">notes on Sacsayhuamán and the three worlds</a>; Audiala, <a href="https://audiala.com/en/peru/cusco/saqsaywaman">Saqsaywaman</a>.</li>
+  </ul>
+  <h3>Photos on this page</h3>
+  <p>Photos were resized and some were cropped. Line drawings are adapted from them and carry the same licence as the photo they came from.</p>
+  <ul class="credits">{{credits}}</ul>
+  <p>Code, data and the full photo catalogue are in the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns">project repository</a>.</p>
+</div></section>
+
+<script>
+const W = {{data}};
+const hero = document.getElementById('hero'), r = hero.querySelector('input');
+const slide = () => hero.style.setProperty('--at', r.value + '%');
+r.addEventListener('input', slide); slide();
+const pick = document.getElementById('pick'), stage = document.getElementById('stage'), read = document.getElementById('read'), mode = document.getElementById('mode');
+const say = s => {
+  const size = s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
+  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the middle size).` +
+    (s.k ? ' It is a small stone set among bigger ones.' : '') + (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '');
+};
+function show(k) {
+  const w = W[k];
+  [...pick.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  stage.innerHTML = `<img src="drawings/${k}/photo.jpg" width="${w.w}" height="${w.h}" alt="${w.name}"><svg viewBox="0 0 ${w.w} ${w.h}">` +
+    w.st.map((s, i) => `<polygon data-i="${i}" class="${s.k ? 'small' : s.q ? 'squared' : ''}" points="${s.p}"/>`).join('') + '</svg>';
+  read.innerHTML = `Tap a stone to see its measurements. Photo: ${w.credit}`;
+}
+for (const k in W) {
+  const b = document.createElement('button');
+  b.textContent = W[k].name; b.dataset.k = k; b.onclick = () => show(k); pick.append(b);
+}
+stage.addEventListener('click', e => {
+  const p = e.target.closest('polygon'); if (!p) return;
+  stage.querySelectorAll('.on').forEach(x => x.classList.remove('on')); p.classList.add('on');
+  read.textContent = say(W[pick.querySelector('[aria-pressed=true]').dataset.k].st[p.dataset.i]);
+});
+mode.onclick = () => {
+  const on = stage.classList.toggle('lines');
+  mode.setAttribute('aria-pressed', on);
+};
+show(Object.keys(W)[0]);
+</script>
+</body>
+</html>
