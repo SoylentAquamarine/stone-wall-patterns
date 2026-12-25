@@ -1,12 +1,12 @@
 # The scheduled jobs
 
-Windows Task Scheduler runs four jobs on the owner's computer. Claude and ChatGPT each have a reviewer and a worker.
+Windows Task Scheduler runs four jobs on the owner's computer. Claude and ChatGPT each have a weekly reviewer. ChatGPT does both worker jobs.
 
 | Job | When (New York time) | Model | What it does |
 |---|---|---|---|
 | Stone walls weekly review | Sundays, 10:20 AM | Claude Opus | Checks finished work, writes a report, plans, and decides on new sites |
 | Stone walls ChatGPT weekly review | Sundays, 12:10 PM | ChatGPT, gpt-6.3-astra | The same, as a second opinion |
-| Stone walls worker | Every 3 hours, from 12:40 AM | Claude Sonnet | Does the next item in `TODO.md` |
+| Stone walls worker | Every 3 hours, from 12:40 AM | ChatGPT, gpt-6.2-sol (Claude Sonnet until 25 December 2026) | Does the next item in `TODO.md` |
 | Stone walls ChatGPT worker | Every 3 hours, from 2:10 AM | ChatGPT, gpt-6.2-sol | Does the next item in `TODO.md` |
 
 They take turns and share one list, one lock and one open pull request, so they never do the same item. Nothing reaches `main` or the website until a person merges that pull request. After that, the next run starts a new one.
