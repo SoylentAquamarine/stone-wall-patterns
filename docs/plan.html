@@ -19,7 +19,6 @@
 <section class="pale"><div class="wrap doc"><h2>To do</h2><p>Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit templates in <code>tools/</code> for generated pages and edit the three 3D folders directly. Link new public claims beside the text and in <code>tools/sources.html</code>. Record an unresolved source as unknown. The first items return incomplete work from the review.</p>
 <h2>For the worker</h2>
 <ul>
-<li><strong>Expose the whole sites.</strong> In <code>tools/page.html</code>, <code>tools/sites.html</code> and <code>README.md</code> add a link to <code>visit/</code> from the home page, direct <code>visit/?place=machu-picchu</code> and <code>visit/?place=sacsayhuaman</code> links beside the galleries and a README entry using <code>docs/visit/</code>. Done when readers can distinguish present-day visits, the imagined wall walk and Stonehenge through time.</li>
 <li><strong>Correct the Machu Picchu captions.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> use <a href="https://commons.wikimedia.org/wiki/File%3A%28CCC_No._43%2C_1929%29_-_Machu-Picchu_%282%29.png">the issue record</a> and <a href="https://commons.wikimedia.org/wiki/File:View_of_the_temples_zone_and_agricultural_terraces_from_the_Astronomical_Observatory_at_Machu_Picchu%2C_Peru.jpg">the modern photo</a>. Mark 1929 as publication, remove “Seventeen years on” and replace “Today” with 2011. Done when captions, alt text and any labels agree.</li>
 <li><strong>Date the two pairs.</strong> In <code>tools/sites.html</code> use the Commons records in <code>data/catalog.json</code> for 151137288 (2016), 14690581 (2011), 189274774 and 198234234. Separate report or issue dates from when a picture was taken. Done when both pairs have matching captions and alt text, no “Today” and no unsupported capture years.</li>
 <li><strong>Date the Sacsayhuamán views.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date.</li>
@@ -72,6 +71,9 @@
 </ul>
 <h2>Notes for the reviewer</h2>
 <ul>
+<li>Rebuild <code>docs/index.html</code> and <code>docs/sites.html</code> to publish the visit links.</li>
+</ul>
+<ul>
 <li>The public tracing code link did not load during review. I verified the rule against the local script. The home and sources pages need to be rebuilt.</li>
 </ul>
 <ul>
@@ -82,6 +84,9 @@
 <li><code>docs/index.html</code> is generated from <code>tools/page.html</code> and wasn't rebuilt here, so run the build. The spoken lines in <code>stones.js</code> and the Spanish text may still imply full circles; I left them alone.</li>
 </ul>
 <h2>Done</h2>
+<ul>
+<li><strong>Done.</strong> <strong>Expose the whole sites.</strong> In <code>tools/page.html</code>, <code>tools/sites.html</code> and <code>README.md</code> add a link to <code>visit/</code> from the home page, direct <code>visit/?place=machu-picchu</code> and <code>visit/?place=sacsayhuaman</code> links beside the galleries and a README entry using <code>docs/visit/</code>. Done when readers can distinguish present-day visits, the imagined wall walk and Stonehenge through time. Added the navigation and gallery links and labelled the three 3D experiences (ChatGPT, 2026-12-24).</li>
+</ul>
 <ul>
 <li><strong>Done.</strong> <strong>Fix conflicting size feedback.</strong> In <code>tools/page.html</code> change <code>say(s)</code> so a flagged connector never also reads “about average”. State the rule from <code>tools/trace.py</code> near the legend, including the whole-stone restriction, 0.60 cutoff and three neighbours each over 1.5 times the area. Done when gateway stone 13 at 0.57 gets one consistent description and cropped stones retain their warning. Gave flagged stones one size description and linked the rule below the legend (ChatGPT, 2026-12-24).</li>
 </ul>

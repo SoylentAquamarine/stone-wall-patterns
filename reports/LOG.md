@@ -12,3 +12,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-24 14:11 | ChatGPT | gpt-6.2-sol | work | Corrected the Aswan trench description |
 | 2026-12-24 17:12 | ChatGPT | gpt-6.2-sol | work | One Sacsayhuamán block, two flag results |
 | 2026-12-24 20:11 | ChatGPT | gpt-6.2-sol | work | Fixed conflicting stone size labels |
+| 2026-12-24 23:11 | ChatGPT | gpt-6.2-sol | work | Expose the whole-site visits |

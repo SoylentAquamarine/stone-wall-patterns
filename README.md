@@ -10,9 +10,10 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 |---|---|
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
-| 3D walk | 12 of those walls, with a guide who speaks English or Spanish and a line-drawing mode |
-| Whole sites in 3D | Machu Picchu, Sacsayhuamán and Pumapunku (`docs/visit/`), on foot with the guide or flying as a condor |
-| Time travel | Stonehenge in 3D at ten dates (`docs/time/`), and five whole sites in dated pictures |
+| Imagined wall walk | [Walk past 12 walls from different sites](docs/walk/), with a guide who speaks English or Spanish and a line-drawing mode |
+| Present-day visits in 3D | [Visit Machu Picchu, Sacsayhuamán and Pumapunku](docs/visit/), on foot with the guide or flying as a condor |
+| Stonehenge through time | [Explore Stonehenge in 3D at ten dates](docs/time/) |
+| Whole-site galleries | [See five sites in dated pictures](docs/sites.html) |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
 First findings, all from small samples:
