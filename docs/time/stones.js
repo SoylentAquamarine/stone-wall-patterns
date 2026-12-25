@@ -1,5 +1,6 @@
-// Stonehenge, stone by stone. Positions are read from the plan in the 1911 Encyclopaedia Britannica
-// (Commons 130078965), which marks what stood and what lay fallen on 30 December 1900.
+// Stonehenge, stone by stone. Some positions come from Flinders Petrie's drawn plan.
+// The 1911 Encyclopaedia Britannica describes it as showing Stonehenge before the storm.
+// This model labels that state 30 December 1900. See the article and Commons scan below.
 // Not every position is read from the plan: the outer circle uses regular spacing, and some
 // placements (such as the far trilithons) are mirrored across the axis by symmetry.
 // Plan pixels: 28.87 per metre, circle centre at (568, 520), north up. Scene: x = east, z = south.
@@ -35,10 +36,14 @@ export const TIMES = [
     text: 'One of the great trilithons, two uprights and their lintel, fell in 1797. It lay on the ground for more than 160 years.', guess: '',
     en: "Watch out! In 1797, one of the giant doorways came crashing down.",
     es: '¡Cuidado! En mil setecientos noventa y siete se cayó una de las puertas gigantes.' },
-  { y: 1900, big: '30 December 1900', head: 'The day before the storm', know: 'seen',
-    text: 'This is the moment the 1911 plan records, stone by stone. The tallest stone, number 56, leaned badly.', guess: '',
-    en: "This is how it stood on the thirtieth of December, 1900. Look how far that tallest stone leans!",
-    es: 'Así estaba el treinta de diciembre de mil novecientos. ¡Miren la piedra más alta, qué inclinada!' },
+  { y: 1900, big: '30 December 1900', head: 'The day before the storm', know: 'documented',
+    text: 'This reconstruction uses Flinders Petrie’s drawn plan, published in the 1911 Encyclopaedia Britannica. It shows Stonehenge before the storm. The tallest stone, number 56, leaned badly.', guess: '',
+    sources: [
+      { label: 'Britannica article', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' },
+      { label: 'Commons scan', url: 'https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png' }
+    ],
+    en: 'This reconstruction of the thirtieth of December, 1900, uses a plan drawn by Flinders Petrie. Look how far the tallest stone leans!',
+    es: 'Esta reconstrucción del treinta de diciembre de mil novecientos se basa en un plano dibujado por Flinders Petrie. ¡Miren lo inclinada que está la piedra más alta!' },
   { y: 1901, big: '1901', head: 'One falls, one is straightened', know: 'seen',
     text: 'On the last day of 1900 a gale brought down stone 22 and its lintel. In 1901 the great leaning stone, number 56, was set upright. Several circle stones were straightened in 1919 and 1920.',
     guess: 'Exactly how stone 22 came to rest is approximate.',

@@ -16,3 +16,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-25 02:11 | ChatGPT | gpt-6.2-sol | work | Machu Picchu captions corrected |
 | 2026-12-25 05:12 | ChatGPT | gpt-6.2-sol | work | Dated the Ollantaytambo and Osireion galleries |
 | 2026-12-25 08:13 | ChatGPT | gpt-6.2-sol | work | Sacsayhuamán image dates checked |
+| 2026-12-25 11:13 | ChatGPT | gpt-6.2-sol | work | Stonehenge plan credited |
