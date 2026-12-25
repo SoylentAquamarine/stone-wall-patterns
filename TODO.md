@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Source the ten states.** In `docs/time/stones.js` give every `TIMES` entry a list of source labels and URLs. Use the history, conservation and plan links in `tools/sources.html`, adding missing sources there. Done when every date has a supporting record and unsupported poses are acknowledged in `guess`, with “seen” reserved for current or photographically supported views.
 - [ ] **Display period sources.** Use the source lists on `TIMES` in `docs/time/stones.js`. Add a source area after the guess in `docs/time/index.html` and populate it in `show()` in `docs/time/main.js` with labelled links. Done when changing dates replaces old links, a missing list is harmless and small cards reveal links on expansion. Leave rendering alone.
 - [ ] **Explain the camera angle.** In `tools/page.html` soften the Coricancha ranking and “nearly face-on” selection claim. Flag the far-left stone 8 in Commons 8906113 as vulnerable to perspective. Done when both the comparison and that stone’s readout warn that apparent size may be misleading.
 - [ ] **Explain the two Cusco samples.** In `tools/nubs.html` describe 78 boxes versus 118 outlines with the same 49 mark positions. Compare 38 of 42 measurable marks in the bottom quarter with the clear-only 11% median from 11 of 21 (three outside the outline, seven with insufficient edges). Done when both denominators and the shared observations are explicit.
@@ -51,6 +50,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- The old Commons link still in `tools/sites.html` shows Britannica photographs. The time data and sources template now link to a dated plan. Rebuild the sources page during review.
+
 - Britannica credits Petrie and confirms the pre-storm state. The Commons file page loaded, but I could not inspect the scan to verify its key. Rebuild the sites and sources pages during review.
 
 - The direct Commons record for Garreaud no. 345 did not load. The Commons album index lists it, and the National Library of Peru's album gives no verified capture date for this view. Rebuild the sites and sources pages during review.
@@ -69,6 +70,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Source the ten states.** In `docs/time/stones.js` give every `TIMES` entry a list of source labels and URLs. Use the history, conservation and plan links in `tools/sources.html`, adding missing sources there. Done when every date has a supporting record and unsupported poses are acknowledged in `guess`, with “seen” reserved for current or photographically supported views. Linked records for all ten dates, labelled model estimates and marked the March 1963 fall documented (ChatGPT, 2026-12-25).
 
 - [x] **Credit the Stonehenge plan.** In `docs/time/stones.js`, `docs/time/main.js`, `tools/sites.html` and `tools/sources.html` cite [Britannica](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge) and [the key](https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png). Name Petrie, retain the depicted date of 30 December 1900 and mark it documented. Keep survey year separate unless verified. Done when the card, both spoken lines, comment and `KNOW` distinguish a plan from a photograph. Credited Petrie’s drawn plan on the card, in both spoken lines and in the sources. Kept 30 December 1900 as the date shown and marked it documented (ChatGPT, 2026-12-25).
 
