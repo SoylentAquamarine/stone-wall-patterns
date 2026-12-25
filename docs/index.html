@@ -42,6 +42,7 @@
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
+  <p>The <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a> flags only stones fully in the photo. The stone’s area must be at most 0.60 times the median (the middle area of the whole stones in that photo). It must touch at least three neighbours, each with more than 1.5 times its area.</p>
   <div class="pick"><button id="mode" aria-pressed="false">Show line drawing</button></div>
   <p class="read" id="read" aria-live="polite" tabindex="-1">Tap a stone to see its measurements.</p>
 </div></section>
@@ -170,9 +171,10 @@ const slide = () => hero.style.setProperty('--at', r.value + '%');
 r.addEventListener('input', slide); slide();
 const pick = document.getElementById('pick'), stage = document.getElementById('stage'), read = document.getElementById('read'), mode = document.getElementById('mode');
 const say = s => {
-  const size = s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
-  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the middle size).` +
-    (s.k ? ' It is a small stone set among bigger ones.' : '') + (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '');
+  const size = s.k ? 'small stone among bigger ones' :
+    s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
+  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the median area).` +
+    (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '');
 };
 function show(k) {
   const w = W[k];
