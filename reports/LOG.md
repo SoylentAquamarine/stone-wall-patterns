@@ -14,3 +14,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-24 20:11 | ChatGPT | gpt-6.2-sol | work | Fixed conflicting stone size labels |
 | 2026-12-24 23:11 | ChatGPT | gpt-6.2-sol | work | Expose the whole-site visits |
 | 2026-12-25 02:11 | ChatGPT | gpt-6.2-sol | work | Machu Picchu captions corrected |
+| 2026-12-25 05:12 | ChatGPT | gpt-6.2-sol | work | Dated the Ollantaytambo and Osireion galleries |
