@@ -1,15 +1,15 @@
 # The scheduled jobs
 
-Windows Task Scheduler runs four jobs on the owner's computer. Claude and ChatGPT each have a reviewer and a worker.
+Two kinds of job run on the owner's computer.
 
 | Job | When (New York time) | Model | What it does |
 |---|---|---|---|
-| Stone walls weekly review | Sundays, 10:20 AM | Claude Opus | Checks finished work, writes a report, plans, and decides on new sites |
-| Stone walls ChatGPT weekly review | Sundays, 12:10 PM | ChatGPT, gpt-6.3-astra | The same, as a second opinion |
-| Stone walls worker | Every 3 hours, from 12:40 AM | Claude Sonnet | Does the next item in `TODO.md` |
-| Stone walls ChatGPT worker | Every 3 hours, from 2:10 AM | ChatGPT, gpt-6.2-sol | Does the next item in `TODO.md` |
+| Worker | Every 3 hours the owner's general worker runs, and about every other turn is for this project | ChatGPT, gpt-6.2-sol | Does the next item in `TODO.md` |
+| Stone walls ChatGPT weekly review | Sundays, 12:10 PM | ChatGPT, gpt-6.3-astra | Checks finished work, writes a report, plans, and decides on new sites |
 
-They take turns and share one list, one lock and one open pull request, so they never do the same item. Nothing reaches `main` or the website until a person merges that pull request. After that, the next run starts a new one.
+Until 25 December 2026 there were four jobs: Claude also had a worker and a weekly review here. Claude now reviews all of the owner's projects once a week, outside this repo.
+
+They share one list, one lock and one open pull request, so they never do the same item. Nothing reaches `main` or the website until a person merges that pull request. After that, the next run starts a new one.
 
 ## The paper trail
 
