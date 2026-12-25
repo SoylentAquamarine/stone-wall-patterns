@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Date the Sacsayhuamán views.** In `tools/sites.html` and `tools/sources.html` check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date.
 - [ ] **Credit the Stonehenge plan.** In `docs/time/stones.js`, `docs/time/main.js`, `tools/sites.html` and `tools/sources.html` cite [Britannica](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge) and [the key](https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png). Name Petrie, retain the depicted date of 30 December 1900 and mark it documented. Keep survey year separate unless verified. Done when the card, both spoken lines, comment and `KNOW` distinguish a plan from a photograph.
 - [ ] **Source the ten states.** In `docs/time/stones.js` give every `TIMES` entry a list of source labels and URLs. Use the history, conservation and plan links in `tools/sources.html`, adding missing sources there. Done when every date has a supporting record and unsupported poses are acknowledged in `guess`, with “seen” reserved for current or photographically supported views.
 - [ ] **Display period sources.** Use the source lists on `TIMES` in `docs/time/stones.js`. Add a source area after the guess in `docs/time/index.html` and populate it in `show()` in `docs/time/main.js` with labelled links. Done when changing dates replaces old links, a missing list is harmless and small cards reveal links on expansion. Leave rendering alone.
@@ -53,6 +52,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- The direct Commons record for Garreaud no. 345 did not load. The Commons album index lists it, and the National Library of Peru's album gives no verified capture date for this view. Rebuild the sites and sources pages during review.
+
 - The direct 1927 Commons file page did not load. The Commons listing for issue 31 confirms publication in 1927. Both older images have unknown photo dates, and the sites and sources pages need a rebuild during review.
 
 - The 1929 issue record gives no capture date. Rebuild the sites and sources pages during review to publish the corrected dates.
@@ -67,6 +68,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Date the Sacsayhuamán views.** In `tools/sites.html` and `tools/sources.html` check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date. Identified Gibbon's sketch and the print in Squier's book, labelled both publication dates, and linked Garreaud's album with the photo undated (ChatGPT, 2026-12-25).
 
 - [x] **Date the two pairs.** In `tools/sites.html` use the Commons records in `data/catalog.json` for 151137288 (2016), 14690581 (2011), 189274774 and 198234234. Separate report or issue dates from when a picture was taken. Done when both pairs have matching captions and alt text, no “Today” and no unsupported capture years. Matched captions and alt text, distinguished issue and report dates from photo dates, and linked the records (ChatGPT, 2026-12-25).
 
