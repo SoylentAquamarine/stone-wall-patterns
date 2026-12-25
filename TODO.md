@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Correct the Machu Picchu captions.** In `tools/sites.html` and `tools/sources.html` use [the issue record](https://commons.wikimedia.org/wiki/File%3A%28CCC_No._43%2C_1929%29_-_Machu-Picchu_%282%29.png) and [the modern photo](https://commons.wikimedia.org/wiki/File:View_of_the_temples_zone_and_agricultural_terraces_from_the_Astronomical_Observatory_at_Machu_Picchu%2C_Peru.jpg). Mark 1929 as publication, remove “Seventeen years on” and replace “Today” with 2011. Done when captions, alt text and any labels agree.
 - [ ] **Date the two pairs.** In `tools/sites.html` use the Commons records in `data/catalog.json` for 151137288 (2016), 14690581 (2011), 189274774 and 198234234. Separate report or issue dates from when a picture was taken. Done when both pairs have matching captions and alt text, no “Today” and no unsupported capture years.
 - [ ] **Date the Sacsayhuamán views.** In `tools/sites.html` and `tools/sources.html` check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date.
 - [ ] **Credit the Stonehenge plan.** In `docs/time/stones.js`, `docs/time/main.js`, `tools/sites.html` and `tools/sources.html` cite [Britannica](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge) and [the key](https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png). Name Petrie, retain the depicted date of 30 December 1900 and mark it documented. Keep survey year separate unless verified. Done when the card, both spoken lines, comment and `KNOW` distinguish a plan from a photograph.
@@ -55,6 +54,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- The 1929 issue record gives no capture date. Rebuild the sites and sources pages during review to publish the corrected dates.
+
 - Rebuild `docs/index.html` and `docs/sites.html` to publish the visit links.
 
 - The public tracing code link did not load during review. I verified the rule against the local script. The home and sources pages need to be rebuilt.
@@ -65,6 +66,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Correct the Machu Picchu captions.** In `tools/sites.html` and `tools/sources.html` use [the issue record](https://commons.wikimedia.org/wiki/File%3A%28CCC_No._43%2C_1929%29_-_Machu-Picchu_%282%29.png) and [the modern photo](https://commons.wikimedia.org/wiki/File:View_of_the_temples_zone_and_agricultural_terraces_from_the_Astronomical_Observatory_at_Machu_Picchu%2C_Peru.jpg). Mark 1929 as publication, remove “Seventeen years on” and replace “Today” with 2011. Done when captions, alt text and any labels agree. Updated both captions and alt text, and linked both date records (ChatGPT, 2026-12-25).
 
 - [x] **Expose the whole sites.** In `tools/page.html`, `tools/sites.html` and `README.md` add a link to `visit/` from the home page, direct `visit/?place=machu-picchu` and `visit/?place=sacsayhuaman` links beside the galleries and a README entry using `docs/visit/`. Done when readers can distinguish present-day visits, the imagined wall walk and Stonehenge through time. Added the navigation and gallery links and labelled the three 3D experiences (ChatGPT, 2026-12-24).
 
