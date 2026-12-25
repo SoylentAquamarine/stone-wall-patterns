@@ -187,13 +187,18 @@ const KNOW = { seen: 'Seen: visible today or in photographs', documented: 'Docum
 function show(i, quiet) {
   now = i; const t = TIMES[i]; $('slide').value = i; $('slide').setAttribute('aria-valuetext', t.big + ': ' + t.head);
   $('year').textContent = t.big; $('headline').textContent = t.head; $('text').textContent = t.text; $('guess').textContent = t.guess; $('guess').hidden = !t.guess; $('know').textContent = KNOW[t.know]; $('know').className = t.know; $('es').hidden = language() !== 'es'; $('es').textContent = '“' + t.es + '”';
-  for (const { label, url } of t.sources ?? []) {
+  const sources = t.sources ?? [];
+  const list = $('source-links');
+  list.replaceChildren();
+  for (const { label, url } of sources) {
+    const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
     link.textContent = label;
-    link.style.color = 'inherit';
-    $('text').append(' ', link, '.');
+    item.append(link);
+    list.append(item);
   }
+  $('sources').hidden = sources.length === 0;
   document.querySelectorAll('#ticks button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (started && !quiet) say(t);
 }
 $('slide').max = TIMES.length - 1; $('slide').oninput = e => { stopPlay(); show(+e.target.value); };
