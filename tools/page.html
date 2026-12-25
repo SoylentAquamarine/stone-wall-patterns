@@ -52,7 +52,7 @@
   <h2>Square or irregular?</h2>
   <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
   <div class="scroll">{{table}}</div>
-  <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. The comparison isn't fully fair, because some walls were outlined by hand and others by software, and that affects the count of sides. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
+  <p>In these photos the Greek wall at Delphi is the least square of the larger samples. Many blocks at Sacsayhuamán are close to rectangles, with a corner cut away where a neighbour needed room. The <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha photo</a> shows neat rows, but it was taken at a sharp angle. That can change how square the outlines look and make stones at the far left look smaller than they are relative to other blocks. Treat Coricancha’s place in the table as tentative. The count of sides also depends on whether the stones were outlined by hand or by software. See <a href="https://historicengland.org.uk/images-books/publications/geospatial-survey-specifications-cultural-heritage/heag317-geospatial-survey-specifications-cultural-heritage/#page=32">Historic England’s guide to measuring from photos</a>.</p>
   <h3>How steady are these measurements?</h3>
   <p>Two pairs of photos happen to show the same stones, which gives us a fair test. Of {{checked}} stones that are whole in both photos, {{sameshape}} came out the same shape both times, {{samesides}} got the same number of sides, and {{sameflag}} got the same small-stone result. So one stone in five can switch between square-cut and irregular just from a new photo and a new outline.</p>
   <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
@@ -138,7 +138,7 @@
   <h2>How it was made</h2>
   <ol>
     <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
-    <li><p>Claude, an AI model, picks photos taken nearly face-on and marks each stone. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
+    <li><p>Claude, an AI model, picks photos with visible joints and marks each stone. The camera angle varies, and some views, such as <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha</a>, are far from straight on. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
     <li><p>Another program measures each outline: sides, neighbours, size and how box-like it is.</p></li>
   </ol>
   <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
@@ -171,11 +171,14 @@ const hero = document.getElementById('hero'), r = hero.querySelector('input');
 const slide = () => hero.style.setProperty('--at', r.value + '%');
 r.addEventListener('input', slide); slide();
 const pick = document.getElementById('pick'), stage = document.getElementById('stage'), read = document.getElementById('read'), mode = document.getElementById('mode');
-const say = s => {
+const say = (s, wall) => {
   const size = s.k ? 'small stone among bigger ones' :
     s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
   return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the median area).` +
-    (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '');
+    (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '') +
+    (wall === 'cusco-04-coricancha' && s.i === 8
+      ? ' This stone is at the far left, where the wall recedes. The camera angle can make it look smaller than it really is relative to the other stones.'
+      : '');
 };
 function show(k) {
   const w = W[k];
@@ -190,7 +193,8 @@ for (const k in W) {
 }
 function selectStone(p) {
   stage.querySelectorAll('.on').forEach(x => x.classList.remove('on')); p.classList.add('on');
-  read.textContent = say(W[pick.querySelector('[aria-pressed=true]').dataset.k].st[p.dataset.i]);
+  const wall = pick.querySelector('[aria-pressed=true]').dataset.k;
+  read.textContent = say(W[wall].st[p.dataset.i], wall);
 }
 stage.addEventListener('click', e => {
   const p = e.target.closest('polygon'); if (p) selectStone(p);

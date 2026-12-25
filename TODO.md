@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Explain the camera angle.** In `tools/page.html` soften the Coricancha ranking and “nearly face-on” selection claim. Flag the far-left stone 8 in Commons 8906113 as vulnerable to perspective. Done when both the comparison and that stone’s readout warn that apparent size may be misleading.
 - [ ] **Explain the two Cusco samples.** In `tools/nubs.html` describe 78 boxes versus 118 outlines with the same 49 mark positions. Compare 38 of 42 measurable marks in the bottom quarter with the clear-only 11% median from 11 of 21 (three outside the outline, seven with insufficient edges). Done when both denominators and the shared observations are explicit.
 - [ ] **Temper the width result.** In `tools/page.html` give the 5 singles and 8 pairs for clear marks, then 21 and 14 including faint marks. Quote means and one-sided shuffle frequencies from `data/nub_test.json`. Done when the heading describes this sample, the judgement call is explicit and neither percentage is presented as a probability the theory is true.
 - [ ] **Check the Greek exception.** In `tools/nubs.html` and `tools/sources.html` cite Coulton p. 6, note 27 on low bosses at Didyma and his discussion of Naxos and Paros. Done when readers can distinguish these examples from the photographed blocks and the lever proposal from an established purpose.
@@ -49,6 +48,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- Stone 8’s true relative size is still unknown. Rebuild the home and sources pages during review.
+
 - Checked the Stonehenge period links with a mock document and inspected the card styles. The expanded layout still needs a browser check.
 
 - The old Commons link still in `tools/sites.html` shows Britannica photographs. The time data and sources template now link to a dated plan. Rebuild the sources page during review.
@@ -71,6 +72,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Explain the camera angle.** In `tools/page.html` soften the Coricancha ranking and “nearly face-on” selection claim. Flag the far-left stone 8 in Commons 8906113 as vulnerable to perspective. Done when both the comparison and that stone’s readout warn that apparent size may be misleading. Qualified the comparison and photo selection, and added a sourced warning for stone 8 (ChatGPT, 2026-12-25).
 
 - [x] **Display period sources.** Use the source lists on `TIMES` in `docs/time/stones.js`. Add a source area after the guess in `docs/time/index.html` and populate it in `show()` in `docs/time/main.js` with labelled links. Done when changing dates replaces old links, a missing list is harmless and small cards reveal links on expansion. Leave rendering alone. Added a labelled list that refreshes by date, hides when empty and appears with Read more (ChatGPT, 2026-12-25).
 
