@@ -1,5 +1,8 @@
-// Stonehenge, stone by stone. Positions are read from the plan in the 1911 Encyclopaedia Britannica
-// (Commons 130078965), which marks what stood and what lay fallen on 30 December 1900.
+// Stonehenge, stone by stone. Some positions come from Flinders Petrie's drawn plan.
+// The 1911 Encyclopaedia Britannica describes it as showing Stonehenge before the storm.
+// The plan in the 1902 architects' journal labels that state 30 December 1900.
+// Not every position is read from the plan: the outer circle uses regular spacing, and some
+// placements (such as the far trilithons) are mirrored across the axis by symmetry.
 // Plan pixels: 28.87 per metre, circle centre at (568, 520), north up. Scene: x = east, z = south.
 const S = 28.87, CX = 568, CY = 520, AX = 50.3 * Math.PI / 180;           // axis, degrees east of north
 export const at = (x, y) => [(x - CX) / S, (y - CY) / S];
@@ -10,48 +13,92 @@ const mirror = ([x, z]) => { const p = [-axis[1], axis[0]], a = x * axis[0] + z 
 // periods. label: how we know. seen = photographed or standing now, documented = excavated or recorded, guessed = filled in
 export const TIMES = [
   { y: -3000, big: 'About 3000 BC', head: 'A ditch, a bank and 56 pits', know: 'documented',
-    text: 'The first Stonehenge had no great stones. People dug a circular ditch about 100 metres across, piled up chalk banks, and dug a ring of 56 pits, now called the Aubrey Holes. Many cremated people were buried here.',
-    guess: 'What stood in the pits is debated: timber posts, or perhaps some stones. They are shown empty.',
-    en: "This is where it all begins! A ditch, a bank of white chalk, and fifty-six pits. No giant stones yet!",
-    es: '¡Aquí empieza todo! Una zanja, un banco de tiza blanca y cincuenta y seis hoyos. ¡Todavía no hay piedras gigantes!' },
+    text: 'People dug a circular ditch around an area about 100 metres across. They piled up chalk banks and dug a ring of 56 pits, now called the Aubrey Holes. Many cremated people were buried here.',
+    guess: 'We show the pits empty. They may have held timber posts or stones. The banks and ditch are simplified, and the Heel Stone may already have been there.',
+    sources: [
+      { label: 'English Heritage: History of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/' }
+    ],
+    en: 'Before the great stone circle there was a ditch, a bank of white chalk, and fifty-six pits.',
+    es: 'Antes del gran círculo de piedras había una zanja, un banco de tiza blanca y cincuenta y seis hoyos.' },
   { y: -2500, big: 'About 2500 BC', head: 'The great stones go up', know: 'guessed',
-    text: 'Builders raised the huge sarsen stones: an inner horseshoe of five trilithons and an outer circle joined by lintels. Smaller bluestones stood in a double arc between them.',
-    guess: 'Stones we still have are placed where they stand. Missing ones are filled in, and nobody has proved the outer circle was ever complete. The exact bluestone layout is a guess.',
+    text: 'Builders raised the huge sarsen stones in an inner horseshoe of five trilithons and an outer circle with lintels. Smaller bluestones may have stood in a double arc between them.',
+    guess: 'Some positions follow the pre-storm plan. The model spaces the outer circle evenly, mirrors some stones and fills in missing ones. Whether the outer circle was ever finished is uncertain. The bluestone positions are guesses.',
+    sources: [
+      { label: 'English Heritage: History of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/' },
+      { label: 'English Heritage: The stones of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/' },
+      { label: 'Pre-storm plan in the 1902 architects’ journal, p. 123', url: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Journal_of_the_Royal_Institute_of_British_Architects_%28IA_journalofroyalin9190roya%29.pdf#page=151' }
+    ],
     en: "Look at that! Thirty stones in a circle, and five giant doorways. Well, if they ever finished the circle. People still argue about it!",
     es: '¡Miren qué maravilla! Treinta piedras en círculo y cinco puertas gigantes. Bueno, si es que terminaron el círculo. ¡Eso todavía se discute!' },
   { y: -2200, big: 'About 2200 BC', head: 'The bluestones are moved', know: 'guessed',
     text: 'Two or three centuries later the bluestones were rearranged into a circle and an inner oval, which later became a horseshoe. The Avenue was built toward the River Avon.',
-    guess: 'The oval is shown as its later horseshoe. The number of bluestones is an estimate.',
+    guess: 'The model shows the later horseshoe in place of the oval. The number and positions of the bluestones are estimates. The sarsen layout carries over the guesses from the previous scene.',
+    sources: [
+      { label: 'English Heritage: Timeline of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/timeline' },
+      { label: 'English Heritage: History of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/' }
+    ],
     en: "The bluestones have moved. Even the ancients rearranged the furniture!",
     es: 'Las piedras azules cambian de lugar. ¡Hasta los antiguos movían los muebles!' },
   { y: 1722, big: '1722', head: 'A ruin that William Stukeley drew', know: 'documented',
     text: 'By the 1700s Stonehenge was a famous ruin. Many stones had fallen or vanished, and nobody recorded when. William Stukeley drew it in August 1722. The western trilithon was still standing.',
-    guess: 'Fallen stones are placed where they lay in 1900. Some may have lain differently in 1722.',
+    guess: 'The model uses the much later pre-storm plan to place fallen stones. Some may have lain differently in 1722. The standing stones’ angles and spacing are approximate.',
+    sources: [
+      { label: 'William Stukeley: August 1722 view from the north', url: 'https://www.gutenberg.org/files/61567/61567-h/61567-h.htm' },
+      { label: '1911 Encyclopaedia Britannica: the western trilithon’s fall', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' }
+    ],
     en: "Almost four thousand years have gone by. Many stones have fallen or vanished, and nobody wrote down when.",
     es: 'Han pasado casi cuatro mil años. Muchas piedras se cayeron o desaparecieron, y nadie escribió cuándo.' },
   { y: 1797, big: '1797', head: 'A trilithon crashes down', know: 'documented',
-    text: 'One of the great trilithons, two uprights and their lintel, fell in 1797. It lay on the ground for more than 160 years.', guess: '',
+    text: 'The western trilithon, two uprights and their lintel, fell in 1797. It lay on the ground for more than 160 years.',
+    guess: 'The model uses the much later pre-storm plan for the fallen stones. Their exact positions and angles just after the fall are uncertain.',
+    sources: [
+      { label: '1911 Encyclopaedia Britannica: account of the 1797 fall', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' },
+      { label: 'English Heritage: Conservation at Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/' }
+    ],
     en: "Watch out! In 1797, one of the giant doorways came crashing down.",
     es: '¡Cuidado! En mil setecientos noventa y siete se cayó una de las puertas gigantes.' },
-  { y: 1900, big: '30 December 1900', head: 'The day before the storm', know: 'seen',
-    text: 'This is the moment the 1911 plan records, stone by stone. The tallest stone, number 56, leaned badly.', guess: '',
-    en: "This is how it stood on the thirtieth of December, 1900. Look how far that tallest stone leans!",
-    es: 'Así estaba el treinta de diciembre de mil novecientos. ¡Miren la piedra más alta, qué inclinada!' },
+  { y: 1900, big: '30 December 1900', head: 'The day before the storm', know: 'documented',
+    text: 'The 1911 Encyclopaedia Britannica credits Flinders Petrie’s plan for its view of Stonehenge before the storm. A plan in a 1902 journal shows the stones as they stood on 30 December 1900. The tallest stone, number 56, leaned badly.',
+    guess: 'The model uses the plan for some positions. It spaces the outer circle evenly and uses the opposite side to place some stones. Exact tilts and shapes are approximate.',
+    sources: [
+      { label: '1911 Encyclopaedia Britannica: pre-storm account', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' },
+      { label: '30 December 1900 plan in the 1902 architects’ journal, p. 123', url: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Journal_of_the_Royal_Institute_of_British_Architects_%28IA_journalofroyalin9190roya%29.pdf#page=151' }
+    ],
+    en: 'This reconstruction of the thirtieth of December, 1900, uses a plan drawn by Flinders Petrie. Look how far the tallest stone leans!',
+    es: 'Esta reconstrucción del treinta de diciembre de mil novecientos se basa en un plano dibujado por Flinders Petrie. ¡Miren lo inclinada que está la piedra más alta!' },
   { y: 1901, big: '1901', head: 'One falls, one is straightened', know: 'seen',
     text: 'On the last day of 1900 a gale brought down stone 22 and its lintel. In 1901 the great leaning stone, number 56, was set upright. Several circle stones were straightened in 1919 and 1920.',
-    guess: 'Exactly how stone 22 came to rest is approximate.',
+    guess: 'The model approximates where stone 22 and its lintel came to rest. The spacing and angles of other stones are simplified.',
+    sources: [
+      { label: 'Historic England: Restoring Stonehenge, 1881–1939', url: 'https://historicengland.org.uk/research/results/reports/7994/RestoringStonehenge1881-1939' },
+      { label: 'Historic England Archive: 1901 photo after stone 56 was straightened', url: 'https://historicengland.org.uk/images-books/photos/item/CC86/00128' }
+    ],
     en: "A storm knocked down stone twenty-two. After that, people started repairing Stonehenge.",
     es: 'Una tormenta tiró la piedra veintidós. Entonces empezaron a reparar Stonehenge.' },
   { y: 1958, big: '1958', head: 'The fallen trilithon is lifted back', know: 'seen',
-    text: 'Cranes re-erected the trilithon that fell in 1797, and stone 22 with its lintel. So some of what visitors see today was put back in living memory.', guess: '',
+    text: 'Cranes raised the western trilithon that fell in 1797. Workers also put stone 22 and its lintel back in place.',
+    guess: 'Photos show the stones going back up. The model approximates their final positions and angles.',
+    sources: [
+      { label: 'English Heritage: Restoration in the 1950s and 60s, with archive photos', url: 'https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/' }
+    ],
     en: "They used cranes! In 1958 they lifted the great fallen doorway back up.",
     es: '¡Con grúas! En mil novecientos cincuenta y ocho levantaron otra vez la gran puerta caída.' },
-  { y: 1963, big: 'March 1963', head: 'Another stone blows over', know: 'seen',
-    text: 'Stone 23 of the outer circle fell in high winds. It was put back in 1964, and other stones were set in concrete.', guess: 'How stone 23 lay is approximate.',
+  { y: 1963, big: 'March 1963', head: 'Another stone blows over', know: 'documented',
+    text: 'Stone 23 of the outer circle fell in high winds. It was put back in 1964, and other stones were set in concrete.',
+    guess: 'The records confirm the fall. The model guesses where stone 23 came to rest and which way it lay.',
+    sources: [
+      { label: 'UK Parliament: report of stone 23’s fall', url: 'https://hansard.parliament.uk/Commons/1963-05-07/debates/6cdfcba7-86f3-4e94-a66c-3f8eb0c317de/Stonehenge' },
+      { label: 'English Heritage: Restoration in the 1950s and 60s', url: 'https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/' }
+    ],
     en: "The wind again! Stone twenty-three has fallen.",
     es: '¡Otra vez el viento! Se cayó la piedra veintitrés.' },
   { y: 2026, big: 'Today', head: 'What you can visit', know: 'seen',
-    text: 'Seventeen stones of the outer circle stand, with six lintels still across the top. The ditch and bank have worn down to low ridges in the grass.', guess: 'Small tilts and the exact shape of each stone are simplified.',
+    text: 'Seventeen stones of the outer circle stand, with six lintels still across the top. The ditch and bank are shallow features in the grass.',
+    guess: 'The model simplifies the earthworks and the positions, tilts and shapes of the stones.',
+    sources: [
+      { label: 'Historic England: Laser scan analysis, outer circle', url: 'https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScan_ArchaeologicalAnalysis#page=31' },
+      { label: 'English Heritage: The stones of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/' }
+    ],
     en: "And this is how it stands today. Seventeen stones of the circle are still up. Thanks for travelling through time with me!",
     es: 'Y así está hoy. Diecisiete piedras del círculo siguen de pie. ¡Gracias por viajar en el tiempo conmigo!' }
 ];

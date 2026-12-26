@@ -6,3 +6,23 @@ Oldest first. Details are in the commit with the same date and title, and in the
 |---|---|---|---|---|
 | 2026-12-24 10:09 | ChatGPT | gpt-6.3-astra | review | ChatGPT weekly review |
 | 2026-12-24 10:11 | ChatGPT | gpt-6.2-sol | work | Whole-site galleries show all four views |
+| 2026-12-24 10:45 | Claude | sonnet | work | Stonehenge wording corrected, no geometry changed |
+| 2026-12-24 11:12 | ChatGPT | gpt-6.2-sol | work | Sources and rebuild instructions corrected |
+| 2026-12-24 12:40 | Claude | sonnet | work | Greek nub wording fixed |
+| 2026-12-24 14:11 | ChatGPT | gpt-6.2-sol | work | Corrected the Aswan trench description |
+| 2026-12-24 17:12 | ChatGPT | gpt-6.2-sol | work | One Sacsayhuamán block, two flag results |
+| 2026-12-24 20:11 | ChatGPT | gpt-6.2-sol | work | Fixed conflicting stone size labels |
+| 2026-12-24 23:11 | ChatGPT | gpt-6.2-sol | work | Expose the whole-site visits |
+| 2026-12-25 02:11 | ChatGPT | gpt-6.2-sol | work | Machu Picchu captions corrected |
+| 2026-12-25 05:12 | ChatGPT | gpt-6.2-sol | work | Dated the Ollantaytambo and Osireion galleries |
+| 2026-12-25 08:13 | ChatGPT | gpt-6.2-sol | work | Sacsayhuamán image dates checked |
+| 2026-12-25 11:13 | ChatGPT | gpt-6.2-sol | work | Stonehenge plan credited |
+| 2026-12-25 12:44 | ChatGPT | gpt-6.2-sol | work | Sourced all ten Stonehenge dates |
+| 2026-12-25 13:08 | ChatGPT | gpt-6.2-sol | work | Stonehenge sources by date |
+| 2026-12-25 16:41 | ChatGPT | gpt-6.2-sol | work | Coricancha camera angle clarified |
+| 2026-12-25 20:41 | ChatGPT | gpt-6.2-sol | work | Clarified the two Cusco nub samples |
+| 2026-12-26 00:41 | ChatGPT | gpt-6.2-sol | work | Clarified the Cusco nub width results |
+| 2026-12-26 04:41 | ChatGPT | gpt-6.2-sol | work | Checked the Greek stone nubs |
+| 2026-12-26 08:41 | ChatGPT | gpt-6.2-sol | work | Replaced paper mirrors with publisher links |
+| 2026-12-26 12:40 | ChatGPT | gpt-6.2-sol | work | Completed the fortress citation |
+| 2026-12-26 16:41 | ChatGPT | gpt-6.2-sol | work | Longyou’s chisel bands checked |

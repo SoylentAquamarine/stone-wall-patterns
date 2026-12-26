@@ -21,17 +21,18 @@
     <input type="range" min="0" max="100" value="55" aria-label="Slide between the photo and the line drawing">
   </div>
   <figcaption>Sacsayhuamán, above Cusco, Peru. Drag to compare the photo with its line drawing. Photo: {{credit:542355}}</figcaption>
-  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="time/">Stonehenge through time</a><a href="sites.html">Whole sites, then and now</a><a href="nubs.html">Nubs around the world</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="imagery.html">Handbags and big cats</a><a href="sources.html">Sources</a><a href="plan.html">Plan and to-do list</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
+  <nav aria-label="Sections"><a href="#walls">Explore the walls</a><a href="#shapes">Square or irregular</a><a href="#small">Small connecting stones</a><a href="visit/">Present-day visits in 3D</a><a href="time/">Stonehenge through time</a><a href="sites.html">Whole sites, then and now</a><a href="nubs.html">Nubs around the world</a><a href="#scoops">Scoop marks</a><a href="#clouds">Cloud watching</a><a href="imagery.html">Handbags and big cats</a><a href="sources.html">Sources</a><a href="plan.html">Plan and to-do list</a><a href="#method">How it was made</a><a href="#credits">Sources and credits</a></nav>
 </header>
 
 <section class="dark" id="walk"><div class="wrap">
-  <h2>Visit the whole sites</h2>
+  <h2>Visit the whole sites as they are today</h2>
   <p>Walk through Machu Picchu, Sacsayhuamán and Pumapunku in 3D. The walls and houses stand where the real ones do, with the real mountains around them. Wayra, your guide, speaks English or Spanish. Click the bird to fly over it all as a condor.</p>
-  <a class="go" href="visit/">Choose a site</a> <a class="go" href="visit/map.html">Maps and site plans</a> <a class="go" href="time/">Stonehenge through time</a>
+  <a class="go" href="visit/">Choose a site</a> <a class="go" href="visit/map.html">Maps and site plans</a>
   <figure class="hero3d"><a href="visit/"><img src="visit/machu-picchu.jpg" loading="lazy" alt="Machu Picchu in 3D, with its houses and terraces on the ridge and steep green mountains behind"></a><figcaption>Positions come from OpenStreetMap and land heights from the Copernicus satellites. Wall heights, doorways and the look of each stone are estimates.</figcaption></figure>
-  <p style="margin-top:1.2rem"><a href="walk/">See real walls up close in the wall gallery</a>, made from photos on an imagined path.</p>
-  <h3 style="margin-top:3rem">Travel through time</h3>
-  <p>Stand inside Stonehenge and slide from an empty ditch in 3000 BC to today, watching stones rise, fall and get put back. Each surviving stone is placed from a surveyed plan, and you can light up everything that is guesswork.</p>
+  <p style="margin-top:1.2rem"><a href="walk/">Take the imagined wall walk</a> to see walls from different sites up close, using photos.</p>
+  <h3 style="margin-top:3rem">Stonehenge through time</h3>
+  <p>Stand inside Stonehenge and slide from an empty ditch in 3000 BC to today, watching stones rise, fall and get put back. Some positions follow a plan from 1900, the outer circle uses regular spacing and some stones are placed by symmetry. A button highlights some of the added stones, not every guess.</p>
+  <a class="go" href="time/">Explore Stonehenge through time</a>
   <figure class="hero3d"><a href="time/"><img src="img/time.jpg" loading="lazy" alt="3D Stonehenge seen from above, with its circle complete and a white chalk bank around it"></a></figure>
   <p style="margin-top:1.2rem"><a href="sites.html">See the whole sites in real photos, ruins and all, from 1722 to now</a></p>
 </div></section>
@@ -42,15 +43,16 @@
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
+  <p>The <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a> flags only stones fully in the photo. The stone’s area must be at most 0.60 times the median (the middle area of the whole stones in that photo). It must touch at least three neighbours, each with more than 1.5 times its area.</p>
   <div class="pick"><button id="mode" aria-pressed="false">Show line drawing</button></div>
-  <p class="read" id="read" aria-live="polite">Tap a stone to see its measurements.</p>
+  <p class="read" id="read" aria-live="polite" tabindex="-1">Tap a stone to see its measurements.</p>
 </div></section>
 
 <section id="shapes"><div class="wrap">
   <h2>Square or irregular?</h2>
   <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
   <div class="scroll">{{table}}</div>
-  <p>In these photos the Greek wall at Delphi is the least square of the larger samples, and the Coricancha in Cusco, a temple wall laid in neat rows, is among the most regular. The comparison isn't fully fair, because some walls were outlined by hand and others by software, and that affects the count of sides. Sacsayhuamán sits in between: many of its blocks are close to rectangles, with a corner cut away where a neighbour needed room.</p>
+  <p>In these photos the Greek wall at Delphi is the least square of the larger samples. Many blocks at Sacsayhuamán are close to rectangles, with a corner cut away where a neighbour needed room. The <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha photo</a> shows neat rows, but it was taken at a sharp angle. That can change how square the outlines look and make stones at the far left look smaller than they are relative to other blocks. Treat Coricancha’s place in the table as tentative. The count of sides also depends on whether the stones were outlined by hand or by software. See <a href="https://historicengland.org.uk/images-books/publications/geospatial-survey-specifications-cultural-heritage/heag317-geospatial-survey-specifications-cultural-heritage/#page=32">Historic England’s guide to measuring from photos</a>.</p>
   <h3>How steady are these measurements?</h3>
   <p>Two pairs of photos happen to show the same stones, which gives us a fair test. Of {{checked}} stones that are whole in both photos, {{sameshape}} came out the same shape both times, {{samesides}} got the same number of sides, and {{sameflag}} got the same small-stone result. So one stone in five can switch between square-cut and irregular just from a new photo and a new outline.</p>
   <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
@@ -61,8 +63,16 @@
   <p>Look closely and you often find one small, squarish stone where several giants meet. This one is at Ahu Vinapu on Easter Island.</p>
   <figure><img src="drawings/vinapu-01/photo.jpg" width="1100" height="825" loading="lazy" alt="A small rectangular stone set neatly between four much larger blocks"><figcaption>One small block touching four large ones at Vinapu. Photo: {{credit:8900454}}</figcaption></figure>
   <h3>Were they keystones?</h3>
-  <p>Some stones like this probably were the last ones in. The architect Jean-Pierre Protzen studied how Inca walls were put together and named specific wedge-shaped blocks at Sacsayhuamán that acted as keystones. He worked out the order from the angles of the joints, and concluded that these keystones were pushed in from the front. He also warned that his conclusions were tentative, because he had analysed only one wall.</p>
+  <p>The architect Jean-Pierre Protzen used the angles of the joints at Sacsayhuamán to suggest the order in which the builders set the stones. He thought the wedge-shaped block he labelled 18 went in last in its row and was probably pushed in from the front. Its shape would also have allowed builders to lower it from above. Protzen warned that his proposed order was tentative because he had analysed only one wall in this way. <a href="https://online.ucpress.edu/jsah/article/44/2/161/57823/Inca-Quarrying-and-Stonecutting">Protzen, pp. 180–182</a>.</p>
   <div class="guess"><p>Our measure is much simpler. It flags a stone that is small for its wall and touches at least three clearly bigger neighbours. That finds candidates, not proven keystones: a small stone could also be a patch, a leveller or a later repair. The rule needs a wide view of the wall, so it can't judge the Vinapu close-up.</p></div>
+  <h3>One block, two results</h3>
+  <p>Find the block just above the large oval stone at Sacsayhuamán. It is <strong>stone 15 in the oval view</strong> and <strong>stone 12 in the snake view</strong>. Its outline covers 0.64 times the median area in the oval view and 0.46 times the median in the snake view. The median is the middle area of the whole stones in each photo.</p>
+  <p>The block meets the neighbour test in both photos. Only the snake view puts it below the 0.60 size cutoff, so only that view flags it. The result depends on how large the block looks next to the stones measured in each photo. What the builders used the block for is still unknown.</p>
+  <div class="pick">
+    <button type="button" data-wall="sacsayhuaman-01" data-stone="15">Oval view, stone 15</button>
+    <button type="button" data-wall="sacsayhuaman-03-snake" data-stone="12">Snake view, stone 12</button>
+  </div>
+  <p>Saved measurements for the <a href="drawings/sacsayhuaman-01/stones.json">oval view</a> and <a href="drawings/sacsayhuaman-03-snake/stones.json">snake view</a>. See the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a> and <a href="sources.html#connector-comparison">photo records</a>.</p>
 </div></section>
 
 <section id="nubs"><div class="wrap">
@@ -70,10 +80,11 @@
   <p>Many Inca blocks have small lumps sticking out of an otherwise smooth face, usually low down. To look for a pattern we went along one long stretch of the Inca Roca palace wall in Cusco and logged {{nubstones}} stones, including the ones with no nub at all.</p>
   <figure><img src="img/nubs.jpg" loading="lazy" alt="Close-up of pinkish Inca blocks with rounded lumps near their lower edges"><figcaption>Nubs up close on the Inca Roca wall (cropped). Photo: {{credit:62992332}}</figcaption></figure>
   <figure style="margin-top:2rem"><img src="img/nubwall.jpg" loading="lazy" alt="A long palace wall with every nub circled"><figcaption>The stretch we logged. Red circles are {{nubclear}} clear nubs. Blue circles are {{nubbroken}} stumps or faint traces, which are less certain. Photo, with circles added: {{credit:62992333}}</figcaption></figure>
-  <h3>There is a rule</h3>
+  <h3>Patterns on this stretch of wall</h3>
   <ul>
     <li><p><strong>They sit low.</strong> {{nublow}} of the {{nubheight}} marks we could measure are in the bottom quarter of their stone.</p></li>
-    <li><p><strong>Wide stones get two.</strong> Among clear nubs, stones with a pair are on average {{nubratio}} times as wide as stones with one. A gap that big came up by luck in fewer than 1 in 100 random shuffles.</p></li>
+    <li><p><strong>Stones with pairs averaged wider in this photo.</strong> With only clear marks, 5 stones had one mark and averaged 299 pixels wide. The 8 stones with pairs averaged 506 pixels. Deciding whether faint traces or broken stumps count as nubs is a judgement call. Counting them gave 21 stones with one mark, averaging 354 pixels, and 14 with pairs, averaging 448 pixels.</p>
+    <p>For each comparison, we shuffled the measured widths between the two groups, keeping the group sizes fixed. We counted shuffles where the pair group was wider on average by at least the gap seen in the photo. This happened in 0.63% of shuffles with clear marks alone and 1.75% with faint marks included. <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/data/nub_test.json">Saved width results</a>.</p></li>
     <li><p><strong>Pairs are balanced.</strong> Typically one sits about {{nubl}} of the way across the stone and the other about {{nubr}}.</p></li>
     <li><p><strong>There are more up high.</strong> {{rowA}} stones in the upper row have marks, against {{rowB}} in the middle and {{rowC}} in the lower row.</p></li>
   </ul>
@@ -95,16 +106,16 @@
     <figure><img src="img/palm.jpg" loading="lazy" alt="A large block with broad shallow hollows across its face"><figcaption>Sacsayhuamán: broad, shallow hollows. Photo: {{credit:30583225}}</figcaption></figure>
   </div>
   <div class="scroll"><table>
-    <tr><th>Place</th><th>Stone</th><th>Size of the marks</th><th>How they were probably made</th></tr>
-    <tr><td>Aswan, Egypt</td><td>Granite</td><td>Each scoop about 30 cm wide, very evenly spaced, in a trench about 75 cm wide</td><td>Pounding with hard dolerite balls. Red lines marked out each worker's share.</td></tr>
-    <tr><td>Longyou, China</td><td>Sandstone</td><td>Bands about 60 cm wide, filled with fine slanted lines. The 60 cm comes from a Wikipedia sentence marked "citation needed", and we found no published source for it.</td><td>Chiselling, in rows</td></tr>
+    <tr><th>Place</th><th>Stone</th><th>Size and spacing</th><th>How they were probably made</th></tr>
+    <tr><td>Aswan, Egypt</td><td>Granite</td><td>Vertical red lines at the divisions between scoops averaged 29.9 cm apart. The trench averaged about 75 cm wide. <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">Engelbach, section 12</a>.</td><td>Pounding with hard dolerite balls.</td></tr>
+    <tr><td>Longyou, China</td><td>Siltstone</td><td>A <a href="https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2">2014 field study</a> reports bands of slanted marks about 50–70 cm high. A <a href="https://www.sciencedirect.com/science/article/pii/S1674775515300950">2011 survey</a> reports 500–600 mm between groups of long, straight grooves.</td><td>Chiselling, in rows</td></tr>
     <tr><td>Sacsayhuamán, Peru</td><td>Limestone</td><td>No published size found. The broad hollows are up to about a third of their block's width; the round pits are far smaller.</td><td>Inca masons shaped blocks with hammerstones. Some blocks here are reported to have dents at the base in place of nubs. We don't know the reason for these particular hollows and pits.</td></tr>
   </table></div>
   <h3>Are they the same thing?</h3>
-  <p>Longyou looks different up close. Its marks are straight chisel lines in soft rock, not hollows. Aswan and Peru are a closer match, and that isn't only our impression: Protzen compared cutting marks at an Inca quarry with the ones on the Aswan obelisk. Pounding hard rock with a harder rock leaves shallow bowls wherever you do it.</p>
-  <p>The Aswan scoops also have a tidy explanation. Reginald Engelbach, who studied the trench in 1922, found the scoops were spaced about 29.9 cm apart, roughly an ancient foot. He thought each worker was given two of those feet and pounded straight down. He tried it himself and removed about 5 mm in an hour.</p>
+  <p>Longyou looks different up close. Its chisel marks form long, straight grooves and shorter, curved grooves. <a href="https://www.sciencedirect.com/science/article/pii/S1674775515300950">Yang, Yue and Li, section 3.3.6</a>. Aswan and Peru are a closer match, and that isn't only our impression: Protzen compared cutting marks at an Inca quarry with the ones on the Aswan obelisk. Pounding hard rock with a harder rock leaves shallow bowls wherever you do it.</p>
+  <p>Engelbach took the spacing of the vertical red lines as one ancient foot. He proposed giving each worker two of those feet along the trench. He also saw a separate set of irregular red and black lines and suggested they were used to check the trench depth. In his own trial, he removed about 5 mm of granite in one hour by pounding by hand on the trench floor. <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">Engelbach, sections 12–14</a>.</p>
   <h3>Why do some blocks look unfinished?</h3>
-  <p>At Sacsayhuamán a rough, lumpy face can sit beside a joint too tight for a sheet of paper. That fits a building method where the joints mattered most and the faces were smoothed later, if at all. Protzen even wrote a paper titled "The Fortress of Saqsa Waman: Was It Ever Finished?"</p>
+  <p>At Sacsayhuamán a rough, lumpy face can sit beside a tight joint. One possibility is that the builders fitted the joints first and planned to smooth the faces later.</p>
   <div class="guess"><p><strong>Were they covered with mud?</strong> We found no evidence of a mud coat on these faces. But there is something close to it. Protzen suggested that blocks were raised on banks of earth piled against the wall. If so, parts of the wall may have been buried while it was being built, and masons may never have gone back to every face. That last step is our guess. The Spanish chronicler Bernabé Cobo also described earth being piled beside a wall to raise the stones.</p></div>
 </div></section>
 
@@ -128,7 +139,7 @@
   <h2>How it was made</h2>
   <ol>
     <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
-    <li><p>Claude, an AI model, picks photos taken nearly face-on and marks each stone. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
+    <li><p>Claude, an AI model, picks photos with visible joints and marks each stone. The camera angle varies, and some views, such as <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha</a>, are far from straight on. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
     <li><p>Another program measures each outline: sides, neighbours, size and how box-like it is.</p></li>
   </ol>
   <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
@@ -141,10 +152,10 @@
   <p><a href="sources.html">See every source and how the project was made</a>, or <a href="plan.html">read the plan and to-do list</a>.</p>
   <h3>Reading</h3>
   <ul class="credits">
-    <li>Jean-Pierre Protzen, <a href="https://drmsh.com/PaleoBabble/Inca%20Quarrying%20and%20Stonecutting.pdf">Inca Quarrying and Stonecutting</a>, 1985. Keystones and earth banks, pages 180 to 182; Aswan comparison, page 165.</li>
-    <li>Jean-Pierre Protzen, "The Fortress of Saqsa Waman: Was It Ever Finished?", Ñawpa Pacha 25/27, 1987. We have only seen the title, not the paper.</li>
-    <li>Reginald Engelbach, <a href="https://www.gutenberg.org/ebooks/59320">The Aswân Obelisk</a>, 1922.</li>
-    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Longyou_Caves">Longyou Caves</a> and <a href="https://en.wikipedia.org/wiki/Lifting_boss">Lifting boss</a>.</li>
+    <li>Jean-Pierre Protzen, <a href="https://online.ucpress.edu/jsah/article/44/2/161/57823/Inca-Quarrying-and-Stonecutting">Inca Quarrying and Stonecutting</a>, 1985. Keystones and earth banks, pages 180 to 182. Aswan comparison, page 165.</li>
+    <li>Jean-Pierre Protzen, <a href="https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004">The Fortress of Saqsa Waman: Was It Ever Finished?</a> <i>Ñawpa Pacha</i>, vol. 25, no. 1 (combined vols. 25–27, 1987–1989), pp. 155–175. Published online 20 March 2015. We have not verified the paper’s conclusion.</li>
+    <li>Reginald Engelbach, <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">The Aswân Obelisk</a>, 1922, sections 12–14.</li>
+    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Lifting_boss">Lifting boss</a>.</li>
     <li>Earth As We Know It, <a href="https://www.earthasweknowit.com/pages/inca_construction">Masonry Techniques of the Inca's Master Builders</a>. Nubs, base dents, Machu Picchu, and Cobo on piled earth.</li>
     <li>Jonatan Rydh, <a href="https://jonatanrydh.github.io/nubs-essay">essay on nubs</a>.</li>
     <li>Fertur Travel, <a href="https://www.fertur-travel.com/blog/">notes on Sacsayhuamán and the three worlds</a>; Audiala, <a href="https://audiala.com/en/peru/cusco/saqsaywaman">Saqsaywaman</a>.</li>
@@ -161,10 +172,14 @@ const hero = document.getElementById('hero'), r = hero.querySelector('input');
 const slide = () => hero.style.setProperty('--at', r.value + '%');
 r.addEventListener('input', slide); slide();
 const pick = document.getElementById('pick'), stage = document.getElementById('stage'), read = document.getElementById('read'), mode = document.getElementById('mode');
-const say = s => {
-  const size = s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
-  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the middle size).` +
-    (s.k ? ' It is a small stone set among bigger ones.' : '') + (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '');
+const say = (s, wall) => {
+  const size = s.k ? 'small stone among bigger ones' :
+    s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
+  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the median area).` +
+    (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '') +
+    (wall === 'cusco-04-coricancha' && s.i === 8
+      ? ' This stone is at the far left, where the wall recedes. The camera angle can make it look smaller than it really is relative to the other stones.'
+      : '');
 };
 function show(k) {
   const w = W[k];
@@ -177,10 +192,23 @@ for (const k in W) {
   const b = document.createElement('button');
   b.textContent = W[k].name; b.dataset.k = k; b.onclick = () => show(k); pick.append(b);
 }
-stage.addEventListener('click', e => {
-  const p = e.target.closest('polygon'); if (!p) return;
+function selectStone(p) {
   stage.querySelectorAll('.on').forEach(x => x.classList.remove('on')); p.classList.add('on');
-  read.textContent = say(W[pick.querySelector('[aria-pressed=true]').dataset.k].st[p.dataset.i]);
+  const wall = pick.querySelector('[aria-pressed=true]').dataset.k;
+  read.textContent = say(W[wall].st[p.dataset.i], wall);
+}
+stage.addEventListener('click', e => {
+  const p = e.target.closest('polygon'); if (p) selectStone(p);
+});
+document.querySelectorAll('#small button[data-stone]').forEach(button => {
+  button.addEventListener('click', () => {
+    const { wall, stone } = button.dataset;
+    const index = W[wall].st.findIndex(s => s.i === Number(stone));
+    show(wall);
+    selectStone(stage.querySelector(`polygon[data-i="${index}"]`));
+    read.focus({ preventScroll: true });
+    stage.scrollIntoView();
+  });
 });
 mode.onclick = () => {
   const on = stage.classList.toggle('lines');

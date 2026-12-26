@@ -19,8 +19,9 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
 #panel button,#panel .back{width:100%;border-color:transparent;background:transparent}#panel button:hover,#panel .back:hover{background:rgba(255,255,255,.12)}#views{display:grid;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:.3rem}
 #card{position:fixed;left:.8rem;top:max(.8rem,env(safe-area-inset-top));width:min(23rem,calc(100vw - 1.6rem));background:rgba(14,21,20,.8);padding:.8rem 1rem;max-height:calc(100vh - 11rem);overflow:auto}
 #year{font-size:1.75rem;font-weight:700;line-height:1.05;letter-spacing:-.02em}#headline{font-size:1.08rem;margin:.2rem 0 .5rem}#text,#guess{margin:0 0 .5rem;font-size:.98rem}#guess{color:#a9d4f5}#es{margin:.3rem 0 .5rem;color:#ffd9b8}
+#sources{margin:0 0 .5rem;font-size:.98rem}#source-links{margin:0;padding-inline-start:1.25rem}#source-links a{color:inherit;overflow-wrap:anywhere}
 #know{display:inline-block;font-size:.9rem;padding:.1rem .5rem;margin-bottom:.5rem;color:#13201c;background:#d9e6d2}#know.documented{background:#f2dfb1}#know.guessed{background:#bcdcf5}
-#card.small #text,#card.small #guess,#card.small #es{display:none}#info{min-height:36px;padding:.2rem .7rem;font-size:.92rem;display:none}
+#card.small #text,#card.small #guess,#card.small #sources,#card.small #es{display:none}#info{min-height:36px;padding:.2rem .7rem;font-size:.92rem;display:none}
 #bottom{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem max(.8rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(12,19,18,.88) 45%)}
 #bar{display:flex;gap:1rem;align-items:center}#rail{flex:1;min-width:0}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:#e0713a;cursor:pointer}
@@ -34,12 +35,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e0713a;cursor:po
 <body>
 <canvas id="view" aria-label="3D model of Stonehenge"></canvas>
 <div id="start"><h1>Stonehenge through time</h1>
-  <p>Stand among the stones and slide through 5,000 years. Every stone that survives is placed from a surveyed plan. Missing ones are filled in, and you can see which.</p>
+  <p>Stand among the stones and slide through 5,000 years. Some positions follow a plan from 1900. The outer circle uses regular spacing, and some stones are placed by symmetry. Missing stones are filled in, and the button highlights some of these additions, not every guess.</p>
   <div class="row"><button id="go" disabled>Raising the stones</button><a class="back" href="../">Back to the project</a></div></div>
 <div id="hud" hidden>
-  <div id="top"><button id="bird" aria-pressed="false" aria-label="Fly as a condor"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c4-2 7 0 10 5 3-5 6-7 10-5-3 1-5 3-6 6l-4 5-4-5C7 11 5 9 2 8z"/></svg>&nbsp;Bird</button><button id="draw" aria-pressed="false">Show line drawing</button><button id="mark" aria-pressed="false">Show what's guessed</button>
+  <div id="top"><button id="bird" aria-pressed="false" aria-label="Fly as a condor"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c4-2 7 0 10 5 3-5 6-7 10-5-3 1-5 3-6 6l-4 5-4-5C7 11 5 9 2 8z"/></svg>&nbsp;Bird</button><button id="draw" aria-pressed="false">Show line drawing</button><button id="mark" aria-pressed="false">Show added stones</button>
     <details id="menu"><summary>Move and more</summary><div id="panel"><div id="views"></div><label class="lang">Guide speaks <select id="lang"></select></label><button id="sound" aria-pressed="true">Voice on</button><a class="back" href="../visit/map.html?place=stonehenge">Map and site plan</a><a class="back" href="../visit/">Visit other sites</a><a class="back" href="../sites.html">Real photos through time</a><a class="back" href="../sources.html">Sources</a><a class="back" href="../">Back to the project</a><small style="padding:.4rem .9rem">Drag to look. Walk with W, A, S, D, or the pad on a touch screen.</small></div></details></div>
-  <div id="card" class="small"><div id="year"></div><div id="headline"></div><div id="know"></div><p id="text"></p><p id="guess"></p><p id="es" lang="es"></p><button id="info">Read more</button></div>
+  <div id="card" class="small"><div id="year"></div><div id="headline"></div><div id="know"></div><p id="text"></p><p id="guess"></p>
+    <section id="sources" aria-labelledby="source-heading" hidden><strong id="source-heading">Sources for this period</strong><ul id="source-links"></ul></section>
+    <p id="es" lang="es"></p><button id="info">Read more</button></div>
   <div id="birdtip" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:8.2rem;background:rgba(14,21,20,.8);padding:.4rem .9rem;max-width:90vw">Left and right turn, up climbs, down dives. Click the bird again to land.</div>
   <div id="bottom"><div id="bar"><button id="play">Play through time</button><div id="rail"><input id="slide" type="range" min="0" step="1" aria-label="Choose a date"><div id="ticks"></div></div></div></div>
   <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div>

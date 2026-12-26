@@ -72,5 +72,5 @@ export const PLACES = {
   }
 };
 export const MORE = [
-  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'The surviving stones, placed from a plan, with a slider through 5,000 years.' },
+  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'A model of the stones, partly from a 1900 plan, with a slider through 5,000 years.' },
   { name: 'The wall gallery', where: 'Peru, Greece and Easter Island', img: '../img/walk.jpg', url: '../walk/', blurb: 'Real walls up close, made from photos, on an imagined path.' }];

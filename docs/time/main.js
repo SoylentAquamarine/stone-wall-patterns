@@ -183,10 +183,22 @@ pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapt
 let talkUntil = 0;
 function say(t) { talkUntil = speak(t, sound, () => talkUntil = performance.now() + 150); }
 selector($('lang'), () => show(now));
-const KNOW = { seen: 'Seen: recorded in photographs or surveys', documented: 'Documented: from excavation or historical records', guessed: 'Partly guessed: missing stones are filled in' };
+const KNOW = { seen: 'Seen: visible today or in photographs', documented: 'Documented: from plans, other records or excavations', guessed: 'Partly guessed: missing stones are filled in' };
 function show(i, quiet) {
   now = i; const t = TIMES[i]; $('slide').value = i; $('slide').setAttribute('aria-valuetext', t.big + ': ' + t.head);
   $('year').textContent = t.big; $('headline').textContent = t.head; $('text').textContent = t.text; $('guess').textContent = t.guess; $('guess').hidden = !t.guess; $('know').textContent = KNOW[t.know]; $('know').className = t.know; $('es').hidden = language() !== 'es'; $('es').textContent = '“' + t.es + '”';
+  const sources = t.sources ?? [];
+  const list = $('source-links');
+  list.replaceChildren();
+  for (const { label, url } of sources) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = label;
+    item.append(link);
+    list.append(item);
+  }
+  $('sources').hidden = sources.length === 0;
   document.querySelectorAll('#ticks button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (started && !quiet) say(t);
 }
 $('slide').max = TIMES.length - 1; $('slide').oninput = e => { stopPlay(); show(+e.target.value); };

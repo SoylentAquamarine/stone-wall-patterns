@@ -30,7 +30,7 @@ There are 18 connector flags in seven views after the Cusco exclusion. Eleven ar
 
 Didyma and the Delphi theatre each have four clear marks on four marked blocks. Their reported median heights are 0.43 and 0.48. Only five across positions are measurable, ranging from 0.28 to 0.56. The centred diagram, Didyma alt text and spoken guide exaggerate the result. Coulton even lists low bosses at Didyma on page 6, note 27. Use these photos to frame a question about block type, survival and finishing.
 
-**Surface marks.** Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. Longyou’s 60 cm band width remains unsupported. Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.
+**Surface marks.** Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. A field study reports bands of slanted chisel marks about 50–70 cm high at Longyou. [Qiubin Yang and colleagues, p. 4820](https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2). Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.
 
 **Shared imagery.** The paw and sun use the same outlines, a good demonstration of interpretation. The animal associations, the purpose of the handled objects and the claim that a motif spread need better sources. A repeated pose by itself cannot identify an object, date a route or demonstrate contact.
 
@@ -137,3 +137,15 @@ Earlier references are retained for follow-up. Scan terms and hardware claims re
 - Segesta steps and bosses — https://commons.wikimedia.org/wiki/File:Temple_at_Segesta_detail_seg6.jpg and https://commons.wikimedia.org/wiki/File:Ancones_in_Segesta%2C_seg7.jpg and https://commons.wikimedia.org/wiki/File:Segesta_BW_2012-10-10_17-15-12.JPG
 - Alatri and Norba — https://commons.wikimedia.org/wiki/File:Alatri_-_Le_mura.jpg and https://commons.wikimedia.org/wiki/File:Norba_curtain_wall.jpg and https://commons.wikimedia.org/wiki/File:Mura_di_Norba_-_panoramio.jpg
 - Osireion modern view and plan — https://commons.wikimedia.org/wiki/File:Osireion_02.JPG and https://commons.wikimedia.org/wiki/File:Plano_Osireion.jpg
+
+
+## 9. Depth-first research extension — 24 December 2026 (ChatGPT)
+
+Owner direction: develop new avenues but expand only occasionally. Current recorded baseline: 3,294 catalogue records, 14 traced views, 438 outlines, at most 382 distinct stones after known matches, three whole-site visits. These are repository-reported results, not independently rerun. Reconcile older plan statements with the Done list and PR #4 before further work.
+
+- **Construction sequence:** model joints as a graph, test possible insertion directions and course sequences, compare with synthetic polygon walls and documented repairs. Do not infer function from shape alone.
+- **Tool marks:** compare quarry marks, unfinished blocks and experimental archaeology; distinguish spacing, depth and width. Start with existing sites and published measurements.
+- **Digital archaeology:** pilot one calibrated photogrammetry or licensed scan of an existing wall. Record uncertainty, rights, repeatability and tablet performance. Consider a reusable annotation/provenance toolkit inside this repo before spinning it out.
+- **Expansion shortlist:** Ollantaytambo remains the strongest existing candidate; Segesta is a targeted boss comparison. Screen Cosa (Italy) and Hattusa/Yerkapı (Turkey) as future leads, not approved visits. Verify dating, fabric, sources and image rights. Compare against ordinary masonry controls rather than selecting only striking examples.
+- **Admission gate:** finish corrections, reconcile the Pumapunku candidate status with the built visit, establish independent marking and perspective checks, and test the tablet experience. Admit at most one new site per review cycle, only if it answers a defined question and has adequate evidence. No new time slider without substantial dated imagery. No new repository or spending without owner approval.
+- **Handoff:** keep the existing queue and shared PR workflow; owner merges. Before marking work verified, regenerate affected pages and check links, data and both language versions. Do not change schedules as part of this review.

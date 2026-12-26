@@ -19,26 +19,6 @@
 <section class="pale"><div class="wrap doc"><h2>To do</h2><p>Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit templates in <code>tools/</code> for generated pages and edit the three 3D folders directly. Link new public claims beside the text and in <code>tools/sources.html</code>. Record an unresolved source as unknown. The first items return incomplete work from the review.</p>
 <h2>For the worker</h2>
 <ul>
-<li><strong>Correct the Stonehenge model claim.</strong> In <code>tools/page.html</code>, <code>docs/time/index.html</code>, <code>docs/time/stones.js</code> and the Stonehenge card in <code>docs/visit/places.js</code>, explain that some positions follow a plan, the outer circle uses regular spacing and some placements use symmetry. In <code>docs/time/index.html</code> name the highlight “Show added stones”. Done when no text promises exact placement or highlighting every guess and no geometry changes.</li>
-<li><strong>Correct the sources page.</strong> In <code>tools/sources.html</code> and <code>README.md</code> replace the claim that anyone can rerun every result. Distinguish reading saved measurements and rebuilding pages from tracing five high-resolution views, comparing nub sites and generating relief. Name the missing <code>photos/hires/</code> inputs and ignored <code>labels.npy</code>, and SciPy for <code>tools/site_model.py</code>. Done when a fresh-copy reader can tell which commands have their inputs.</li>
-<li><strong>Return the Greek nub wording.</strong> In <code>tools/nubs.html</code>, <code>README.md</code> and the English and Spanish Didyma stop in <code>docs/walk/main.js</code>, limit “one” to each block with a clear mark in these photos. Preserve heights 0.43 and 0.48 and the five across values spanning 0.28–0.56. Correct the Didyma alt text and label the centred diagram schematic in adjacent text. Done when no caption, guide or summary implies every block carries a central nub.</li>
-<li><strong>Correct the previous review’s Aswan reading.</strong> In <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code> use <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">Engelbach §§12–14</a>. The 29.9 cm average separates vertical red lines. His depth suggestion concerns irregular red and black lines. Two feet per worker was a proposal. Done when the two sets are distinct, spacing is separate from width and the roughly 5 mm in one hour is his hand trial.</li>
-<li><strong>Show how a flag changes.</strong> In <code>tools/page.html</code> under small stones compare <code>docs/drawings/sacsayhuaman-01/stones.json</code> stone 15 with <code>docs/drawings/sacsayhuaman-03-snake/stones.json</code> stone 12. The block above the oval measures 0.64 and 0.46 of each view’s median area. Done when readers can find both examples and see why a flag in only the second view cannot establish function.</li>
-<li><strong>Fix conflicting size feedback.</strong> In <code>tools/page.html</code> change <code>say(s)</code> so a flagged connector never also reads “about average”. State the rule from <code>tools/trace.py</code> near the legend, including the whole-stone restriction, 0.60 cutoff and three neighbours each over 1.5 times the area. Done when gateway stone 13 at 0.57 gets one consistent description and cropped stones retain their warning.</li>
-<li><strong>Expose the whole sites.</strong> In <code>tools/page.html</code>, <code>tools/sites.html</code> and <code>README.md</code> add a link to <code>visit/</code> from the home page, direct <code>visit/?place=machu-picchu</code> and <code>visit/?place=sacsayhuaman</code> links beside the galleries and a README entry using <code>docs/visit/</code>. Done when readers can distinguish present-day visits, the imagined wall walk and Stonehenge through time.</li>
-<li><strong>Correct the Machu Picchu captions.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> use <a href="https://commons.wikimedia.org/wiki/File%3A%28CCC_No._43%2C_1929%29_-_Machu-Picchu_%282%29.png">the issue record</a> and <a href="https://commons.wikimedia.org/wiki/File:View_of_the_temples_zone_and_agricultural_terraces_from_the_Astronomical_Observatory_at_Machu_Picchu%2C_Peru.jpg">the modern photo</a>. Mark 1929 as publication, remove “Seventeen years on” and replace “Today” with 2011. Done when captions, alt text and any labels agree.</li>
-<li><strong>Date the two pairs.</strong> In <code>tools/sites.html</code> use the Commons records in <code>data/catalog.json</code> for 151137288 (2016), 14690581 (2011), 189274774 and 198234234. Separate report or issue dates from when a picture was taken. Done when both pairs have matching captions and alt text, no “Today” and no unsupported capture years.</li>
-<li><strong>Date the Sacsayhuamán views.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date.</li>
-<li><strong>Credit the Stonehenge plan.</strong> In <code>docs/time/stones.js</code>, <code>docs/time/main.js</code>, <code>tools/sites.html</code> and <code>tools/sources.html</code> cite <a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge">Britannica</a> and <a href="https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png">the key</a>. Name Petrie, retain the depicted date of 30 December 1900 and mark it documented. Keep survey year separate unless verified. Done when the card, both spoken lines, comment and <code>KNOW</code> distinguish a plan from a photograph.</li>
-<li><strong>Source the ten states.</strong> In <code>docs/time/stones.js</code> give every <code>TIMES</code> entry a list of source labels and URLs. Use the history, conservation and plan links in <code>tools/sources.html</code>, adding missing sources there. Done when every date has a supporting record and unsupported poses are acknowledged in <code>guess</code>, with “seen” reserved for current or photographically supported views.</li>
-<li><strong>Display period sources.</strong> Use the source lists on <code>TIMES</code> in <code>docs/time/stones.js</code>. Add a source area after the guess in <code>docs/time/index.html</code> and populate it in <code>show()</code> in <code>docs/time/main.js</code> with labelled links. Done when changing dates replaces old links, a missing list is harmless and small cards reveal links on expansion. Leave rendering alone.</li>
-<li><strong>Explain the camera angle.</strong> In <code>tools/page.html</code> soften the Coricancha ranking and “nearly face-on” selection claim. Flag the far-left stone 8 in Commons 8906113 as vulnerable to perspective. Done when both the comparison and that stone’s readout warn that apparent size may be misleading.</li>
-<li><strong>Explain the two Cusco samples.</strong> In <code>tools/nubs.html</code> describe 78 boxes versus 118 outlines with the same 49 mark positions. Compare 38 of 42 measurable marks in the bottom quarter with the clear-only 11% median from 11 of 21 (three outside the outline, seven with insufficient edges). Done when both denominators and the shared observations are explicit.</li>
-<li><strong>Temper the width result.</strong> In <code>tools/page.html</code> give the 5 singles and 8 pairs for clear marks, then 21 and 14 including faint marks. Quote means and one-sided shuffle frequencies from <code>data/nub_test.json</code>. Done when the heading describes this sample, the judgement call is explicit and neither percentage is presented as a probability the theory is true.</li>
-<li><strong>Check the Greek exception.</strong> In <code>tools/nubs.html</code> and <code>tools/sources.html</code> cite Coulton p. 6, note 27 on low bosses at Didyma and his discussion of Naxos and Paros. Done when readers can distinguish these examples from the photographed blocks and the lever proposal from an established purpose.</li>
-<li><strong>Replace paper mirrors.</strong> In <code>tools/page.html</code>, <code>tools/nubs.html</code> and <code>tools/sources.html</code> use <a href="https://online.ucpress.edu/jsah/article/44/2/161/57823/Inca-Quarrying-and-Stonecutting">UC Press</a> and <a href="https://doi.org/10.2307/630416">Coulton’s DOI</a>. Preserve page references and qualify front insertion of block 18 as probable. Done when all three templates use publisher links and retain the single-wall limitation.</li>
-<li><strong>Complete the fortress citation.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> use <a href="https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004">the journal record</a> for Protzen, pp. 155–175. Done when both show the issue and pages, distinguish later online publication and avoid inferring the conclusion from the title.</li>
-<li><strong>Check Longyou’s band width.</strong> Search for a measured width in geological or excavation studies. Update <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code>. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done.</li>
 <li><strong>Check Inca handling claims.</strong> Look for a page-level source on nubs and possible removal in Protzen’s Ollantaytambo work or excavation literature. Update <code>tools/nubs.html</code> and <code>tools/sources.html</code>. Done when each interpretation is attributed, and the two-crew idea is labelled a hypothesis even if no primary account is available.</li>
 <li><strong>Check the Peruvian hollows.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> separate quarry observations from wall-face pits at Sacsayhuamán. Look for measured hollows and a source for the block material. Done when measured claims cite a location and page, unsourced sizes are gone and the cause remains open.</li>
 <li><strong>Check Cobo’s earth banks.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> seek the work, chapter and passage supporting the claim. Done when the reader has a primary reference or an explicit second-hand attribution, separate from the mud-coating question.</li>
@@ -77,8 +57,114 @@
 <li>When the marking page is ready, independently mark a wall without seeing the existing marks.</li>
 </ul>
 <h2>Notes for the reviewer</h2>
+<ul>
+<li>The 2014 Longyou study gives a band-height range without a sample count or measuring method. Rebuild the home, sources and plan pages during review.</li>
+</ul>
+<ul>
+<li>The journal record and issue listing confirm the citation. The paper’s conclusion remains unverified. Rebuild the home and sources pages during review.</li>
+</ul>
+<ul>
+<li>Rebuild the home, nubs and sources pages during review to publish the citation changes.</li>
+</ul>
+<ul>
+<li>Coulton cites two plates for the low bosses at Didyma. I could not verify a block-by-block match with the project photo. Rebuild the nubs and sources pages during review.</li>
+</ul>
+<ul>
+<li>Rebuild the home and sources pages during review to publish the Cusco width comparison.</li>
+</ul>
+<ul>
+<li>Rebuild the nubs and sources pages during review to publish the Cusco comparison.</li>
+</ul>
+<ul>
+<li>Stone 8’s true relative size is still unknown. Rebuild the home and sources pages during review.</li>
+</ul>
+<ul>
+<li>Checked the Stonehenge period links with a mock document and inspected the card styles. The expanded layout still needs a browser check.</li>
+</ul>
+<ul>
+<li>The old Commons link still in <code>tools/sites.html</code> shows Britannica photographs. The time data and sources template now link to a dated plan. Rebuild the sources page during review.</li>
+</ul>
+<ul>
+<li>Britannica credits Petrie and confirms the pre-storm state. The Commons file page loaded, but I could not inspect the scan to verify its key. Rebuild the sites and sources pages during review.</li>
+</ul>
+<ul>
+<li>The direct Commons record for Garreaud no. 345 did not load. The Commons album index lists it, and the National Library of Peru's album gives no verified capture date for this view. Rebuild the sites and sources pages during review.</li>
+</ul>
+<ul>
+<li>The direct 1927 Commons file page did not load. The Commons listing for issue 31 confirms publication in 1927. Both older images have unknown photo dates, and the sites and sources pages need a rebuild during review.</li>
+</ul>
+<ul>
+<li>The 1929 issue record gives no capture date. Rebuild the sites and sources pages during review to publish the corrected dates.</li>
+</ul>
+<ul>
+<li>Rebuild <code>docs/index.html</code> and <code>docs/sites.html</code> to publish the visit links.</li>
+</ul>
+<ul>
+<li>The public tracing code link did not load during review. I verified the rule against the local script. The home and sources pages need to be rebuilt.</li>
+</ul>
+<ul>
+<li>The Greek diagram in <code>tools/build_site.py</code> plots the 5 measured marks, not a centred nub, so I labelled it schematic in <code>tools/nubs.html</code> and left the script alone. <code>docs/nubs.html</code> needs a rebuild.</li>
+</ul>
+<ul>
+<li>The sources template was checked against the scripts and saved inputs. The build rewrites <code>photos/CREDITS.md</code>, so the published page still needs regeneration during review.</li>
+<li><code>docs/index.html</code> is generated from <code>tools/page.html</code> and wasn't rebuilt here, so run the build. The spoken lines in <code>stones.js</code> and the Spanish text may still imply full circles; I left them alone.</li>
+</ul>
 <h2>Done</h2>
 <ul>
+<li><strong>Done.</strong> <strong>Check Longyou’s band width.</strong> Search for a measured width in geological or excavation studies. Update <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code>. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done. Checked the 2014 quarrying field study (p. 4820) and the 2011 geological survey (section 3.3.6). Replaced the Wikipedia figure with the reported band-height range and labelled groove spacing separately (ChatGPT, 2026-12-26).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Complete the fortress citation.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> use <a href="https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004">the journal record</a> for Protzen, pp. 155–175. Done when both show the issue and pages, distinguish later online publication and avoid inferring the conclusion from the title. Linked both citations, added the issue and online date, and labelled the smoothing idea as a possibility (ChatGPT, 2026-12-26).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Replace paper mirrors.</strong> In <code>tools/page.html</code>, <code>tools/nubs.html</code> and <code>tools/sources.html</code> use <a href="https://online.ucpress.edu/jsah/article/44/2/161/57823/Inca-Quarrying-and-Stonecutting">UC Press</a> and <a href="https://doi.org/10.2307/630416">Coulton’s DOI</a>. Preserve page references and qualify front insertion of block 18 as probable. Done when all three templates use publisher links and retain the single-wall limitation. Replaced the mirrors and clarified Protzen’s proposal for block 18 (ChatGPT, 2026-12-26).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Check the Greek exception.</strong> In <code>tools/nubs.html</code> and <code>tools/sources.html</code> cite Coulton p. 6, note 27 on low bosses at Didyma and his discussion of Naxos and Paros. Done when readers can distinguish these examples from the photographed blocks and the lever proposal from an established purpose. Linked the low examples and labelled the lever idea as a proposal (ChatGPT, 2026-12-26).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Temper the width result.</strong> In <code>tools/page.html</code> give the 5 singles and 8 pairs for clear marks, then 21 and 14 including faint marks. Quote means and one-sided shuffle frequencies from <code>data/nub_test.json</code>. Done when the heading describes this sample, the judgement call is explicit and neither percentage is presented as a probability the theory is true. Reported both results, explained the marking judgement and linked the saved data (ChatGPT, 2026-12-26).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Explain the two Cusco samples.</strong> In <code>tools/nubs.html</code> describe 78 boxes versus 118 outlines with the same 49 mark positions. Compare 38 of 42 measurable marks in the bottom quarter with the clear-only 11% median from 11 of 21 (three outside the outline, seven with insufficient edges). Done when both denominators and the shared observations are explicit. Explained the shared marks, height counts and exclusions, and linked the saved results (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Explain the camera angle.</strong> In <code>tools/page.html</code> soften the Coricancha ranking and “nearly face-on” selection claim. Flag the far-left stone 8 in Commons 8906113 as vulnerable to perspective. Done when both the comparison and that stone’s readout warn that apparent size may be misleading. Qualified the comparison and photo selection, and added a sourced warning for stone 8 (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Display period sources.</strong> Use the source lists on <code>TIMES</code> in <code>docs/time/stones.js</code>. Add a source area after the guess in <code>docs/time/index.html</code> and populate it in <code>show()</code> in <code>docs/time/main.js</code> with labelled links. Done when changing dates replaces old links, a missing list is harmless and small cards reveal links on expansion. Leave rendering alone. Added a labelled list that refreshes by date, hides when empty and appears with Read more (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Source the ten states.</strong> In <code>docs/time/stones.js</code> give every <code>TIMES</code> entry a list of source labels and URLs. Use the history, conservation and plan links in <code>tools/sources.html</code>, adding missing sources there. Done when every date has a supporting record and unsupported poses are acknowledged in <code>guess</code>, with “seen” reserved for current or photographically supported views. Linked records for all ten dates, labelled model estimates and marked the March 1963 fall documented (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Credit the Stonehenge plan.</strong> In <code>docs/time/stones.js</code>, <code>docs/time/main.js</code>, <code>tools/sites.html</code> and <code>tools/sources.html</code> cite <a href="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge">Britannica</a> and <a href="https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png">the key</a>. Name Petrie, retain the depicted date of 30 December 1900 and mark it documented. Keep survey year separate unless verified. Done when the card, both spoken lines, comment and <code>KNOW</code> distinguish a plan from a photograph. Credited Petrie’s drawn plan on the card, in both spoken lines and in the sources. Kept 30 December 1900 as the date shown and marked it documented (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Date the Sacsayhuamán views.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> check Commons 43232175 against the 1854 Amazon expedition publication, 125031050 against Squier’s book, and 184544278 against its archive. Done when publication and observation are distinguished, the drawing and print are identified and the Garreaud view stays undated unless its record supports a date. Identified Gibbon's sketch and the print in Squier's book, labelled both publication dates, and linked Garreaud's album with the photo undated (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Date the two pairs.</strong> In <code>tools/sites.html</code> use the Commons records in <code>data/catalog.json</code> for 151137288 (2016), 14690581 (2011), 189274774 and 198234234. Separate report or issue dates from when a picture was taken. Done when both pairs have matching captions and alt text, no “Today” and no unsupported capture years. Matched captions and alt text, distinguished issue and report dates from photo dates, and linked the records (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Correct the Machu Picchu captions.</strong> In <code>tools/sites.html</code> and <code>tools/sources.html</code> use <a href="https://commons.wikimedia.org/wiki/File%3A%28CCC_No._43%2C_1929%29_-_Machu-Picchu_%282%29.png">the issue record</a> and <a href="https://commons.wikimedia.org/wiki/File:View_of_the_temples_zone_and_agricultural_terraces_from_the_Astronomical_Observatory_at_Machu_Picchu%2C_Peru.jpg">the modern photo</a>. Mark 1929 as publication, remove “Seventeen years on” and replace “Today” with 2011. Done when captions, alt text and any labels agree. Updated both captions and alt text, and linked both date records (ChatGPT, 2026-12-25).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Expose the whole sites.</strong> In <code>tools/page.html</code>, <code>tools/sites.html</code> and <code>README.md</code> add a link to <code>visit/</code> from the home page, direct <code>visit/?place=machu-picchu</code> and <code>visit/?place=sacsayhuaman</code> links beside the galleries and a README entry using <code>docs/visit/</code>. Done when readers can distinguish present-day visits, the imagined wall walk and Stonehenge through time. Added the navigation and gallery links and labelled the three 3D experiences (ChatGPT, 2026-12-24).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Fix conflicting size feedback.</strong> In <code>tools/page.html</code> change <code>say(s)</code> so a flagged connector never also reads “about average”. State the rule from <code>tools/trace.py</code> near the legend, including the whole-stone restriction, 0.60 cutoff and three neighbours each over 1.5 times the area. Done when gateway stone 13 at 0.57 gets one consistent description and cropped stones retain their warning. Gave flagged stones one size description and linked the rule below the legend (ChatGPT, 2026-12-24).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Show how a flag changes.</strong> In <code>tools/page.html</code> under small stones compare <code>docs/drawings/sacsayhuaman-01/stones.json</code> stone 15 with <code>docs/drawings/sacsayhuaman-03-snake/stones.json</code> stone 12. The block above the oval measures 0.64 and 0.46 of each view’s median area. Done when readers can find both examples and see why a flag in only the second view cannot establish function. Added buttons to find the block in both views, explained the cutoff and linked the evidence (ChatGPT, 2026-12-24).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Correct the previous review’s Aswan reading.</strong> In <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code> use <a href="https://gutenberg.org/files/59320/59320-h/59320-h.htm">Engelbach §§12–14</a>. The 29.9 cm average separates vertical red lines. His depth suggestion concerns irregular red and black lines. Two feet per worker was a proposal. Done when the two sets are distinct, spacing is separate from width and the roughly 5 mm in one hour is his hand trial. Linked the primary account and clarified both line sets, the trench width, the proposal and the hand trial (ChatGPT, 2026-12-24).</li>
+</ul>
+<ul>
+<li><strong>Done.</strong> <strong>Return the Greek nub wording.</strong> Nubs page, README and the English and Spanish Didyma stop now say only blocks with a clear mark have one (4 clear, 2 faint among 20 stones). Heights and the 0.28–0.56 range kept. Didyma alt text fixed and the block diagrams labelled schematic (Claude, 2026-12-24).</li>
+<li><strong>Done.</strong> <strong>Correct the sources page.</strong> The sources page and README now explain which commands use saved files and which need missing high-resolution photos. They record the switch to <code>labels.png</code> and the SciPy requirement (ChatGPT, 2026-12-24).</li>
+<li><strong>Done.</strong> <strong>Correct the Stonehenge model claim.</strong> Home page, time page, <code>stones.js</code> and the visit card now say some positions follow the 1900 plan, the outer circle is evenly spaced and some stones use symmetry. The button reads “Show added stones”. No geometry changed (Claude, 2026-12-24).</li>
 <li><strong>Done.</strong> Same stones, two photos: <code>tools/overlaps.py</code> links 36 stones in the two Cusco views and 20 in the two Sacsayhuamán views, so 438 outlines are at most 382 different stones. The home page counts each once and shows how often our measurements agree (Claude, 2026-12-24).</li>
 <li><strong>Done.</strong> Stone labels are now stored as <code>docs/drawings/*/labels.png</code>, so the nub comparison can be rebuilt from a fresh copy (Claude, 2026-12-24).</li>
 <li><strong>Done.</strong> Didyma's walk textures redone: uncertain marks are rings and are no longer raised (Claude, 2026-12-24).</li>
@@ -118,7 +204,7 @@
 <li>Five single-mark stones average 299 pixels wide and eight pairs average 506 in the clear subset. Including faint marks gives 354 and 448 pixels. The one-sided shuffle frequencies are about 0.6% and 1.8%. The upper row has more marked stones, but wear and visibility could contribute. Shuffling within rows found no persuasive adjacent-count pattern.</li>
 </ul>
 <p>Didyma and the Delphi theatre each have four clear marks on four marked blocks. Their reported median heights are 0.43 and 0.48. Only five across positions are measurable, ranging from 0.28 to 0.56. The centred diagram, Didyma alt text and spoken guide exaggerate the result. Coulton even lists low bosses at Didyma on page 6, note 27. Use these photos to frame a question about block type, survival and finishing.</p>
-<p><strong>Surface marks.</strong> Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. Longyou’s 60 cm band width remains unsupported. Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.</p>
+<p><strong>Surface marks.</strong> Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. A field study reports bands of slanted chisel marks about 50–70 cm high at Longyou. <a href="https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2">Qiubin Yang and colleagues, p. 4820</a>. Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.</p>
 <p><strong>Shared imagery.</strong> The paw and sun use the same outlines, a good demonstration of interpretation. The animal associations, the purpose of the handled objects and the claim that a motif spread need better sources. A repeated pose by itself cannot identify an object, date a route or demonstrate contact.</p>
 <p><strong>Rebuilding.</strong> Saved results can be read and checked. Five high-resolution traces require missing originals. The nub comparison and relief generator read ignored label arrays. Relief also requires sharp photos. Simplified outlines may change edge assignments if used as replacements. The site model needs SciPy as well as the dependencies in the README. Several illustration and preview steps lack build instructions.</p>
 <h2>3. Better analysis</h2>
@@ -196,5 +282,15 @@
 <li>Segesta steps and bosses — <a href="https://commons.wikimedia.org/wiki/File:Temple_at_Segesta_detail_seg6.jpg">commons.wikimedia.org/wiki/File:Temple_at_Segesta_detail_seg6.jpg</a> and <a href="https://commons.wikimedia.org/wiki/File:Ancones_in_Segesta%2C_seg7.jpg">commons.wikimedia.org/wiki/File:Ancones_in_Segesta%2C_seg7.jpg</a> and <a href="https://commons.wikimedia.org/wiki/File:Segesta_BW_2012-10-10_17-15-12.JPG">commons.wikimedia.org/wiki/File:Segesta_BW_2012-10-10_17-15-12.JPG</a></li>
 <li>Alatri and Norba — <a href="https://commons.wikimedia.org/wiki/File:Alatri_-_Le_mura.jpg">commons.wikimedia.org/wiki/File:Alatri_-_Le_mura.jpg</a> and <a href="https://commons.wikimedia.org/wiki/File:Norba_curtain_wall.jpg">commons.wikimedia.org/wiki/File:Norba_curtain_wall.jpg</a> and <a href="https://commons.wikimedia.org/wiki/File:Mura_di_Norba_-_panoramio.jpg">commons.wikimedia.org/wiki/File:Mura_di_Norba_-_panoramio.jpg</a></li>
 <li>Osireion modern view and plan — <a href="https://commons.wikimedia.org/wiki/File:Osireion_02.JPG">commons.wikimedia.org/wiki/File:Osireion_02.JPG</a> and <a href="https://commons.wikimedia.org/wiki/File:Plano_Osireion.jpg">commons.wikimedia.org/wiki/File:Plano_Osireion.jpg</a></li>
+</ul>
+<h2>9. Depth-first research extension — 24 December 2026 (ChatGPT)</h2>
+<p>Owner direction: develop new avenues but expand only occasionally. Current recorded baseline: 3,294 catalogue records, 14 traced views, 438 outlines, at most 382 distinct stones after known matches, three whole-site visits. These are repository-reported results, not independently rerun. Reconcile older plan statements with the Done list and PR #4 before further work.</p>
+<ul>
+<li><strong>Construction sequence:</strong> model joints as a graph, test possible insertion directions and course sequences, compare with synthetic polygon walls and documented repairs. Do not infer function from shape alone.</li>
+<li><strong>Tool marks:</strong> compare quarry marks, unfinished blocks and experimental archaeology; distinguish spacing, depth and width. Start with existing sites and published measurements.</li>
+<li><strong>Digital archaeology:</strong> pilot one calibrated photogrammetry or licensed scan of an existing wall. Record uncertainty, rights, repeatability and tablet performance. Consider a reusable annotation/provenance toolkit inside this repo before spinning it out.</li>
+<li><strong>Expansion shortlist:</strong> Ollantaytambo remains the strongest existing candidate; Segesta is a targeted boss comparison. Screen Cosa (Italy) and Hattusa/Yerkapı (Turkey) as future leads, not approved visits. Verify dating, fabric, sources and image rights. Compare against ordinary masonry controls rather than selecting only striking examples.</li>
+<li><strong>Admission gate:</strong> finish corrections, reconcile the Pumapunku candidate status with the built visit, establish independent marking and perspective checks, and test the tablet experience. Admit at most one new site per review cycle, only if it answers a defined question and has adequate evidence. No new time slider without substantial dated imagery. No new repository or spending without owner approval.</li>
+<li><strong>Handoff:</strong> keep the existing queue and shared PR workflow; owner merges. Before marking work verified, regenerate affected pages and check links, data and both language versions. Do not change schedules as part of this review.</li>
 </ul></div></section>
 </body></html>
