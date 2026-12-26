@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Temper the width result.** In `tools/page.html` give the 5 singles and 8 pairs for clear marks, then 21 and 14 including faint marks. Quote means and one-sided shuffle frequencies from `data/nub_test.json`. Done when the heading describes this sample, the judgement call is explicit and neither percentage is presented as a probability the theory is true.
 - [ ] **Check the Greek exception.** In `tools/nubs.html` and `tools/sources.html` cite Coulton p. 6, note 27 on low bosses at Didyma and his discussion of Naxos and Paros. Done when readers can distinguish these examples from the photographed blocks and the lever proposal from an established purpose.
 - [ ] **Replace paper mirrors.** In `tools/page.html`, `tools/nubs.html` and `tools/sources.html` use [UC Press](https://online.ucpress.edu/jsah/article/44/2/161/57823/Inca-Quarrying-and-Stonecutting) and [Coulton’s DOI](https://doi.org/10.2307/630416). Preserve page references and qualify front insertion of block 18 as probable. Done when all three templates use publisher links and retain the single-wall limitation.
 - [ ] **Complete the fortress citation.** In `tools/page.html` and `tools/sources.html` use [the journal record](https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004) for Protzen, pp. 155–175. Done when both show the issue and pages, distinguish later online publication and avoid inferring the conclusion from the title.
@@ -47,6 +46,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- Rebuild the home and sources pages during review to publish the Cusco width comparison.
+
 - Rebuild the nubs and sources pages during review to publish the Cusco comparison.
 
 - Stone 8’s true relative size is still unknown. Rebuild the home and sources pages during review.
@@ -73,6 +74,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Temper the width result.** In `tools/page.html` give the 5 singles and 8 pairs for clear marks, then 21 and 14 including faint marks. Quote means and one-sided shuffle frequencies from `data/nub_test.json`. Done when the heading describes this sample, the judgement call is explicit and neither percentage is presented as a probability the theory is true. Reported both results, explained the marking judgement and linked the saved data (ChatGPT, 2026-12-26).
 
 - [x] **Explain the two Cusco samples.** In `tools/nubs.html` describe 78 boxes versus 118 outlines with the same 49 mark positions. Compare 38 of 42 measurable marks in the bottom quarter with the clear-only 11% median from 11 of 21 (three outside the outline, seven with insufficient edges). Done when both denominators and the shared observations are explicit. Explained the shared marks, height counts and exclusions, and linked the saved results (ChatGPT, 2026-12-25).
 
