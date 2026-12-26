@@ -19,7 +19,6 @@
 <section class="pale"><div class="wrap doc"><h2>To do</h2><p>Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit templates in <code>tools/</code> for generated pages and edit the three 3D folders directly. Link new public claims beside the text and in <code>tools/sources.html</code>. Record an unresolved source as unknown. The first items return incomplete work from the review.</p>
 <h2>For the worker</h2>
 <ul>
-<li><strong>Check Longyou’s band width.</strong> Search for a measured width in geological or excavation studies. Update <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code>. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done.</li>
 <li><strong>Check Inca handling claims.</strong> Look for a page-level source on nubs and possible removal in Protzen’s Ollantaytambo work or excavation literature. Update <code>tools/nubs.html</code> and <code>tools/sources.html</code>. Done when each interpretation is attributed, and the two-crew idea is labelled a hypothesis even if no primary account is available.</li>
 <li><strong>Check the Peruvian hollows.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> separate quarry observations from wall-face pits at Sacsayhuamán. Look for measured hollows and a source for the block material. Done when measured claims cite a location and page, unsourced sizes are gone and the cause remains open.</li>
 <li><strong>Check Cobo’s earth banks.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> seek the work, chapter and passage supporting the claim. Done when the reader has a primary reference or an explicit second-hand attribution, separate from the mud-coating question.</li>
@@ -58,6 +57,9 @@
 <li>When the marking page is ready, independently mark a wall without seeing the existing marks.</li>
 </ul>
 <h2>Notes for the reviewer</h2>
+<ul>
+<li>The 2014 Longyou study gives a band-height range without a sample count or measuring method. Rebuild the home, sources and plan pages during review.</li>
+</ul>
 <ul>
 <li>The journal record and issue listing confirm the citation. The paper’s conclusion remains unverified. Rebuild the home and sources pages during review.</li>
 </ul>
@@ -108,6 +110,9 @@
 <li><code>docs/index.html</code> is generated from <code>tools/page.html</code> and wasn't rebuilt here, so run the build. The spoken lines in <code>stones.js</code> and the Spanish text may still imply full circles; I left them alone.</li>
 </ul>
 <h2>Done</h2>
+<ul>
+<li><strong>Done.</strong> <strong>Check Longyou’s band width.</strong> Search for a measured width in geological or excavation studies. Update <code>tools/page.html</code>, <code>tools/sources.html</code> and <code>README.md</code>. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done. Checked the 2014 quarrying field study (p. 4820) and the 2011 geological survey (section 3.3.6). Replaced the Wikipedia figure with the reported band-height range and labelled groove spacing separately (ChatGPT, 2026-12-26).</li>
+</ul>
 <ul>
 <li><strong>Done.</strong> <strong>Complete the fortress citation.</strong> In <code>tools/page.html</code> and <code>tools/sources.html</code> use <a href="https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004">the journal record</a> for Protzen, pp. 155–175. Done when both show the issue and pages, distinguish later online publication and avoid inferring the conclusion from the title. Linked both citations, added the issue and online date, and labelled the smoothing idea as a possibility (ChatGPT, 2026-12-26).</li>
 </ul>
@@ -199,7 +204,7 @@
 <li>Five single-mark stones average 299 pixels wide and eight pairs average 506 in the clear subset. Including faint marks gives 354 and 448 pixels. The one-sided shuffle frequencies are about 0.6% and 1.8%. The upper row has more marked stones, but wear and visibility could contribute. Shuffling within rows found no persuasive adjacent-count pattern.</li>
 </ul>
 <p>Didyma and the Delphi theatre each have four clear marks on four marked blocks. Their reported median heights are 0.43 and 0.48. Only five across positions are measurable, ranging from 0.28 to 0.56. The centred diagram, Didyma alt text and spoken guide exaggerate the result. Coulton even lists low bosses at Didyma on page 6, note 27. Use these photos to frame a question about block type, survival and finishing.</p>
-<p><strong>Surface marks.</strong> Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. Longyou’s 60 cm band width remains unsupported. Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.</p>
+<p><strong>Surface marks.</strong> Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. A field study reports bands of slanted chisel marks about 50–70 cm high at Longyou. <a href="https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2">Qiubin Yang and colleagues, p. 4820</a>. Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.</p>
 <p><strong>Shared imagery.</strong> The paw and sun use the same outlines, a good demonstration of interpretation. The animal associations, the purpose of the handled objects and the claim that a motif spread need better sources. A repeated pose by itself cannot identify an object, date a route or demonstrate contact.</p>
 <p><strong>Rebuilding.</strong> Saved results can be read and checked. Five high-resolution traces require missing originals. The nub comparison and relief generator read ignored label arrays. Relief also requires sharp photos. Simplified outlines may change edge assignments if used as replacements. The site model needs SciPy as well as the dependencies in the README. Several illustration and preview steps lack build instructions.</p>
 <h2>3. Better analysis</h2>

@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Check Longyou’s band width.** Search for a measured width in geological or excavation studies. Update `tools/page.html`, `tools/sources.html` and `README.md`. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done.
 - [ ] **Check Inca handling claims.** Look for a page-level source on nubs and possible removal in Protzen’s Ollantaytambo work or excavation literature. Update `tools/nubs.html` and `tools/sources.html`. Done when each interpretation is attributed, and the two-crew idea is labelled a hypothesis even if no primary account is available.
 - [ ] **Check the Peruvian hollows.** In `tools/page.html` and `tools/sources.html` separate quarry observations from wall-face pits at Sacsayhuamán. Look for measured hollows and a source for the block material. Done when measured claims cite a location and page, unsourced sizes are gone and the cause remains open.
 - [ ] **Check Cobo’s earth banks.** In `tools/page.html` and `tools/sources.html` seek the work, chapter and passage supporting the claim. Done when the reader has a primary reference or an explicit second-hand attribution, separate from the mud-coating question.
@@ -43,6 +42,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Notes for the reviewer
 
+- The 2014 Longyou study gives a band-height range without a sample count or measuring method. Rebuild the home, sources and plan pages during review.
+
 - The journal record and issue listing confirm the citation. The paper’s conclusion remains unverified. Rebuild the home and sources pages during review.
 
 - Rebuild the home, nubs and sources pages during review to publish the citation changes.
@@ -77,6 +78,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Check Longyou’s band width.** Search for a measured width in geological or excavation studies. Update `tools/page.html`, `tools/sources.html` and `README.md`. Done when 60 cm has a primary measurement covering a band or is removed everywhere, with the search recorded in Done. Checked the 2014 quarrying field study (p. 4820) and the 2011 geological survey (section 3.3.6). Replaced the Wikipedia figure with the reported band-height range and labelled groove spacing separately (ChatGPT, 2026-12-26).
 
 - [x] **Complete the fortress citation.** In `tools/page.html` and `tools/sources.html` use [the journal record](https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004) for Protzen, pp. 155–175. Done when both show the issue and pages, distinguish later online publication and avoid inferring the conclusion from the title. Linked both citations, added the issue and online date, and labelled the smoothing idea as a possibility (ChatGPT, 2026-12-26).
 
