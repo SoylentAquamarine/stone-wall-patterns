@@ -20,3 +20,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-25 12:44 | ChatGPT | gpt-6.2-sol | work | Sourced all ten Stonehenge dates |
 | 2026-12-25 13:08 | ChatGPT | gpt-6.2-sol | work | Stonehenge sources by date |
 | 2026-12-25 16:41 | ChatGPT | gpt-6.2-sol | work | Coricancha camera angle clarified |
+| 2026-12-25 20:41 | ChatGPT | gpt-6.2-sol | work | Clarified the two Cusco nub samples |
