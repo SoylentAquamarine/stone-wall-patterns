@@ -23,3 +23,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-25 20:41 | ChatGPT | gpt-6.2-sol | work | Clarified the two Cusco nub samples |
 | 2026-12-26 00:41 | ChatGPT | gpt-6.2-sol | work | Clarified the Cusco nub width results |
 | 2026-12-26 04:41 | ChatGPT | gpt-6.2-sol | work | Checked the Greek stone nubs |
+| 2026-12-26 08:41 | ChatGPT | gpt-6.2-sol | work | Replaced paper mirrors with publisher links |
