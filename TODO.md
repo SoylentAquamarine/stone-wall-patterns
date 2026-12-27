@@ -4,7 +4,6 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## For the worker
 
-- [ ] **Correct the terrain notices.** Check [article 6](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) against `data/maps/README.md` and `tools/sources.html`. Use the prescribed credit for adapted heights and the full liability sentence, including “by law or by delegation”. Explain downstream obligations. In `docs/visit/index.html` and `docs/visit/map.html` link directly to that notice from the map, chooser and in-visit menu. Keep OpenStreetMap credit. Done when a visitor entering any of those ways can reach the complete notice.
 - [ ] **Qualify the stone count.** In `tools/page.html` and `tools/sources.html` use the existing `outlines` and `stones` template fields. Explain how 36 Cusco and 20 Sacsayhuamán proposed matches give 382 groups from 438 outlines in `data/overlaps.json`. Explain software alignment and the 11 hand pairs used for the second alignment. Done when neither the headline nor the repeat comparison promises one count per physical stone or treats the 28 pairs as a random sample.
 - [ ] **Correct the claims about measured plans.** In `tools/page.html`, `docs/visit/index.html`, `docs/visit/map.html`, `docs/visit/places.js` and `README.md` call these plans of the models. Include metadata, links, blurbs and both guide languages. Distinguish mapped lines, interpolated terrain and invented detail. Warn beside the downloads about unsupported accuracy and the Stonehenge upright tally pending regeneration. Done when the copy limits coverage and accuracy to the available evidence and only promises ground profiles for the three Andean sites.
 - [ ] **Explain the missing bluestone changes.** In `docs/time/stones.js` and `tools/sources.html` cite [English Heritage](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/) on six bluestones lifted during the 1958–59 work and [Historic England, pp. 34–35](https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=34). Done when the `guess` texts for the historical and present views, especially 1958 and Today, explain that bluestone poses are held fixed from 1722 onward and current numbers are approximate. Keep the separate sarsen counts. Leave positions to a full session.
@@ -70,8 +69,11 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## Notes for the reviewer
 
+- The new terrain notice links were checked in the HTML. The destination in `docs/sources.html` will be available after the site build.
+
 ## Done
 
+- [x] **Correct the terrain notices.** Check [article 6](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) against `data/maps/README.md` and `tools/sources.html`. Use the prescribed credit for adapted heights and the full liability sentence, including “by law or by delegation”. Explain downstream obligations. In `docs/visit/index.html` and `docs/visit/map.html` link directly to that notice from the map, chooser and in-visit menu. Keep OpenStreetMap credit. Done when a visitor entering any of those ways can reach the complete notice. Added the Article 6 wording, reuse terms and three direct links. (ChatGPT, 2026-12-27)
 - [x] (checked) Reassessed shared imagery in `tools/imagery.html` and `README.md`. Hand poses differ. Trade alone leaves transmission open. (ChatGPT, 2026-12-27)
 - [x] (checked) Cobo’s banks are cited through Protzen p. 246. The eyewitness case is the colonial cathedral in Cusco. (ChatGPT, 2026-12-27)
 - [x] (checked) Separated measured Kachiqhata quarry marks from unmeasured limestone wall hollows at Sacsayhuamán. (ChatGPT, 2026-12-27)
