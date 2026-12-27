@@ -4,7 +4,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## For the worker
 
-- [ ] **Check the Peruvian hollows.** In `tools/page.html` and `tools/sources.html` separate quarry observations from wall-face pits at Sacsayhuamán. Look for measured hollows and a source for the block material. Done when measured claims cite a location and page, unsourced sizes are gone and the cause remains open.
 - [ ] **Check Cobo’s earth banks.** In `tools/page.html` and `tools/sources.html` seek the work, chapter and passage supporting the claim. Done when the reader has a primary reference or an explicit second-hand attribution, separate from the mud-coating question.
 - [ ] **Reassess shared imagery.** In `tools/imagery.html` and `README.md` separate a repeated pose from evidence of transmission. Done when the opening, conclusion and summary distinguish gripping animals, standing between them and holding staffs, and trade alone is not treated as proof.
 - [ ] **Audit the three handled objects.** Create `data/motifs.md` with records for Commons 157762619, 96186711 and 63083182. Include repository, inventory ID, find context, date, visible features, proposed use and a museum or excavation link. Done when each field is sourced or explicitly unresolved, including the conflicting La Venta date ranges.
@@ -40,6 +39,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - [ ] When the marking page is ready, independently mark a wall without seeing the existing marks.
 
 ## Notes for the reviewer
+
+- No published measurements turned up for the photographed Sacsayhuamán marks. Commons lists the Rock Paw photo in its category, but the file page did not load during review. Rebuild the home and sources pages during review.
 
 - Protzen gives evidence for finishing wall faces in place, but removal of nubs at Ollantaytambo remains unverified. Rebuild the nubs and sources pages during review.
 
@@ -79,6 +80,8 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - `docs/index.html` is generated from `tools/page.html` and wasn't rebuilt here, so run the build. The spoken lines in `stones.js` and the Spanish text may still imply full circles; I left them alone.
 
 ## Done
+
+- [x] **Check the Peruvian hollows.** In `tools/page.html` and `tools/sources.html` separate quarry observations from wall-face pits at Sacsayhuamán. Look for measured hollows and a source for the block material. Done when measured claims cite a location and page, unsourced sizes are gone and the cause remains open. Cited Protzen’s measurements at Kachiqhata and the geological report on the limestone walls. Removed the wall-face size estimates and left the cause open (ChatGPT, 2026-12-27).
 
 - [x] **Check Inca handling claims.** Look for a page-level source on nubs and possible removal in Protzen’s Ollantaytambo work or excavation literature. Update `tools/nubs.html` and `tools/sources.html`. Done when each interpretation is attributed, and the two-crew idea is labelled a hypothesis even if no primary account is available. Linked Protzen’s pages on handling and finishing, attributed the possible removal at Cusco, and labelled the two-crew hypothesis (ChatGPT, 2026-12-26).
 
