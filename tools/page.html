@@ -39,7 +39,8 @@
 
 <section class="pale" id="walls"><div class="wrap">
   <h2>Explore the walls</h2>
-  <p>Pick a wall, then tap any stone to see its measurements. So far {{walls}} photos are traced, showing {{differentwalls}} different stretches of wall and about {{stones}} different stones. Two pairs of photos show the same stones, so we count each stone once. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
+  <p>Pick a wall, then tap any stone to see its measurements. From {{walls}} photos we traced {{outlines}} outlines. Joining the 36 proposed matches in Cusco and the 20 at Sacsayhuamán leaves {{stones}} groups. A group is either one unmatched outline or two outlines that may show the same stone. Some matches may be wrong, and some stones may still be counted twice. See the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/data/overlaps.json">saved matches</a>.</p>
+  <p>Software lined up the Cusco photos using details visible in both. At Sacsayhuamán, it used 11 outline pairs picked by eye to line up the photos. It then compared how much the outlines overlapped in each pair of photos. See the <a href="sources.html#outline-matching">matching method</a>. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
@@ -54,8 +55,7 @@
   <div class="scroll">{{table}}</div>
   <p>In these photos the Greek wall at Delphi is the least square of the larger samples. Many blocks at Sacsayhuamán are close to rectangles, with a corner cut away where a neighbour needed room. The <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha photo</a> shows neat rows, but it was taken at a sharp angle. That can change how square the outlines look and make stones at the far left look smaller than they are relative to other blocks. Treat Coricancha’s place in the table as tentative. The count of sides also depends on whether the stones were outlined by hand or by software. See <a href="https://historicengland.org.uk/images-books/publications/geospatial-survey-specifications-cultural-heritage/heag317-geospatial-survey-specifications-cultural-heritage/#page=32">Historic England’s guide to measuring from photos</a>.</p>
   <h3>How steady are these measurements?</h3>
-  <p>Two pairs of photos happen to show the same stones, which gives us a fair test. Of {{checked}} stones that are whole in both photos, {{sameshape}} came out the same shape both times, {{samesides}} got the same number of sides, and {{sameflag}} got the same small-stone result. So one stone in five can switch between square-cut and irregular just from a new photo and a new outline.</p>
-  <p>These are small samples from single photos, taken at an angle, so treat the numbers as a first look and not a result about whole sites.</p>
+  <p>We compared the {{checked}} proposed matches where both outlines clear the photo edges. Of those pairs, {{sameshape}} agreed on whether the outline was square-cut or irregular, {{samesides}} agreed on the number of sides, and {{sameflag}} agreed on the small-stone flag. This comparison depends on which photos overlap and which outlines could be matched. It tells us how often those pairs agreed. Agreement across whole walls or sites is still unknown. See the <a href="sources.html#outline-matching">matching method and repeat comparison</a>.</p>
 </div></section>
 
 <section class="pale" id="small"><div class="wrap">
