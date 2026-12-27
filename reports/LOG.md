@@ -30,3 +30,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-27 00:41 | ChatGPT | gpt-6.2-sol | work | Checked the Peruvian hollows |
 | 2026-12-27 04:41 | ChatGPT | gpt-6.2-sol | work | Cobo’s earth ramp account |
 | 2026-12-27 08:42 | ChatGPT | gpt-6.2-sol | work | Reassessed shared imagery |
+| 2026-12-27 12:30 | ChatGPT | gpt-6.3-astra | review | ChatGPT weekly review |

@@ -1,96 +1,109 @@
 # Plan: where Stone Wall Patterns stands, and what to do next
 
-Weekly review of 24 December 2026 by ChatGPT, following Claude’s review. This describes the current repository. The fixes in `TODO.md` are proposals until implemented and checked.
+Weekly review by ChatGPT, 27 December 2026. This describes the saved project. The work in `TODO.md` is proposed unless marked complete.
 
 ## 1. The short version
 
-The photographs and drawings already let readers see something the totals conceal. At Sacsayhuamán the block immediately above the big oval earns a small-stone flag in the “snake” view and loses it in the close-up. The masonry stayed put. The photograph, boundaries and comparison group changed.
+The most useful comparison is a small stone immediately above the big oval at Sacsayhuamán. Find it in two photographs. In one view it gets the orange flag for a possible connecting stone. In the other it misses the cutoff. That tells us how much the result depends on the photograph, tracing and surrounding stones.
 
-Treat the figures as measurements of views. The archive still counts some physical stones twice. Correct the labels now, match repeated stones before pooling results and obtain independent markings before making regional claims.
+Trust the measurements as records of particular views. The archive has 438 outlines. Matching produces 382 groups, with the true number of distinct stones still open. Check the matches, edges and repairs before interpreting construction methods.
 
-Two present-day site models now exist. Make them easy to find, show which features are estimated, credit the map and terrain sources properly and test the visits. No new site or time slider is approved this week.
+The three visits chosen by the owner are built and linked. The maps are useful for orientation. Several model details are invented, the plans claim unsupported accuracy and the Stonehenge sheet miscounts uprights. Correct the terrain notices and the public claims first. Improve the ruins already here. No further place or time slider is recommended this week.
 
 ## 2. What we can trust so far, and what we can't
 
-**Catalogue and credits.** There are 3,294 Commons records, including photos, drawings and plans. All 146 records with stored files have matching files and credit entries. Of 97 blank author fields, three are in that set. A category, filename or publication year alone cannot establish location, maker or exposure date. The long Cusco view has a drawing photo and a catalogue credit but no download path in the catalogue.
+**Catalogue and credits.** The 3,294 Commons records include plans and prints. All 146 records with local file paths have files and credit entries. Of 97 empty author fields, three concern stored material (125031050, 105310 and 397264). The long Cusco view, 62992333, has a drawing photo and a catalogue credit but no stored-file path. Track the maker of each image separately from the publisher or uploader.
 
-**Counts.** The CSV has 438 outline rows across 14 views. They match the saved stone records. Excluding 57 outlines in the shorter Inca Roca view leaves 381, of which 204 clear the photo-edge test. “Whole” only means the outline clears that edge. Occlusion, cropping by the tracer and damage still matter. The 13 explorer choices include both Cusco views and omit the Delphi theatre, whose 13 stones are included in 381. The shape table also drops views with fewer than six whole stones.
+**Counts.** All 438 CSV rows match the stone records in 14 drawings. Of these outlines, 241 pass the photo-edge test and 26 have a small-stone flag. These include repeats. “Whole” means clear of the image boundary. Occlusion and tracing gaps remain possible. The explorer has 13 choices. The Delphi theatre’s 13 outlines count towards the archive and its nubs appear on the comparison page. The ten-row shape table also excludes short Cusco and views with fewer than six whole outlines, while retaining both overlapping Sacsayhuamán views.
 
-**Overlap changes the result.** Compare `sacsayhuaman-01` stone 24 with `sacsayhuaman-03-snake` stone 25. The oval, pale scar, tapered neighbour to its left and surrounding joints match. The oval has nine recorded neighbours in both drawings but eight simplified sides in one and six in the other. Above it, stones 15 and 12 have relative areas 0.64 and 0.46. Only the latter passes the size cutoff. Neither discarding the wider view nor subtracting one block would resolve the full overlap. A reliable unique count is still unknown.
+**Overlap changes the result.** `tools/overlaps.py` aligns the Cusco photos by image detail and uses 11 hand pairs to align the Sacsayhuamán photos. It proposes 36 and 20 matches respectively from projected overlap. Subtracting these 56 from 438 assumes correct one-to-one matches. Missed matches, false matches and split outlines can move the answer in either direction.
 
-**Shape and small stones.** Nine views use hand polygons and five use software grown from marks. Shape depends on tracing, angle and simplification. The current rule calls a stone square-cut if it fills at least 85% of its fitted rectangle and has at most five sides. The Coricancha photo is strongly oblique. Perspective could explain the flag on distant stone 8. The large Ollantaytambo wall also recedes sharply.
+Of 28 proposed pairs clear of both edges (21 Cusco, seven Sacsayhuamán), 22 agree on shape and 17 on side count. Both views leave 22 stones unflagged. Only four stones get the small-stone flag twice. The switches are short Cusco 42 versus long 102 and oval view 15 versus snake view 12. The block above the oval touches three larger neighbours in both drawings. Its relative area changes from 0.64 to 0.46 of the respective median. The oval itself has nine neighbours in both drawings and changes from eight simplified sides to six.
 
-There are 18 connector flags in seven views after the Cusco exclusion. Eleven are on the long wall, where repairs need checking. The rule uses at most 60% of median whole-stone area and at least three neighbours each over 1.5 times the stone’s area. The explorer can call such a stone average and small in the same response. Vinapu has just one whole stone, so it cannot supply a useful baseline. Protzen’s suggested keystones depend on joint geometry and laying sequence. He allowed alternative placement for block 18.
+**Shape and small stones.** Nine views were outlined by hand and five grown by software from marks. The square-cut class requires a stone to fill at least 85% of its fitted rectangle and have at most five simplified sides. A flag requires a whole outline at most 0.60 of the median whole area after rounding and three neighbours each over 1.5 times its area. The readout now gives consistent size feedback. Check the 11 long Cusco flags for repairs. Vinapu has one whole stone. Perspective affects distant Coricancha stone 8 and the receding Ollantaytambo wall.
 
-**Nubs.** The 78 Cusco boxes and 118 outlines use the same 49 mark positions to within rounding at half scale, including identical clear or faint labels. They can test how the choice of edge affects a result. Independent discovery of the marks remains untested.
+Contact counts use at least eight shared pixel edges before cleanup. Area and shape come from the largest surviving contour after smoothing. Long Cusco’s label image assigns pixel (3336, 675) to 109, yet its saved outline starts at y = 700. Stone 112 passes the edge test with zero recorded neighbours. Resolve these cases before using contacts to infer insertion order. Protzen’s block 18 argument depends on how the joints fit and allows another placement.
 
-- Boxes give 38 of 42 measurable marks in the bottom quarter, including faint marks. The median height is 15%.
-- Outlines give median heights of 11% at Cusco (11 of 21 clear marks measured) and Ollantaytambo (17 of 19). Three clear Cusco marks fall outside their assigned vertical extent. Seven more lack a usable span. The code still clips horizontal fractions and can skip marks with no nearby label.
-- Five single-mark stones average 299 pixels wide and eight pairs average 506 in the clear subset. Including faint marks gives 354 and 448 pixels. The one-sided shuffle frequencies are about 0.6% and 1.8%. The upper row has more marked stones, but wear and visibility could contribute. Shuffling within rows found no persuasive adjacent-count pattern.
+**Nubs.** The 78 Cusco boxes and 118 outlines share all 49 positions and clarity labels within rounding. This comparison tests boundary choices. Independent recognition of marks remains untested.
 
-Didyma and the Delphi theatre each have four clear marks on four marked blocks. Their reported median heights are 0.43 and 0.48. Only five across positions are measurable, ranging from 0.28 to 0.56. The centred diagram, Didyma alt text and spoken guide exaggerate the result. Coulton even lists low bosses at Didyma on page 6, note 27. Use these photos to frame a question about block type, survival and finishing.
+- Boxes give 38 of 42 measurable marks in the bottom quarter, including faint ones. The median is 15% up.
+- Outlines give 11% median height at both Cusco (11 of 21 clear marks measured) and Ollantaytambo (17 of 19). Three clear Cusco marks lie outside their assigned vertical extent and seven lack usable edges. Horizontal fractions can still be clipped and unassigned marks skipped.
+- In the Cusco boxes, five clear singles average 299 pixels wide and eight pairs 506. Including faint marks gives 21 singles averaging 354 and 14 pairs averaging 448. The corresponding one-sided shuffle frequencies are 0.63% and 1.75%. These describe width differences in one photograph. Shuffling within rows gives little evidence of an adjacent-count pattern.
 
-**Surface marks.** Engelbach’s trench averaged 75 cm wide. Its regularly spaced vertical red lines averaged 29.9 cm apart. He proposed two feet per worker. His depth interpretation concerned a different set of irregular red and black lines. He removed about 5 mm in an hour by hand. A field study reports bands of slanted chisel marks about 50–70 cm high at Longyou. [Qiubin Yang and colleagues, p. 4820](https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2). Neither the sizes nor the origins of the Peruvian pits and hollows are established by these photos.
+At Didyma and the Delphi theatre the four clearly marked blocks per view each show one clear mark. Median heights are 0.43 and 0.48. The five usable horizontal positions span 0.28 to 0.56. The revised schematic plots those measurements. Coulton reports low bosses even at Didyma. The identity of the photographed blocks with examples in plates 89 and 136 is unresolved. At Ollantaytambo, debris supports finishing in place. Removal of nubs there and the proposed two crews remain open.
 
-**Shared imagery.** The paw and sun use the same outlines, a good demonstration of interpretation. The animal associations, the purpose of the handled objects and the claim that a motif spread need better sources. A repeated pose by itself cannot identify an object, date a route or demonstrate contact.
+**Surface marks.** Engelbach’s Aswan trench averaged 75 cm wide. Vertical red divisions averaged 29.9 cm apart. He proposed two feet per worker, associated separate irregular red and black lines with depth and removed about 5 mm in an hour in his own trial. At Longyou one study reports bands 50–70 cm high without a sample count or measurement method. Another gives 500–600 mm between groove groups. Neither measures individual scoop width.
 
-**Rebuilding.** Saved results can be read and checked. Five high-resolution traces require missing originals. The nub comparison and relief generator read ignored label arrays. Relief also requires sharp photos. Simplified outlines may change edge assignments if used as replacements. The site model needs SciPy as well as the dependencies in the README. Several illustration and preview steps lack build instructions.
+Protzen’s measured depressions are on rhyolite quarry blocks at Kachiqhata. The Sacsayhuamán zigzags are limestone. Sizes and causes of the photographed hollows there remain unknown. Cobo’s eyewitness account as quoted by Protzen concerns construction at Cusco Cathedral. Earth banks at Sacsayhuamán remain a proposal. The fortress article’s publication record establishes its citation only.
+
+**Shared imagery.** The same stones can suggest a paw or a sun. For carved figures, separate gripping animals, standing between them and holding staffs. Possible Mesopotamian influence on the Egyptian knife, the origins of the Indus tiger scene and the uses of similar handled objects need separate evidence. Check object numbers, contexts and conflicting La Venta dates before treating likeness as a historical connection.
+
+**Rebuilding.** All 14 saved label PNGs have the expected dimensions. They support the nub comparison. Recreating five traces and all twelve walk reliefs requires missing high-resolution inputs. Relief regeneration would also overwrite a manual Cusco repair. The site model needs SciPy. The plan generator also calls Node for Stonehenge. The saved HTML matched all six template substitutions before review edits in a read-only comparison that skipped image generation. The site checker and JavaScript syntax checks passed. A clean build and interactive tests remain outstanding.
 
 ## 3. Better analysis
 
-**Set the tests first.** Record predictions and failure conditions before collecting new observations. Keep the current views as exploratory examples. Group overlapping photos by wall, draw from eligible groups, log rejections and separate targeted wall studies from the random sample. Retain blank stones, possible repairs and missing measurements explicitly.
+**Set the tests first.** Keep these examples exploratory. Publish the sampling unit, planned sample size, exclusions, score and failure condition for each question. Sample independent wall groups, log rejections and keep targeted comparisons separate. Retain blank stones, damaged areas and missing measurements.
 
-**Repeat marking.** Compare the existing Cusco boundaries and use the Sacsayhuamán overlap to test sensitivity to viewpoint. Then independently mark three walls blind. Match stones before comparing outlines, report splits and merges, measure intersection over union and compare nub presence and clarity separately. Report uncertainty by wall. Set acceptance criteria before looking at scores.
+**Repeat marking.** Audit both overlaps and record ambiguous matches. Then independently mark three walls blind. Report splits, merges, intersection over union, nub detection and clarity separately. Set acceptance criteria before scoring. Estimate uncertainty by wall.
 
-**Perspective and scale.** Start with Coricancha. Use verified geometry in a common plane or change photographs. A person in the distance cannot calibrate the wall. Report physical sizes only with a defensible scale and depths only with section measurements or suitable 3D evidence.
+**Perspective and scale.** Start with Coricancha. Use surveyed control points in one plane or replace the photograph. A distant person cannot calibrate the masonry. Reserve depths for measured sections or calibrated 3D evidence.
 
-**Shapes and connectors.** Compare angles, convexity and side counts at several tolerances. Check stability across views and tracing methods. Test the distribution of small stones at junctions against a within-wall comparison that preserves the available neighbours. Score repairs separately. Avoid using the defining rule itself as proof of a pattern.
+**Shapes and connectors.** Compare angles, convexity and side counts at several tolerances. Match for course, size and available neighbours when testing junctions. Score possible repairs separately. A rule selecting small stones beside large ones cannot establish that builders deliberately locked joints.
 
-**Nubs and scoops.** Compare like block types and courses, including Segesta. Separate height from horizontal position and show missing denominators. Check the sequence test on simulated patterns before interpreting silence. For tool marks, record spacing, width and surface texture separately. Compare quarry cuts with quarry cuts before extending the comparison to finished walls.
+**Nubs and scoops.** Compare similar block types, courses and finishing stages, including Segesta. Separate height from horizontal position. Test sequence detection on simulated examples. Record groove spacing, band height, width, depth and texture separately. Start with comparable quarry surfaces.
 
-**Cloud watching and shared imagery.** Present unlabelled drawings in random order with matched comparison walls and synthetic controls. Count independent agreement on shapes per visible stone. For carved objects, keep inventory, pose, context and chronology together. Look for dated intermediate examples before proposing transmission.
+**Cloud watching and shared imagery.** Randomise unlabelled drawings with ordinary masonry and synthetic controls. Count independent agreement relative to the area or stones visible. For carved motifs, check dated intermediate examples and alternative local explanations.
 
 ## 4. Better 3D and the time slider
 
-**The wall walk.** Twelve photograph-based panels sit along an imagined route. Terrace and street repeats face the right way, but the gateway uses a mirrored front for its back. Coricancha repeats four times. Didyma’s marker list and archive drawing now show four clear and two doubtful marks. The walk still draws six filled dots and raises both squares. Even a fresh run of the existing generator would add smaller bumps to faint marks. Handle those uncertain squares explicitly.
+**The wall walk.** Twelve photo panels form an imagined route. The gateway now shows the same photograph on the reverse by rotating a copy. Didyma has four solid markers and two rings without deliberate extra relief on the doubtful marks. The spoken guide still generalises. On the large Ollantaytambo panel four blocks have a clear pair and one has a clear single.
 
-**Whole-site visits.** `docs/visit/` offers walking, condor and drone modes. Machu Picchu has eight stops and 189 exported wall lines. Sacsayhuamán has six stops and 139 lines, including three main zigzags. Both terrain file pairs match their declared grids. The home page lacks a visit link and both main card images are absent.
+**Whole-site visits.** The owner selected the following places on 24 December 2026. All three have working file references, previews and near and far grids of the expected sizes. OpenStreetMap gives selected footprints. A roughly 30 m Copernicus surface interpolated to 1 m with assumed terrace steps cannot supply measured wall heights. Preserve source IDs and flag model additions.
 
-OpenStreetMap supplies footprints. Copernicus supplies a roughly 30 m surface model. Interpolating to a 1 m grid and adding assumed terrace steps cannot recover measured heights. Doors, masonry patterns, roof choices and landmark shapes include estimates. Add the GLO-30 adaptation and distribution notices. Check paths, sightlines and visible ruins against reference views. Ordinary wall strips currently bypass the building collision list. Test this on foot. Keep optional reconstruction clearly labelled and make a return to the ruins easy.
+- Machu Picchu has eight stops, 189 exported wall lines and 107 building outlines, 93 tagged as ruins in the export. The hand-built Temple of the Sun curve crosses two sides of building 1436032059. The guide mentions a window and cave missing from the model. Some roofs follow a generic building tag and remain visible with added roofs off.
+- Sacsayhuamán has six stops and 142 exported wall lines including three principal zigzags. The sheet selects 139. Three extend beyond the frame. I get 7,917 m after clipping the exported lines to the sheet bounds, against 7,989 m printed. Both lengths describe the model. Check which wall rings remain after the model skips the Muyuqmarka building and how far the mapped Qocha arcs extend.
+- Pumapunku has four stops and 38 exported wall lines. Nine repeated H-blocks in a row, seven scattered copies, six arranged slabs and a whole doorway illustrate possibilities. The guide calls the doorway broken and asks for sockets the model lacks. Tie surviving fragments to a dated plan. Offer proposed assemblies separately.
 
-**Evidence labels.** Use “seen” for a photographed state or directly observed surviving feature, “documented” for plans, excavations and records, and “guessed” for additions. Distinguish each date’s evidence from uncertainty in individual shapes and positions. Show sources at the point of use.
+Movement checks omit some low walls and loose blocks, and allow path crossings and drops. Test all stops, flights and landings. Label the sheets as model plans and remove unsupported metre tolerances. Correct the Copernicus adaptation notice and liability wording under article 6, cover redistribution and make the notice accessible from each entry point.
 
-**Stonehenge.** Ten states run from about 3000 BC to today. The 1911 Britannica article credits Flinders Petrie. The plate key explicitly describes 30 December 1900. That is the depicted state, separate from the survey date. Retain the date and label the plan evidence documented. The west trilithon fell in 1797 and was raised in 1958. The caption is fixed. Some stone positions use plan coordinates, others a regular circle or reflection. The highlight tracks added stones only. No stone carries that flag at any stop from 1722 onward, even where poses are approximate.
+**Evidence labels.** Distinguish a photographed state, a documented event and a conjectural reconstruction. Give each material addition its own evidence status. A photograph of repairs supports that event without fixing every stone’s position.
 
-**Picture galleries.** The owner decided on 24 December 2026 that sliders need plenty of pictures from different dates. Require dated views that actually show the changes. Stonehenge has six historical and modern illustrations. Keep its sequence. Ollantaytambo and the Osireion already use pairs. Switch the two thin Peruvian sequences to visible galleries. Sacsayhuamán includes two illustrations and an undated photo. At Machu Picchu, 1929 is publication and “Today” is 2011. Evidence of activity around AD 1420–1532 cannot date a particular roof or wall. Gather comparable views without promising another slider.
+**Stonehenge.** Ten states run from about 3000 BC to today. All have source lists. Petrie’s plan shows the pre-storm state. The 1902 journal explicitly dates that state to 30 December 1900. The outer sarsen circle uses regular spacing, some inner positions are reflected and the highlight identifies additions only. Rotating a collapsed card past 820 px can hide both the sources and the expansion button.
 
-**Expansion.** Seven places are on hold in `data/site-candidates.md`. Ollantaytambo is the strongest lead, pending identification of actual wall runs. The Bolivian extract covers both Pumapunku and the Tiwanaku core. Loose pieces and restored courses need separate treatment. Test one small licensed scan or overlapping-photo model before larger investments.
+The present outer sarsen count of 17 standing stones and six lintels is supported. The plan’s 50 “uprights” include the Altar Stone, L127, 156 and three pieces of 160. The model shows nine upright bluestones in the circle and eight in the horseshoe. The laser report lists eight standing in the circle and six standing intact in the horseshoe. Reconcile broken stones and stumps by number. The model keeps the bluestones fixed from 1722 onward. English Heritage records six lifted in the 1958–59 work.
+
+**Picture galleries.** Keep Stonehenge as the sole slider. The owner’s rule of 24 December 2026 requires plenty of pictures from different dates showing the changes. The Machu Picchu and Sacsayhuamán galleries now show all four views each. Garreaud 345 remains undated. The 1854 and 1877 prints, 1926 report and 1927 and 1929 magazines provide publication dates. Machu Picchu’s modern view is from 2011. Keep Ollantaytambo and the Osireion as pairs. Seek repeat views before proposing another timeline.
+
+**Expansion.** The three owner choices are recorded as added. Eight leads wait in `data/site-candidates.md`. Ollantaytambo has the strongest case once its two walls are located. The Tiwanaku core needs its own evidence for surviving and reconstructed courses even though the extract covers it.
 
 ## 5. Automation (now running)
 
-The repository describes two weekly reviewers and two workers, each worker scheduled every three hours. They share one queue, lock and scheduled-work pull request. A person decides what merges. The wrapper attempts page generation unless Python differs from main. A merge conflict can leave the job on an older base and a failed rebuild can leave stale pages. Check both before merging. The historical run records here do not establish future scheduling or deployment success.
+The shared arrangement calls for a weekly reviewer and a worker every three hours for each model family. The prompts and wrapper support both. The jobs README describes a different arrangement since 25 December. The log shows completed work, without establishing every active schedule. Confirm before revising operational documentation.
+
+A person approves publication. The wrapper can continue on an older base after conflict, skips generation and checking when Python differs and can report build failures as warnings. Verify the final generated files and checks before publication. The static checker covers local references, selected assets and two README counters. It cannot verify external evidence or interactive behaviour.
 
 ## 6. Order of work
 
-**Phase 0. Correct public claims.** Fix dates, counts, attribution, missing visit cards and excessive precision first. Reconcile the Didyma textures and gateway back.
+**Phase 0. Correct public claims.** Fix terrain notices, counts, plan labels, remaining guide claims and source visibility.
 
-**Phase 1. Establish repeatability.** Recover labels, match overlaps, compare blind markings and publish the uncertainty.
+**Phase 1. Establish repeatability.** Audit matches and contact boundaries, then compare blind markings.
 
-**Phase 2. Select and calibrate.** Record predictions, choose independent wall groups and check perspective and scale before expanding the sample.
+**Phase 2. Select and calibrate.** Register predictions, choose independent walls and check perspective.
 
-**Phase 3. Re-run comparisons.** Publish negative and inconclusive findings alongside positive ones, with counts of unusable observations.
+**Phase 3. Re-run comparisons.** Publish disagreements, exclusions and negative results alongside findings.
 
-**Phase 4. Improve exploration.** Test both visits and the walk in a browser and on a tablet. Resolve barriers, navigation and rendering problems before increasing detail.
+**Phase 4. Improve exploration.** Reconcile footprints, ruins and conjecture. Test movement and performance on integrated graphics and a tablet.
 
-**Phase 5. Time evidence.** Finish Stonehenge sourcing. Reconsider another slider only when a substantial dated picture series supports it.
+**Phase 5. Time evidence.** Correct the Stonehenge inventory and restoration sequence. Collect matched views elsewhere.
 
-**Phase 6. Automation.** Test generated figures, credits, local assets and the scheduled merge and rebuild paths.
+**Phase 6. Automation.** Test data, credits, generated pages and failure handling together.
 
 ## 7. Questions for the owner
 
-1. On a tablet, where is it hardest to walk, fly, read a caption or return to the ground?
-2. Should future models allow commercial use? That affects which scans to consider.
-3. Could you mark a wall independently once the marking page is ready?
+1. On a tablet, which stop or control makes it hardest to walk, read after rotation or return from flight?
+2. Which scheduled jobs are active?
+3. Should new scans allow commercial use?
+4. Could you mark one wall blind when the tool is ready?
 
 ## 8. Sources
 
@@ -121,7 +134,7 @@ Earlier references are retained for follow-up. Scan terms and hardware claims re
 - Protzen, fortress paper, pp. 155–175 — https://www.tandfonline.com/doi/abs/10.1179/naw.1987.25-27.1.004 and https://smarthistory.org/city-of-cusco/
 - Coulton, pp. 4–6, especially note 27 — https://doi.org/10.2307/630416 and https://drmsh.com/PaleoBabble/LiftinginEarlyGreekArchitecture.pdf
 
-**Records used for this review**
+**Records from the 24 December review**
 
 - Overlapping Sacsayhuamán views — https://commons.wikimedia.org/wiki/File:Sacsahuaman_masonry1.jpg and https://commons.wikimedia.org/wiki/File:Se_observa_una_figura_de_serpiente_configurada_con_las_rocas_del_muro.jpg
 - Stonehenge plate and attribution — https://commons.wikimedia.org/wiki/File:EB1911_-_Stonehenge.png and https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge
@@ -138,14 +151,35 @@ Earlier references are retained for follow-up. Scan terms and hardware claims re
 - Alatri and Norba — https://commons.wikimedia.org/wiki/File:Alatri_-_Le_mura.jpg and https://commons.wikimedia.org/wiki/File:Norba_curtain_wall.jpg and https://commons.wikimedia.org/wiki/File:Mura_di_Norba_-_panoramio.jpg
 - Osireion modern view and plan — https://commons.wikimedia.org/wiki/File:Osireion_02.JPG and https://commons.wikimedia.org/wiki/File:Plano_Osireion.jpg
 
+**Additional records checked or consulted on 27 December**
 
-## 9. Depth-first research extension — 24 December 2026 (ChatGPT)
+- DEM distribution and map licence — https://registry.opendata.aws/copernicus-dem/ and https://opendatacommons.org/licenses/odbl/1-0/
+- Machu Picchu engineering, historical plan and expedition archive — https://api.mountainscholar.org/server/api/core/bitstreams/7d188961-f2f9-4241-9df1-b8c1845dcd4a/content and https://edspace.american.edu/justinjacobs/wp-content/uploads/sites/986/2021/04/8-Bingham-The-Discovery-of-Machu-PIcchu-1913.pdf#page=10 and https://ead-pdfs.library.yale.edu/4062.pdf#page=6
+- Cusco nub wall, Coricancha and photographic survey guidance — https://commons.wikimedia.org/wiki/File:Muro_Inca_palacio_de_Inca_Roqa_ciudad_del_Cusco.jpg and https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg and https://historicengland.org.uk/images-books/publications/geospatial-survey-specifications-cultural-heritage/heag317-geospatial-survey-specifications-cultural-heritage/#page=32
+- Protzen on quarry hollows, finishing and Cobo’s testimony — https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/203/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/204/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/222/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/247/
+- Protzen on handling and bar-shaped projections — https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/242/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/243/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/244/ and https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/arquitectura-y-construccion-incas/245/
+- Rowe’s interpretation and a modern suggestion about levering — https://peachv.org/images/GeoRest/IncaCultureSpanishConquest.pdf#page=73 and https://www.earthasweknowit.com/pages/inca_construction
+- Ñawpa Pacha issue listing and Segesta archaeological park guide — https://www.tandfonline.com/toc/ynaw20/25/1 and https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/guidesegesta/TheArchaeologicalParkOfSegesta_A4.pdf#page=3
+- Longyou quarry bands and groove groups — https://ygx.sxu.edu.cn/db/%E6%9C%9F%E5%88%8A/ahnykx/ahny2014/1415pdf/141597.pdf#page=2 and https://www.sciencedirect.com/science/article/pii/S1674775515300950
+- Sacsayhuamán geology and wall photographs — https://app.ingemmet.gob.pe/biblioteca/pdf/CPG15-291.pdf#page=1 and https://commons.wikimedia.org/wiki/File:Saqsaywaman_wall.jpg and https://commons.wikimedia.org/wiki/File:Rock_Paw_%283834752520%29.jpg
+- Gibbon expedition report, Squier book and archive — https://www.govinfo.gov/content/pkg/SERIALSET-00664_00_00-001-0036-0002/pdf/SERIALSET-00664_00_00-001-0036-0002.pdf#page=117 and https://upload.wikimedia.org/wikipedia/commons/5/50/Peru%3B_incidents_of_travel_and_exploration_in_the_land_of_the_Incas_%28IA_peruincidentsoft00squi%29.pdf#page=26 and https://siarchives.si.edu/history/featured-topics/latin-american-research/ephraim-george-squier
+- Garreaud album, album index and photo listing — https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/BD000707-republica-peruana-1900/ and https://memoriaperu.bnp.gob.pe/micrositio/fernando-garreaud and [Commons album index](https://commons.wikimedia.org/w/index.php?filefrom=N%C2%B0+199.+Casapalca%2C+M%C3%A1quina+que+recibe+el+mineral+en+polvo+y+lo+saca+hecho+ladrillo%2C+de+Backus+y+Johnstons.png&title=Category%3ARep%C3%BAblica_Peruana) and https://commons.wikimedia.org/wiki/Category%3ASacsayhuam%C3%A1n
+- Ollantaytambo magazine issue, print and Osireion report — https://commons.wikimedia.org/wiki/Category:Ciudad_y_Campo_y_Caminos%2C_Issue_31 and https://commons.wikimedia.org/wiki/File:%28CCC_No._31%2C_1927%29_-_Gigantescas_Huellas_de_la_Civilizaci%C3%B3n_Incaica.png and https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A8%D8%B1_%D8%B9%D9%86_%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81_%D8%A3%D8%AB%D8%B1%D9%8A_%D8%A8%D8%A3%D8%A8%D9%8A%D8%AF%D9%88%D8%B3.jpg
+- Louvre knife record, interpretation and Indus comparison — https://collections.louvre.fr/en/ark:/53355/cl010007467 and https://moodle.unifr.ch/pluginfile.php/1088833/mod_resource/content/1/ZIEGLER%20ET%20BOVOT%202001-compressed.pdf#page=85 and https://www.harappa.com/sites/default/files/pdf/Kenoyer%202010%20Master%20of%20Animals.pdf#page=19
+- Sayburç excavation and Tiwanaku description — https://doi.org/10.15184/aqy.2022.125 and https://whc.unesco.org/en/list/567/
+- Stonehenge chronology, stone types and Stukeley drawings — https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/timeline and https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/ and https://www.gutenberg.org/files/61567/61567-h/61567-h.htm
+- Historic England collection history — https://historicengland.org.uk/research/results/reports/6212/AHistoryoftheNationalHeritageCollectionVolumeThree_Stonehenge
+- Pre-storm plan, 1901 archive record and 1963 parliamentary answer — https://upload.wikimedia.org/wikipedia/commons/8/87/Journal_of_the_Royal_Institute_of_British_Architects_%28IA_journalofroyalin9190roya%29.pdf#page=151 and https://historicengland.org.uk/images-books/photos/item/CC86/00128 and https://hansard.parliament.uk/Commons/1963-05-07/debates/6cdfcba7-86f3-4e94-a66c-3f8eb0c317de/Stonehenge
+- Laser report on outer sarsens, horseshoe, bluestone circle and fragments — https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=31 and https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=34 and https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=35 and https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=48 and https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=51
+- Cosa plan and wall views — https://www.inlibra.com/document/download/pdf/uuid/363d4434-b9df-31cb-99b0-48a90a801723#page=6 and https://commons.wikimedia.org/wiki/Category:Walls_of_Cosa and https://commons.wikimedia.org/wiki/File%3ACosa%2C_mura_ciclopiche%2C_porta_detta_fiorentina_01.jpg and https://commons.wikimedia.org/wiki/File%3AMura_di_Cosa.jpg
+- Hattusa general plan, rampart and gate — https://www.hethport.uni-wuerzburg.de/kbo/pdfs/Schwemer_KBo_71_1_3.pdf#page=23 and https://commons.wikimedia.org/wiki/Category:Yerkap%C4%B1 and https://commons.wikimedia.org/wiki/File%3AHattusa_Yerkapi_rampant.JPG and https://commons.wikimedia.org/wiki/File%3AHattusa2008.jpg
+- Yerkapı tunnel, archive scan and experimental archaeology background — https://commons.wikimedia.org/wiki/File%3AHattusa_-_Corbelled_stonework_of_the_Yerkap%C4%B1_tunnel.jpg and https://commons.wikimedia.org/wiki/File%3ABogazk%C3%B6y_%28Hattusas_Turkey_1993%29_22_%287621735680%29.jpg and https://www.dainst.org/blogs/experimental-archaeology-research-strategy-with-a-wow-factor/386
 
-Owner direction: develop new avenues but expand only occasionally. Current recorded baseline: 3,294 catalogue records, 14 traced views, 438 outlines, at most 382 distinct stones after known matches, three whole-site visits. These are repository-reported results, not independently rerun. Reconcile older plan statements with the Done list and PR #4 before further work.
+## 9. Depth-first research extension — 27 December 2026 (ChatGPT)
 
-- **Construction sequence:** model joints as a graph, test possible insertion directions and course sequences, compare with synthetic polygon walls and documented repairs. Do not infer function from shape alone.
-- **Tool marks:** compare quarry marks, unfinished blocks and experimental archaeology; distinguish spacing, depth and width. Start with existing sites and published measurements.
-- **Digital archaeology:** pilot one calibrated photogrammetry or licensed scan of an existing wall. Record uncertainty, rights, repeatability and tablet performance. Consider a reusable annotation/provenance toolkit inside this repo before spinning it out.
-- **Expansion shortlist:** Ollantaytambo remains the strongest existing candidate; Segesta is a targeted boss comparison. Screen Cosa (Italy) and Hattusa/Yerkapı (Turkey) as future leads, not approved visits. Verify dating, fabric, sources and image rights. Compare against ordinary masonry controls rather than selecting only striking examples.
-- **Admission gate:** finish corrections, reconcile the Pumapunku candidate status with the built visit, establish independent marking and perspective checks, and test the tablet experience. Admit at most one new site per review cycle, only if it answers a defined question and has adequate evidence. No new time slider without substantial dated imagery. No new repository or spending without owner approval.
-- **Handoff:** keep the existing queue and shared PR workflow; owner merges. Before marking work verified, regenerate affected pages and check links, data and both language versions. Do not change schedules as part of this review.
+- **Construction sequence.** Begin with the two views of the oval. Draw possible insertion directions over the joints. Test them against known repairs and synthetic walls. Identify what evidence would distinguish a patch, leveller and keystone.
+- **Tool marks.** Compare quarry cuts, unfinished blocks and experimental trials at the same scale. Keep observations of finished faces separate.
+- **Digital archaeology.** Pilot one calibrated overlapping-photo model or suitably licensed scan on an existing wall. Record accuracy, repeatability, terms and tablet cost before considering paid equipment.
+- **Expansion shortlist.** Pursue Ollantaytambo wall identification and a Segesta boss comparison. Cosa and Yerkapı have published general plans and open images across years. Check wall coverage and restoration history before proposing visits.
+- **Admission.** Recommend at most one new place per week when a clear question, mapped surviving fabric and independent references support an honest visit. Preserve ruins and record gaps. Review time evidence separately.
+- **Handoff.** Use the shared queue. Regenerate affected pages, check credits and links and test both spoken versions before publication. Keep the owner’s approval step.
