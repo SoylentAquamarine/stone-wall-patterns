@@ -57,18 +57,18 @@ export const PLACES = {
     name: 'Pumapunku', where: 'Bolivia', img: 'pumapunku.jpg', sun: [.5, .62, -.45], green: false, bare: true, wall: .35, bird: [-60, 40, 110],
     blurb: 'A model of the stepped platform, with illustrations of H-blocks and giant slabs.',
     stops: [
-      { name: 'The H-blocks', at: [30.5, -15.6], look: [32.3, -9.6, .35],
-        en: "Hello! I'm Wayra. The platform walls follow selected map lines. We estimated the ground between points on a height grid and added steps along the walls. The H-blocks you see here repeat one shape we made for the model, and their positions are illustrative.",
-        es: '¡Hola! Soy Wayra. Los muros de la plataforma siguen algunas líneas de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula y añadimos escalones junto a los muros. Los bloques en H que ven aquí repiten una forma que creamos para el modelo, y sus posiciones son ilustrativas.' },
-      { name: 'The giant slabs', at: [44, -20], look: [52, -12, .4],
-        en: 'Careful, this one is a monster! The biggest slab is almost eight metres long and may weigh a hundred and thirty tonnes. The red sandstone came from a quarry about ten kilometres away.',
-        es: '¡Cuidado, esta es enorme! La losa más grande mide casi ocho metros y puede pesar ciento treinta toneladas. La arenisca roja vino de una cantera a unos diez kilómetros.' },
-      { name: 'The broken gateway', at: [22, -7], look: [15, -6, 1.3],
-        en: 'Gateways like this were carved from a single stone. Look for I-shaped sockets on the blocks here. The builders filled them with metal, to clamp the stones together.',
-        es: 'Portales como este se tallaban en una sola piedra. Busquen huecos con forma de I en los bloques. Los llenaban con metal para sujetar las piedras.' },
-      { name: 'The stepped platform', at: [-104, 88], look: [-70, 55, 1],
-        en: 'From here you can see the steps of the platform. It is a hill made by people, of clay, sand and gravel, held in by stone walls. It was begun around the year 536 to 600, long before the Incas.',
-        es: 'Desde aquí se ven los escalones de la plataforma. Es un cerro hecho por la gente, con arcilla, arena y grava, sostenido por muros de piedra. Se empezó entre los años 536 y 600, mucho antes de los incas.' }]
+      { name: 'H-block models', nameEs: 'Modelos de bloques en H', at: [30.5, -15.6], look: [32.3, -9.6, .35],
+        en: "Hello! I'm Wayra. The blocks in the row and those lying nearby all repeat the same H shape. We made that shape for this model and chose where to place the copies.",
+        es: '¡Hola! Soy Wayra. Los bloques de la fila y los que están tumbados cerca repiten la misma forma de H. Creamos esa forma para el modelo y elegimos dónde colocar las copias.' },
+      { name: 'Slabs and loose stones', nameEs: 'Losas y piedras sueltas', at: [44, -20], look: [52, -12, .4],
+        en: 'The large red slabs here are simplified shapes. We scattered the smaller stones around them to suggest rubble. Their shapes and positions were generated for this scene.',
+        es: 'Las grandes losas rojas que se ven aquí tienen formas simplificadas. Esparcimos las piedras más pequeñas alrededor para representar los escombros. Sus formas y posiciones se generaron para esta escena.' },
+      { name: 'Assembled gateway', nameEs: 'Portal armado', at: [22, -7], look: [15, -6, 1.3],
+        en: 'This model shows an assembled gateway as a simple illustration of a complete doorway. In a separate study, archaeologist Alexei Vranich used surviving fragments to show how a gateway might have looked.',
+        es: 'En este modelo, el portal armado es una ilustración sencilla de una entrada completa. En un estudio aparte, el arqueólogo Alexei Vranich usó fragmentos conservados para mostrar cómo pudo verse un portal.' },
+      { name: 'Steps of the model', nameEs: 'Escalones del modelo', at: [-104, 88], look: [-70, 55, 1],
+        en: 'From here you can see how the model shows the platform. Its walls follow selected map lines. We estimated the ground heights between points on a grid and added steps along the walls.',
+        es: 'Desde aquí se ve cómo el modelo representa la plataforma. Sus muros siguen algunas líneas de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula y añadimos escalones junto a los muros.' }]
   }
 };
 export const MORE = [

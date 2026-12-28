@@ -188,14 +188,18 @@ export async function start(key) {
   const aim = (p, l) => { const d = l.clone().sub(p); return [Math.atan2(-d.x, -d.z), Math.atan2(d.y, Math.hypot(d.x, d.z))]; };
   let eyeY = 0; const EYE = 1.66;
   function say(s) { said = s; const es = language() === 'es'; $('es').hidden = !es; $('es').textContent = s.es; $('en').textContent = s.en; $('talk').hidden = false; talkUntil = speak(s, sound, () => talkUntil = performance.now() + 150); }
-  selector($('lang'), () => { if (said && !$('talk').hidden) say(said); });
+  function labelStop(el, s) {
+    const spanish = language() === 'es' && s.nameEs;
+    el.textContent = spanish ? s.nameEs : s.name;
+    el.lang = spanish ? 'es' : 'en';
+  }
   function go(i, jump) {
     const n = P.stops.length; stop = (i + n) % n; const s = P.stops[stop], to = V(s.at[0], G(...s.at) + EYE + (s.up || 0), s.at[1]), look = V(s.look[0], G(s.look[0], s.look[1]) + s.look[2], s.look[1]), [y, p] = aim(to, look); hush(); $('talk').hidden = true; setMode('walk', true);
     const d = V(look.x - to.x, 0, look.z - to.z).normalize(), side = V(-d.z, 0, d.x), g = to.clone().addScaledVector(d, 3.9).addScaledVector(side, 2.05); guide.target.set(g.x, 0, g.z); guide.point = look; if (jump || guide.root.position.distanceTo(g) > 30) guide.root.position.set(g.x, 0, g.z);
     if (jump) { pos.copy(to); eyeY = to.y; yaw = y; pitch = p; if (!Q.has('test')) say(s); } else { const L = pos.distanceTo(to); glide = { from: V(pos.x, eyeY, pos.z), to, y0: yaw, y1: yaw + Math.atan2(Math.sin(y - yaw), Math.cos(y - yaw)), p0: pitch, p1: p, t: 0, T: clamp(L / 22, 2.2, 7), up: L > 25 ? L * .22 + 6 : 0, then: () => say(s) }; }
-    $('place').textContent = s.name; document.querySelectorAll('#stops button').forEach((b, k) => b.setAttribute('aria-current', k === stop));
+    labelStop($('place'), s); stopButtons.forEach((b, k) => b.setAttribute('aria-current', k === stop));
   }
-  P.stops.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { go(i); $('menu').open = false; }; $('stops').append(b); });
+  const stopButtons = P.stops.map((s, i) => { const b = document.createElement('button'); labelStop(b, s); b.onclick = () => { go(i); $('menu').open = false; }; $('stops').append(b); return b; });
   const crossings = 'Paths can let you cross walls. You can walk through loose blocks and free-standing wall strips set to a height under one metre. A retaining wall can stop you from below if the ground rises by 0.9 metres or more across it. You can cross it from above.';
   const TIPS = {
     bird: touch ? 'Use the pad: left and right to turn, up to climb, down to dive.' : 'Arrow keys fly the condor: left and right to turn, up to climb, down to dive. Hold Shift to go faster.',
@@ -222,7 +226,12 @@ export async function start(key) {
   pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapture(pid); pm(e); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) pm(e); }); ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { pid = null; stick.x = stick.y = 0; knob.style.transform = ''; }));
   for (const [id, v] of [['up', 1], ['down', -1]]) { $(id).addEventListener('pointerdown', () => lift.v = v);['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $(id).addEventListener(n, () => lift.v = 0)); }
 
-  const tags = P.stops.map(s => { const d = document.createElement('div'); d.className = 'tag'; d.textContent = s.name; d.hidden = true; $('hud').append(d); return d; });
+  const tags = P.stops.map(s => { const d = document.createElement('div'); d.className = 'tag'; labelStop(d, s); d.hidden = true; $('hud').append(d); return d; });
+  selector($('lang'), () => {
+    labelStop($('place'), P.stops[stop]);
+    P.stops.forEach((s, i) => { labelStop(stopButtons[i], s); labelStop(tags[i], s); });
+    if (said && !$('talk').hidden) say(said);
+  });
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 74 : 60; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   function bump() { for (const [x0, z0, x1, z1] of boxes) { if (Math.abs(x0 - pos.x) > 30 || Math.abs(z0 - pos.z) > 30) continue; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz, t = clamp(((pos.x - x0) * dx + (pos.z - z0) * dz) / L, 0, 1), ax = pos.x - x0 - dx * t, az = pos.z - z0 - dz * t, d = Math.hypot(ax, az), inside = (dx * az - dz * ax) > 0, R = inside ? 1.05 : .32; if (d < R && d > 1e-4) { pos.x += ax / d * (R - d); pos.z += az / d * (R - d); } } }
 

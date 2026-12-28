@@ -50,6 +50,7 @@ details{position:relative}summary{list-style:none}summary::-webkit-details-marke
     <details id="menu"><summary>More</summary><div id="panel"><div id="stops"></div>
       <button id="roofs" aria-pressed="false">Add the thatched roofs</button><button id="names" aria-pressed="false">Show place names</button><button id="sound" aria-pressed="true">Voice on</button>
       <label class="lang">Guide speaks <select id="lang"></select></label><a class="back" id="mapl" href="map.html">Map and plan of the model</a><a class="back" href="./">Choose another site</a><a class="back" href="../sources.html#model-plans">Sources</a>
+      <a class="back" id="pumapunku-study" href="https://www.nature.com/articles/s40494-018-0231-0#Fig12" hidden>Pumapunku gateway study</a>
       <small id="help"></small><small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="../sources.html#terrain-notice">Terrain data and licence notice</a>.</small></div></details></div>
   <div id="bottom"><div id="talk" hidden aria-live="polite"><p id="es" lang="es"></p><p id="en"></p></div><div id="tip" hidden></div><button id="next">Next stop</button></div>
   <div id="pad" hidden aria-hidden="true"><div id="knob"></div></div><div id="lift" hidden><button id="up" aria-label="Go up">Up</button><button id="down" aria-label="Go down">Down</button></div>
@@ -59,6 +60,7 @@ import { PLACES, MORE } from './places.js';
 const place = new URLSearchParams(location.search).get('place'), $ = id => document.getElementById(id);
 if (PLACES[place]) {
   document.title = PLACES[place].name; document.body.classList.add('in'); $('choose').hidden = true; $('load').hidden = false; $('mapl').href = 'map.html?place=' + place;
+  $('pumapunku-study').hidden = place !== 'pumapunku';
   import('./main.js').then(m => m.start(place)).catch(e => { console.error(e); $('load').innerHTML = 'This place needs 3D graphics (WebGL 2), and it couldn\'t start here. Try a recent Chrome, Edge or Safari.<p><a class="back" href="./">Choose another site</a></p>'; });
 } else for (const [k, p] of [...Object.entries(PLACES), ...MORE.map(m => ['', m])]) {
   const a = document.createElement('a'); a.href = p.url || '?place=' + k; a.className = p.url ? 'minor' : ''; a.style.backgroundImage = `url(${p.img})`;
