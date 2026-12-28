@@ -208,7 +208,21 @@ $('play').onclick = () => { if (playing) return stopPlay(); playing = true; $('p
 function draw() { drawing = !drawing; wipeTo = drawing ? 1300 : -2; $('draw').setAttribute('aria-pressed', drawing); $('draw').textContent = drawing ? 'Show realistic' : 'Show line drawing'; }
 $('draw').onclick = draw; $('mark').onclick = () => { guessU.value = guessU.value ? 0 : 1; $('mark').setAttribute('aria-pressed', !!guessU.value); };
 $('sound').onclick = () => { sound = !sound; $('sound').textContent = sound ? 'Voice on' : 'Voice off'; $('sound').setAttribute('aria-pressed', sound); if (!sound) hush(); talkUntil = Math.min(talkUntil, performance.now() + 2500); };
-$('info').onclick = () => { const c = $('card').classList.toggle('small'); $('info').textContent = c ? 'Read more' : 'Read less'; };
+const narrowCard = matchMedia('(max-width:820px)'), info = $('info');
+let narrowCardCollapsed = true;
+function updateCard() {
+  const collapsed = narrowCard.matches && narrowCardCollapsed;
+  $('card').classList.toggle('small', collapsed);
+  info.textContent = collapsed ? 'Read more' : 'Read less';
+  info.setAttribute('aria-expanded', String(!collapsed));
+}
+info.onclick = () => {
+  if (!narrowCard.matches) return;
+  narrowCardCollapsed = !narrowCardCollapsed;
+  updateCard();
+};
+narrowCard.addEventListener('change', updateCard);
+updateCard();
 $('go').onclick = () => { started = true; $('start').hidden = true; $('hud').hidden = false; pad.hidden = !touch; view(0); show(TIMES.length - 1); };
 
 function size() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 74 : 58; camera.updateProjectionMatrix(); } addEventListener('resize', size); size();
