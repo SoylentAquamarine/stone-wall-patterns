@@ -3,11 +3,11 @@
 export const PLACES = {
   'machu-picchu': {
     name: 'Machu Picchu', where: 'Peru', img: 'machu-picchu.jpg', sun: [.62, .60, -.42], green: true, wall: 1.7, bird: [250, 95, 300],
-    blurb: 'The whole ridge-top town, with its real terraces, houses and mountains.',
+    blurb: 'A model of the ridge with selected mapped terraces and buildings.',
     stops: [
       { name: 'The classic view', at: [14, 146], look: [-34, -110, 0], tag: 0,
-        en: "Hello! I'm Wayra, and this is Machu Picchu! The terraces and houses stand where the map puts the real ones. That sharp peak behind the town is Huayna Picchu.",
-        es: '¡Hola! Soy Wayra, ¡y esto es Machu Picchu! Las terrazas y las casas están donde el mapa pone las de verdad. Ese pico detrás del pueblo es Huayna Picchu.' },
+        en: "Hello! I'm Wayra. This model of Machu Picchu uses selected terrace and building outlines from a map. We estimated the ground between points on a height grid and made details such as doorways and roofs for the scene. That sharp peak behind the town is Huayna Picchu.",
+        es: '¡Hola! Soy Wayra. Este modelo de Machu Picchu usa algunos trazados de terrazas y edificios de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula y creamos detalles como las puertas y los techos. Ese pico detrás del pueblo es Huayna Picchu.' },
       { name: 'The terraces', at: [92, 24], look: [88, 62, 0],
         en: 'These steps held the mountain in place and grew food. Under the soil the builders laid gravel and stone chips, so heavy rain drains away and nothing slides.',
         es: 'Estos escalones sostenían la montaña y daban comida. Debajo de la tierra pusieron grava y piedra picada, para que la lluvia se escurra y nada se caiga.' },
@@ -32,11 +32,11 @@ export const PLACES = {
   },
   sacsayhuaman: {
     name: 'Sacsayhuamán', where: 'Peru', img: 'sacsayhuaman.jpg', sun: [.45, .62, -.5], green: false, wall: .8, bird: [-60, 60, -170],
-    blurb: 'The three giant zigzag walls, the hilltop towers and the great circle.',
+    blurb: 'A model of the hill with mapped lines of the giant zigzag walls.',
     stops: [
       { name: 'The great field', at: [-34, 2], look: [6, 58, 3], tag: 0,
-        en: "Hello! I'm Wayra, and this is Sacsayhuamán! Three giant zigzag walls, one above the other, running for hundreds of metres. The bends follow a map of the real ones.",
-        es: '¡Hola! Soy Wayra, ¡y esto es Sacsayhuamán! Tres muros gigantes en zigzag, uno encima del otro, a lo largo de cientos de metros. Las esquinas siguen un mapa de las de verdad.' },
+        en: "Hello! I'm Wayra. In this model of Sacsayhuamán, the three zigzag walls follow lines from a map. We estimated the ground between points on a height grid. The wall heights and shapes of the individual stones are model details.",
+        es: '¡Hola! Soy Wayra. En este modelo de Sacsayhuamán, los tres muros en zigzag siguen líneas de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula. Las alturas de los muros y las formas de cada piedra son detalles del modelo.' },
       { name: 'Under the zigzag', at: [-62, 24], look: [-58, 42, 2.5],
         en: 'Now stand right underneath. The biggest stones are down here, at the outer corners. Some are taller than two people, and may weigh over a hundred tons!',
         es: 'Ahora pónganse justo debajo. Las piedras más grandes están aquí, en las esquinas de afuera. ¡Algunas son más altas que dos personas y pueden pesar más de cien toneladas!' },
@@ -55,11 +55,11 @@ export const PLACES = {
   },
   pumapunku: {
     name: 'Pumapunku', where: 'Bolivia', img: 'pumapunku.jpg', sun: [.5, .62, -.45], green: false, bare: true, wall: .35, bird: [-60, 40, 110],
-    blurb: 'The place with the H-blocks: a stepped platform, giant slabs and stones cut like puzzle pieces.',
+    blurb: 'A model of the stepped platform, with illustrations of H-blocks and giant slabs.',
     stops: [
       { name: 'The H-blocks', at: [30.5, -15.6], look: [32.3, -9.6, .35],
-        en: "Hello! I'm Wayra, and these are the famous H-blocks of Pumapunku! They stand about a metre tall, and they look almost the same, as if somebody followed a pattern. How did they cut these corners so sharply?",
-        es: '¡Hola! Soy Wayra, ¡y estos son los famosos bloques en H de Pumapunku! Miden más o menos un metro de alto y son casi iguales, como si siguieran un molde. ¿Cómo cortaron estas esquinas tan bien?' },
+        en: "Hello! I'm Wayra. The platform walls follow selected map lines. We estimated the ground between points on a height grid and added steps along the walls. The H-blocks you see here repeat one shape we made for the model, and their positions are illustrative.",
+        es: '¡Hola! Soy Wayra. Los muros de la plataforma siguen algunas líneas de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula y añadimos escalones junto a los muros. Los bloques en H que ven aquí repiten una forma que creamos para el modelo, y sus posiciones son ilustrativas.' },
       { name: 'The giant slabs', at: [44, -20], look: [52, -12, .4],
         en: 'Careful, this one is a monster! The biggest slab is almost eight metres long and may weigh a hundred and thirty tonnes. The red sandstone came from a quarry about ten kilometres away.',
         es: '¡Cuidado, esta es enorme! La losa más grande mide casi ocho metros y puede pesar ciento treinta toneladas. La arenisca roja vino de una cantera a unos diez kilómetros.' },
@@ -72,5 +72,5 @@ export const PLACES = {
   }
 };
 export const MORE = [
-  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'A model of the stones, partly from a 1900 plan, with a slider through 5,000 years.' },
+  { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'A model of the stones based partly on a historic plan, with estimated positions and a slider through 5,000 years.' },
   { name: 'The wall gallery', where: 'Peru, Greece and Easter Island', img: '../img/walk.jpg', url: '../walk/', blurb: 'Real walls up close, made from photos, on an imagined path.' }];

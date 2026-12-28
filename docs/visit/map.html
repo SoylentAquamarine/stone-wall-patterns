@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maps and site plans</title>
-<meta name="description" content="Zoom from the whole continent down to single walls, and open a measured plan of each ancient site.">
+<title>Maps and plans of the models</title>
+<meta name="description" content="Find four ancient sites on a map and open plans of their 3D models. The three Andean plans include estimated ground profiles.">
 <link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="../style.css">
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -17,8 +17,8 @@
 <body>
 <header class="wrap">
   <p class="crumb"><a href="../">Stone Wall Patterns</a> / <a href="./">Visit the sites</a></p>
-  <h1>Maps and site plans</h1>
-  <p class="lead">See where each place sits in the world, then zoom in until you can see its walls. Below the map is a measured plan of the whole site.</p>
+  <h1>Maps and plans of the models</h1>
+  <p class="lead">Find each place on the map. Below it is a plan drawn from part of the 3D model. Click the plan to look closer.</p>
 </header>
 <section class="pale"><div class="wrap">
   <div class="bar" id="places" role="group" aria-label="Choose a site"></div>
@@ -29,11 +29,13 @@
 </div></section>
 <section><div class="wrap">
   <h2 id="ptitle"></h2>
-  <p>This is the layout, not a picture: every mapped wall, building and path, with ground heights, dimensions and slices through the land. Click it to look closer.</p>
-  <div class="bar"><a class="go" id="pdf">Download the plan as a PDF</a> <a class="go" id="visit">Visit in 3D</a></div>
+  <p id="plan-basis"></p>
+  <p><strong>Before downloading:</strong> The sheets’ claims of accuracy to a metre or a few metres are unsupported. Dimensions and totals describe the drawing and its data. Use the plans to explore the models.</p>
+  <p id="stonehenge-warning" hidden>The Stonehenge sheet’s tally of 50 uprights is unreliable. The stone types and positions need checking against the <a href="https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=12">numbered survey plan</a> before the sheet is regenerated.</p>
+  <div class="bar"><a class="go" id="pdf">Download the model plan as a PDF</a> <a class="go" id="visit">Visit in 3D</a></div>
   <div id="sheet"><img id="plan" alt=""></div>
   <p style="margin-top:1rem">The PDF is a large sheet (A2) and stays sharp when you print it or zoom in. It can also be printed smaller.</p>
-  <p><a href="../sources.html">See every source for the project</a></p>
+  <p><a href="../sources.html#model-plans">Sources for the models and plans</a></p>
 </div></section>
 <script src="leaflet/leaflet.js"></script>
 <script>
@@ -58,8 +60,12 @@ async function walls(k) { // our own drawing of the walls, on top of the map
   d.walls.forEach(w => L.polyline(ll(w.p), { color: w.k === 2 ? '#a3401b' : '#17324d', weight: w.k === 2 ? 4 : 2, interactive: false }).addTo(g)); d.houses.filter(h => h.r).forEach(h => L.polygon(ll(h.p), { color: '#17324d', weight: 1.5, fillColor: '#7d9bb3', fillOpacity: .5, interactive: false }).addTo(g)); map.on('zoomend', show); show();
 }
 function pick(k, first) {
-  now = k; const p = P[k]; for (const q in P) $('p-' + q).setAttribute('aria-pressed', q === k); $('name').textContent = p.name; $('where').textContent = p.text; $('ptitle').textContent = 'Site plan: ' + p.name;
-  $('plan').src = `plans/${k}.svg`; $('plan').alt = `Measured site plan of ${p.name}`; $('pdf').href = `plans/${k}.pdf`; $('visit').href = k === 'stonehenge' ? '../time/' : './?place=' + k; $('sheet').classList.remove('big');
+  now = k; const p = P[k], stonehenge = k === 'stonehenge'; for (const q in P) $('p-' + q).setAttribute('aria-pressed', q === k); $('name').textContent = p.name; $('where').textContent = p.text; $('ptitle').textContent = `Plan of the ${p.name} model`;
+  $('plan-basis').textContent = stonehenge
+    ? 'This sheet shows the Today view of the Stonehenge model. Some positions were read by eye from a historic plan. Others were estimated, and the ditch and Aubrey Holes are simplified.'
+    : 'This sheet shows selected OpenStreetMap walls, buildings and paths from the model. Ground contours and profiles use heights estimated between points on the Copernicus grid, with steps added along wall lines. Details made for the 3D scene, such as roof shapes and individual blocks, are separate from the mapped layout.';
+  $('stonehenge-warning').hidden = !stonehenge;
+  $('plan').src = `plans/${k}.svg`; $('plan').alt = `Plan of the ${p.name} model`; $('pdf').href = `plans/${k}.pdf`; $('visit').href = stonehenge ? '../time/' : './?place=' + k; $('sheet').classList.remove('big');
   history.replaceState(null, '', '?place=' + k); first ? map.setView(p.at, 8) : map.flyTo(p.at, Math.max(8, Math.min(map.getZoom(), 13)), { duration: 2 }); walls(k);
 }
 $('plan').onclick = e => { const s = $('sheet'), r = $('plan').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; if (s.classList.toggle('big')) { s.scrollLeft = fx * s.scrollWidth - s.clientWidth / 2; s.scrollTop = fy * s.scrollHeight - s.clientHeight / 2; } };

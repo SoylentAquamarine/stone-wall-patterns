@@ -11,8 +11,9 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
 | Imagined wall walk | [Walk past 12 walls from different sites](docs/walk/), with a guide who speaks English or Spanish and a line-drawing mode |
-| Present-day visits in 3D | [Visit Machu Picchu, Sacsayhuamán and Pumapunku](docs/visit/), on foot with the guide or flying as a condor |
+| Present-day visits in 3D | [Explore models of Machu Picchu, Sacsayhuamán and Pumapunku](docs/visit/), on foot with the guide or flying as a condor |
 | Stonehenge through time | [Explore Stonehenge in 3D at ten dates](docs/time/) |
+| Maps and plans of the models | [See all four plans](docs/visit/map.html). The three Andean plans include estimated ground profiles. |
 | Whole-site galleries | [See five sites in dated pictures](docs/sites.html) |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
@@ -33,7 +34,7 @@ First findings, all from small samples:
 - `data/overlaps.json`: stones that appear in more than one photo
 - `data/maps/`: map lines and land heights for the 3D sites, with their licences
 - `data/site-candidates.md`: places considered for a 3D visit
-- `docs/visit/`: the whole-site visits, maps and plans. `docs/time/`: Stonehenge through time
+- `docs/visit/`: the 3D visits, maps and plans of the models. `docs/time/`: Stonehenge through time
 - `reports/`: weekly reviews and the run log. `tools/jobs/`: the scheduled jobs
 - `photos/`: downloaded photos, credited in `photos/CREDITS.md`
 - `tools/`: the programs
@@ -65,6 +66,7 @@ The ignore list also includes the old `labels.npy` files. The nub comparison and
 - Stones were marked by eye by an AI model (Claude) from photos. Nobody has checked them at the sites.
 - Photos aren't corrected for camera angle, and most have no scale.
 - A photo's category on Commons doesn't prove what it shows.
+- The Andean models use selected OpenStreetMap lines. We estimate terrain between points on the Copernicus height grid, add steps along wall lines and make details such as doorways and individual stones for the scenes. The Stonehenge plan shows the model's Today view. The sheets' accuracy claims are unsupported, and the Stonehenge upright tally needs checking. See the [model and plan sources](tools/sources.html#model-plans) and [download notices](docs/visit/map.html).
 
 ## Photo licences
 
@@ -82,5 +84,5 @@ See [TODO.md](TODO.md) and the reasons in [PLAN.md](PLAN.md).
 - 2026-12-24 (America/New_York), Claude: added `PLAN.md` (a review of the whole project), the 3D Stonehenge time slider (`docs/time/`), the page of whole sites in dated pictures, and a weekly scheduled job (`tools/jobs/`). Fixed mistakes the review found: one Cusco wall was counted twice, two doubtful marks at Didyma were counted as clear nubs, and the 3D walk mirrored some walls.
 - 2026-12-24 (America/New_York), Claude: replaced the weekly job with two, a weekly review and a worker every three hours. Added a sources page and put the plan and to-do list on the website.
 - 2026-12-24 (America/New_York), Claude: merged the first scheduled work, showed places with only two pictures side by side with no slider, and limited time sliders to places with plenty of dated pictures.
-- 2026-12-24 (America/New_York), Claude: added whole-site 3D visits built from OpenStreetMap and Copernicus heights (`tools/site_model.py`, `docs/visit/`), a zoomable map and a measured plan of each site (`tools/site_plan.py`), with walking, bird and drone modes. The guide now speaks English by default. Added ChatGPT to the scheduled jobs, with reports and a run log.
+- 2026-12-24 (America/New_York), Claude: added 3D visits built from OpenStreetMap and Copernicus heights (`tools/site_model.py`, `docs/visit/`), a zoomable map and plans of the models (`tools/site_plan.py`), with walking, bird and drone modes. The guide now speaks English by default. Added ChatGPT to the scheduled jobs, with reports and a run log.
 - 2026-12-24 (America/New_York), Claude: merged the first ChatGPT work. Counted stones that appear in two photos once, stored the stone labels, removed the last mirrored wall, redid the Didyma textures, made walls solid in the visits, added a condor at Stonehenge, a site check (`tools/check_site.py`) and `data/maps/README.md`.
