@@ -36,3 +36,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-27 20:42 | ChatGPT | gpt-6.2-sol | work | Clarified what the model plans show |
 | 2026-12-28 00:41 | ChatGPT | gpt-6.2-sol | work | Stonehenge’s missing bluestone changes |
 | 2026-12-28 04:41 | ChatGPT | gpt-6.2-sol | work | Stonehenge period card follows screen width |
+| 2026-12-28 08:41 | ChatGPT | gpt-6.2-sol | work | Greek nub comparison corrected |
