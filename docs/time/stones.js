@@ -10,6 +10,8 @@ export const polar = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(d
 export const axis = [Math.sin(AX), -Math.cos(AX)];
 const mirror = ([x, z]) => { const p = [-axis[1], axis[0]], a = x * axis[0] + z * axis[1], b = x * p[0] + z * p[1]; return [axis[0] * a - p[0] * b, axis[1] * a - p[1] * b]; };
 
+const fixedBluestones = 'The model keeps the bluestones in the same positions and at the same angles from 1722 through Today.';
+
 // periods. label: how we know. seen = photographed or standing now, documented = excavated or recorded, guessed = filled in
 export const TIMES = [
   { y: -3000, big: 'About 3000 BC', head: 'A ditch, a bank and 56 pits', know: 'documented',
@@ -41,7 +43,7 @@ export const TIMES = [
     es: 'Las piedras azules cambian de lugar. ¡Hasta los antiguos movían los muebles!' },
   { y: 1722, big: '1722', head: 'A ruin that William Stukeley drew', know: 'documented',
     text: 'By the 1700s Stonehenge was a famous ruin. Many stones had fallen or vanished, and nobody recorded when. William Stukeley drew it in August 1722. The western trilithon was still standing.',
-    guess: 'The model uses the much later pre-storm plan to place fallen stones. Some may have lain differently in 1722. The standing stones’ angles and spacing are approximate.',
+    guess: `The model uses the much later pre-storm plan to place fallen stones. Some may have lain differently in 1722. The standing stones’ angles and spacing are approximate. ${fixedBluestones}`,
     sources: [
       { label: 'William Stukeley: August 1722 view from the north', url: 'https://www.gutenberg.org/files/61567/61567-h/61567-h.htm' },
       { label: '1911 Encyclopaedia Britannica: the western trilithon’s fall', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' }
@@ -50,7 +52,7 @@ export const TIMES = [
     es: 'Han pasado casi cuatro mil años. Muchas piedras se cayeron o desaparecieron, y nadie escribió cuándo.' },
   { y: 1797, big: '1797', head: 'A trilithon crashes down', know: 'documented',
     text: 'The western trilithon, two uprights and their lintel, fell in 1797. It lay on the ground for more than 160 years.',
-    guess: 'The model uses the much later pre-storm plan for the fallen stones. Their exact positions and angles just after the fall are uncertain.',
+    guess: `The model uses the much later pre-storm plan for the fallen stones. Their exact positions and angles just after the fall are uncertain. ${fixedBluestones}`,
     sources: [
       { label: '1911 Encyclopaedia Britannica: account of the 1797 fall', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' },
       { label: 'English Heritage: Conservation at Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/' }
@@ -59,7 +61,7 @@ export const TIMES = [
     es: '¡Cuidado! En mil setecientos noventa y siete se cayó una de las puertas gigantes.' },
   { y: 1900, big: '30 December 1900', head: 'The day before the storm', know: 'documented',
     text: 'The 1911 Encyclopaedia Britannica credits Flinders Petrie’s plan for its view of Stonehenge before the storm. A plan in a 1902 journal shows the stones as they stood on 30 December 1900. The tallest stone, number 56, leaned badly.',
-    guess: 'The model uses the plan for some positions. It spaces the outer circle evenly and uses the opposite side to place some stones. Exact tilts and shapes are approximate.',
+    guess: `The model uses the plan for some positions. It spaces the outer circle evenly and uses the opposite side to place some stones. Exact tilts and shapes are approximate. ${fixedBluestones}`,
     sources: [
       { label: '1911 Encyclopaedia Britannica: pre-storm account', url: 'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Stonehenge' },
       { label: '30 December 1900 plan in the 1902 architects’ journal, p. 123', url: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Journal_of_the_Royal_Institute_of_British_Architects_%28IA_journalofroyalin9190roya%29.pdf#page=151' }
@@ -68,7 +70,7 @@ export const TIMES = [
     es: 'Esta reconstrucción del treinta de diciembre de mil novecientos se basa en un plano dibujado por Flinders Petrie. ¡Miren lo inclinada que está la piedra más alta!' },
   { y: 1901, big: '1901', head: 'One falls, one is straightened', know: 'seen',
     text: 'On the last day of 1900 a gale brought down stone 22 and its lintel. In 1901 the great leaning stone, number 56, was set upright. Several circle stones were straightened in 1919 and 1920.',
-    guess: 'The model approximates where stone 22 and its lintel came to rest. The spacing and angles of other stones are simplified.',
+    guess: `The model approximates where stone 22 and its lintel came to rest. The spacing and angles of other stones are simplified. ${fixedBluestones}`,
     sources: [
       { label: 'Historic England: Restoring Stonehenge, 1881–1939', url: 'https://historicengland.org.uk/research/results/reports/7994/RestoringStonehenge1881-1939' },
       { label: 'Historic England Archive: 1901 photo after stone 56 was straightened', url: 'https://historicengland.org.uk/images-books/photos/item/CC86/00128' }
@@ -77,15 +79,16 @@ export const TIMES = [
     es: 'Una tormenta tiró la piedra veintidós. Entonces empezaron a reparar Stonehenge.' },
   { y: 1958, big: '1958', head: 'The fallen trilithon is lifted back', know: 'seen',
     text: 'Cranes raised the western trilithon that fell in 1797. Workers also put stone 22 and its lintel back in place.',
-    guess: 'Photos show the stones going back up. The model approximates their final positions and angles.',
+    guess: `The model estimates the positions and angles of the raised sarsens. Workers also lifted and straightened six fallen bluestones during the 1958–59 work. ${fixedBluestones}`,
     sources: [
-      { label: 'English Heritage: Restoration in the 1950s and 60s, with archive photos', url: 'https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/' }
+      { label: 'English Heritage: Restoration in the 1950s and 60s, with archive photos', url: 'https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/' },
+      { label: 'English Heritage: Conservation at Stonehenge, including the six bluestones', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/' }
     ],
     en: "They used cranes! In 1958 they lifted the great fallen doorway back up.",
     es: '¡Con grúas! En mil novecientos cincuenta y ocho levantaron otra vez la gran puerta caída.' },
   { y: 1963, big: 'March 1963', head: 'Another stone blows over', know: 'documented',
     text: 'Stone 23 of the outer circle fell in high winds. It was put back in 1964, and other stones were set in concrete.',
-    guess: 'The records confirm the fall. The model guesses where stone 23 came to rest and which way it lay.',
+    guess: `The records confirm the fall. The model guesses where stone 23 came to rest and which way it lay. ${fixedBluestones}`,
     sources: [
       { label: 'UK Parliament: report of stone 23’s fall', url: 'https://hansard.parliament.uk/Commons/1963-05-07/debates/6cdfcba7-86f3-4e94-a66c-3f8eb0c317de/Stonehenge' },
       { label: 'English Heritage: Restoration in the 1950s and 60s', url: 'https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/excavation-restoration-stonehenge-1950s-60s/' }
@@ -93,10 +96,11 @@ export const TIMES = [
     en: "The wind again! Stone twenty-three has fallen.",
     es: '¡Otra vez el viento! Se cayó la piedra veintitrés.' },
   { y: 2026, big: 'Today', head: 'What you can visit', know: 'seen',
-    text: 'Seventeen stones of the outer circle stand, with six lintels still across the top. The ditch and bank are shallow features in the grass.',
-    guess: 'The model simplifies the earthworks and the positions, tilts and shapes of the stones.',
+    text: 'Seventeen sarsens of the outer circle stand, with six lintels still across the top. The ditch and bank are shallow features in the grass.',
+    guess: `The model simplifies the earthworks and the positions, shapes and angles of the stones. ${fixedBluestones} The numbers of standing and fallen bluestones shown here are approximate. The laser scan report also records stumps and displaced pieces.`,
     sources: [
       { label: 'Historic England: Laser scan analysis, outer circle', url: 'https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScan_ArchaeologicalAnalysis#page=31' },
+      { label: 'Historic England: Laser scan analysis, bluestone horseshoe and circle (PDF pages 34–35)', url: 'https://historicengland.org.uk/research/results/reports/6075/StonehengeLaserScanArchaeologicalAnalysis#page=34' },
       { label: 'English Heritage: The stones of Stonehenge', url: 'https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/' }
     ],
     en: "And this is how it stands today. Seventeen stones of the circle are still up. Thanks for travelling through time with me!",
