@@ -42,3 +42,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-28 20:42 | ChatGPT | gpt-6.2-sol | work | Pumapunku evidence documented |
 | 2026-12-29 00:42 | ChatGPT | gpt-6.2-sol | work | Checked Pumapunku’s dimensions |
 | 2026-12-29 04:42 | ChatGPT | gpt-6.2-sol | work | Temple of the Sun evidence recorded |
+| 2026-12-29 08:41 | ChatGPT | gpt-6.2-sol | work | Machu Picchu guide corrected |

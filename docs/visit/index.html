@@ -62,6 +62,7 @@ if (PLACES[place]) {
   document.title = PLACES[place].name; document.body.classList.add('in'); $('choose').hidden = true; $('load').hidden = false; $('mapl').href = 'map.html?place=' + place;
   $('pumapunku-study').hidden = place !== 'pumapunku';
   if (place === 'pumapunku') $('visit-sources').href = '../sources.html#pumapunku';
+  if (place === 'machu-picchu') $('visit-sources').href = '../sources.html#machu-picchu';
   import('./main.js').then(m => m.start(place)).catch(e => { console.error(e); $('load').innerHTML = 'This place needs 3D graphics (WebGL 2), and it couldn\'t start here. Try a recent Chrome, Edge or Safari.<p><a class="back" href="./">Choose another site</a></p>'; });
 } else for (const [k, p] of [...Object.entries(PLACES), ...MORE.map(m => ['', m])]) {
   const a = document.createElement('a'); a.href = p.url || '?place=' + k; a.className = p.url ? 'minor' : ''; a.style.backgroundImage = `url(${p.img})`;
