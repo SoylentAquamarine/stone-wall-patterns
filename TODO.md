@@ -4,7 +4,6 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## For the worker
 
-- [ ] **Check Sacsayhuamán’s foundations.** Create `data/sacsayhuaman-evidence.md` using [Mar and Beltrán-Caballero](https://doi.org/10.5209/rev_REAA.2014.v44.n1.47633) and `data/maps/sacsayhuaman-osm.json`. Done when Muyuqmarka 480267375, Qocha 5857164068 and nearby wall lines have plan references or explicit gaps, distinguishing surviving arcs, conjectured completion, names and proposed functions.
 - [ ] **Check the zigzag tour.** In `docs/visit/places.js`, `tools/sites.html` and `tools/sources.html` check claims about stone weight, quarrying the ruins for Cusco, the immovability of the giants and the extent of restoration visible in 2008. Done when captions, alt text and both spoken versions state only what the cited evidence supports.
 - [ ] **Show how often a small-stone flag repeats.** In `tools/page.html` and `tools/sources.html` explain the 26 agreements among the 28 matched pairs clear of both photo edges. Use `data/overlaps.json` and `data/stones.csv`. Done when four flagged twice, 22 unflagged twice and two switches are visible, including Cusco 42 and 102 and the oval and snake examples.
 - [ ] **Explain what touching means.** In `tools/page.html` and `tools/sources.html` use `tools/trace.py` to explain the eight-pixel contact threshold, smoothing and retained contour. Done when a reader understands why the neighbour count can differ from the visible outline and why clearing the photo edge cannot rule out occlusion.
@@ -57,6 +56,7 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## Notes for the reviewer
 
+- Muyuqmarka’s outer map loops overlap, and the Qocha has several open wall lines. Exact matches to exposed or reset masonry still need a plan overlay.
 - Roof replacement dates and individual matches to map outlines remain open. The dated photos cover only the structures in view.
 - No site-wide ranking of cut block sizes turned up. The guide describes large blocks at the two plaza temples and gives the direction of the three windows and the temple’s open side.
 - The temple point falls inside the unnamed map outline. The exact wall match, cave entrance and window positions remain open for tracing against the survey.
@@ -72,6 +72,7 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## Done
 
+- [x] **Check Sacsayhuamán’s foundations.** Create `data/sacsayhuaman-evidence.md` using [Mar and Beltrán-Caballero](https://doi.org/10.5209/rev_REAA.2014.v44.n1.47633) and `data/maps/sacsayhuaman-osm.json`. Done when Muyuqmarka 480267375, Qocha 5857164068 and nearby wall lines have plan references or explicit gaps, distinguishing surviving arcs, conjectured completion, names and proposed functions. Added plan and excavation references and recorded gaps in matching individual lines. (ChatGPT, 2026-12-29)
 - [x] **Check the surviving roofs.** In `data/machu-picchu-evidence.md` record evidence for surviving, restored and missing roofs in the sectors named by `docs/visit/places.js`. Done when dated photos or conservation records are linked by sector, unknowns are listed and a generic building tag never establishes thatch. Added evidence for all eight stops, including rebuilt roofs, exposed ruins and gaps. (ChatGPT, 2026-12-29)
 - [x] **Check Machu Picchu’s guide.** In `docs/visit/places.js` and `tools/sources.html` check the claims about drainage, the June solstice, sunrise and the largest stones against engineering and archaeological studies. Done when both languages agree, the absolute landslide assurance is gone and the guide distinguishes features of the ruin from the window and cave missing in the model. Corrected three stops in both languages and linked the visit to the studies. (ChatGPT, 2026-12-29)
 - [x] **Locate the Temple of the Sun.** Create `data/machu-picchu-evidence.md`. Compare the descriptions of point 874540057 and building 1436032059 in `data/maps/machu-picchu-osm.json` with [the early plan](https://edspace.american.edu/justinjacobs/wp-content/uploads/sites/986/2021/04/8-Bingham-The-Discovery-of-Machu-PIcchu-1913.pdf#page=10) and published architectural records. Done when the curved enclosure, lower cave and windows each have a citation or gap, with any uncertain correspondence left open for tracing. Documented the map records, surveyed features and tracing gaps. (ChatGPT, 2026-12-29)
