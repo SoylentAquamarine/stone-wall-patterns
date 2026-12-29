@@ -58,17 +58,17 @@ export const PLACES = {
     blurb: 'A model of the stepped platform, with illustrations of H-blocks and giant slabs.',
     stops: [
       { name: 'H-block models', nameEs: 'Modelos de bloques en H', at: [30.5, -15.6], look: [32.3, -9.6, .35],
-        en: "Hello! I'm Wayra. The blocks in the row and those lying nearby all repeat the same H shape. We made that shape for this model and chose where to place the copies.",
-        es: '¡Hola! Soy Wayra. Los bloques de la fila y los que están tumbados cerca repiten la misma forma de H. Creamos esa forma para el modelo y elegimos dónde colocar las copias.' },
+        en: "Hello! I'm Wayra. The blocks here are copies of one shape we made for the model, about a metre tall. Archaeologist Alexei Vranich reports H-block dimensions of roughly a metre across the broad face, without identifying an individual block.",
+        es: '¡Hola! Soy Wayra. Los bloques que ven aquí son copias de una forma que creamos para el modelo, de alrededor de un metro de alto. El arqueólogo Alexei Vranich indica que la cara ancha de los bloques en H mide cerca de un metro, sin identificar una pieza concreta.' },
       { name: 'Slabs and loose stones', nameEs: 'Losas y piedras sueltas', at: [44, -20], look: [52, -12, .4],
-        en: 'The large red slabs here are simplified shapes. We scattered the smaller stones around them to suggest rubble. Their shapes and positions were generated for this scene.',
-        es: 'Las grandes losas rojas que se ven aquí tienen formas simplificadas. Esparcimos las piedras más pequeñas alrededor para representar los escombros. Sus formas y posiciones se generaron para esta escena.' },
+        en: 'The red slabs and loose stones here are illustrations. At the site, a survey describes the largest sandstone slab on the east side as about eight metres long. The surveyors calculated a weight of about eighty-three metric tons from its size. The Kausani valley is a likely source of the sandstone. The exact distance the slabs travelled is unknown.',
+        es: 'Las losas rojas y las piedras sueltas que ven aquí son ilustraciones. En el sitio, un estudio describe la mayor losa de arenisca del lado este, de unos ocho metros de largo. A partir de su tamaño, los investigadores calcularon un peso de unas ochenta y tres toneladas. Es probable que la arenisca viniera del valle de Kausani. Se desconoce la distancia exacta que recorrieron las losas.' },
       { name: 'Assembled gateway', nameEs: 'Portal armado', at: [22, -7], look: [15, -6, 1.3],
         en: 'This model shows an assembled gateway as a simple illustration of a complete doorway. In a separate study, archaeologist Alexei Vranich used surviving fragments to show how a gateway might have looked.',
         es: 'En este modelo, el portal armado es una ilustración sencilla de una entrada completa. En un estudio aparte, el arqueólogo Alexei Vranich usó fragmentos conservados para mostrar cómo pudo verse un portal.' },
       { name: 'Steps of the model', nameEs: 'Escalones del modelo', at: [-104, 88], look: [-70, 55, 1],
-        en: 'From here you can see how the model shows the platform. Its walls follow selected map lines. We estimated the ground heights between points on a grid and added steps along the walls.',
-        es: 'Desde aquí se ve cómo el modelo representa la plataforma. Sus muros siguen algunas líneas de un mapa. Estimamos la altura del terreno entre puntos de una cuadrícula y añadimos escalones junto a los muros.' }]
+        en: 'The walls follow selected map lines. We estimated the ground heights and added steps. At the site, charcoal from early platform fill has a radiocarbon date range of AD 437 to 618. That gives a clue to when building began. When the slabs were put in place is still uncertain.',
+        es: 'Los muros siguen algunas líneas de un mapa. Estimamos la altura del terreno y añadimos escalones. En el sitio, una muestra de carbón del relleno temprano de la plataforma se fechó por radiocarbono entre 437 y 618 d. C. Esto da una pista sobre cuándo empezó la construcción. Sigue sin saberse cuándo se colocaron las losas.' }]
   }
 };
 export const MORE = [
