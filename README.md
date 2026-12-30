@@ -10,12 +10,16 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 |---|---|
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
-| Imagined wall walk | [Walk past 12 walls from different sites](docs/walk/), with a guide who speaks English or Spanish and a line-drawing mode |
+| Imagined wall walk | [Explore 12 different photo panels](docs/walk/), with a guide who speaks English or Spanish and a line-drawing mode |
 | Present-day visits in 3D | [Explore models of Machu Picchu, Sacsayhuamán and Pumapunku](docs/visit/), on foot with the guide or flying as a condor |
 | Stonehenge through time | [Explore Stonehenge in 3D at ten dates](docs/time/) |
 | Maps and plans of the models | [See all four plans](docs/visit/map.html). The three Andean plans include estimated ground profiles. |
 | Whole-site galleries | [See five sites in dated pictures](docs/sites.html) |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
+
+The explorer offers 13 of the 14 traced views. It skips the Delphi theatre retaining wall, which is used in the nub comparison. The walk also skips the short Inca Roca view in Cusco, leaving 12 different photo panels. [Trace summary](data/summary.json), [page builder](tools/build_site.py) and [walk panel list](docs/walk/tex/walls.json).
+
+The shape table starts with the 13 explorer views. It leaves out the short Inca Roca view because it shows part of the long one. Each row needs at least six whole outlines, meaning outlines that clear the photo edges. The Sacsayhuamán paw view has three and the Vinapu close-up has one, leaving ten rows. [Table rule](tools/build_site.py) and [trace counts](data/summary.json).
 
 First findings, all from small samples:
 
