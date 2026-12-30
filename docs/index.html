@@ -44,14 +44,16 @@
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
-  <p>The <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a> flags only stones fully in the photo. The stone’s area must be at most 0.60 times the median (the middle area of the whole stones in that photo). It must touch at least three neighbours, each with more than 1.5 times its area.</p>
+  <p>The small-stone flag requires the outline to clear the photo edges. The stone’s area must be at most 0.60 times the median (the middle area of stones whose outlines clear the edges). It must have at least three recorded neighbours, each with more than 1.5 times its area. See the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/tools/trace.py">tracing rule</a>.</p>
+  <p>Two stone regions count as neighbours if they share at least eight pixel edges in the resized photo. The program counts those edges before it smooths each region, keeps its largest outer outline and simplifies the line for display. A narrow spur can count toward a contact and then disappear from the drawing. See <a href="sources.html#stone-contact">how contacts and outlines are measured</a>.</p>
+  <p>The photo-edge check uses the retained outline. Something in front of the wall can hide part of a stone even when its outline clears every edge of the photo. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4504335/">how objects hide parts of one another in photos</a>.</p>
   <div class="pick"><button id="mode" aria-pressed="false">Show line drawing</button></div>
   <p class="read" id="read" aria-live="polite" tabindex="-1">Tap a stone to see its measurements.</p>
 </div></section>
 
 <section id="shapes"><div class="wrap">
   <h2>Square or irregular?</h2>
-  <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. Only stones that are completely inside the photo are counted.</p>
+  <p>A stone counts as square-cut here if it has five sides or fewer and nearly fills a rectangle drawn around it. Everything else is irregular. The table uses outlines that clear the photo edges. See <a href="sources.html#stone-contact">how the photo-edge check works</a>.</p>
   <div class="scroll"><table><tr><th>Wall</th><th class="n">Whole stones</th><th class="n">Square-cut</th><th class="n">Share</th><th class="n">Typical sides</th><th class="n">Typical neighbours</th></tr><tr><td>Sacsayhuamán, big oval stone</td><td class="n">11</td><td class="n">6</td><td class="n">55%</td><td class="n">5</td><td class="n">6</td></tr><tr><td>Sacsayhuamán, rough faces</td><td class="n">6</td><td class="n">3</td><td class="n">50%</td><td class="n">4.5</td><td class="n">5</td></tr><tr><td>Sacsayhuamán, the snake</td><td class="n">20</td><td class="n">11</td><td class="n">55%</td><td class="n">4.5</td><td class="n">4.5</td></tr><tr><td>Sacsayhuamán, the duck</td><td class="n">19</td><td class="n">6</td><td class="n">32%</td><td class="n">5</td><td class="n">6</td></tr><tr><td>Cusco, Coricancha</td><td class="n">8</td><td class="n">5</td><td class="n">62%</td><td class="n">4.5</td><td class="n">5.5</td></tr><tr><td>Cusco, Inca Roca (long)</td><td class="n">81</td><td class="n">36</td><td class="n">44%</td><td class="n">5</td><td class="n">5</td></tr><tr><td>Ollantaytambo, big wall</td><td class="n">10</td><td class="n">5</td><td class="n">50%</td><td class="n">5</td><td class="n">3.5</td></tr><tr><td>Ollantaytambo, gateway</td><td class="n">15</td><td class="n">13</td><td class="n">87%</td><td class="n">4</td><td class="n">3</td></tr><tr><td>Greece, Delphi</td><td class="n">12</td><td class="n">1</td><td class="n">8%</td><td class="n">6</td><td class="n">6</td></tr><tr><td>Didyma, Greek temple</td><td class="n">6</td><td class="n">6</td><td class="n">100%</td><td class="n">4</td><td class="n">4.5</td></tr></table></div>
   <p>In these photos the Greek wall at Delphi is the least square of the larger samples. Many blocks at Sacsayhuamán are close to rectangles, with a corner cut away where a neighbour needed room. The <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha photo</a> shows neat rows, but it was taken at a sharp angle. That can change how square the outlines look and make stones at the far left look smaller than they are relative to other blocks. Treat Coricancha’s place in the table as tentative. The count of sides also depends on whether the stones were outlined by hand or by software. See <a href="https://historicengland.org.uk/images-books/publications/geospatial-survey-specifications-cultural-heritage/heag317-geospatial-survey-specifications-cultural-heritage/#page=32">Historic England’s guide to measuring from photos</a>.</p>
   <h3>How steady are these measurements?</h3>
@@ -150,7 +152,7 @@
   <ol>
     <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
     <li><p>Claude, an AI model, picks photos with visible joints and marks each stone. The camera angle varies, and some views, such as <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha</a>, are far from straight on. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
-    <li><p>Another program measures each outline: sides, neighbours, size and how box-like it is.</p></li>
+    <li><p>The program counts neighbours before smoothing the traces. It uses the retained outline to measure sides, size and how box-like the stone looks. See the <a href="sources.html#stone-contact">measurement method</a>.</p></li>
   </ol>
   <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
   <h3>What to be careful about</h3>
@@ -185,8 +187,8 @@ const pick = document.getElementById('pick'), stage = document.getElementById('s
 const say = (s, wall) => {
   const size = s.k ? 'small stone among bigger ones' :
     s.r < .5 ? 'small for this wall' : s.r > 2 ? 'large for this wall' : 'about average for this wall';
-  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, touching ${s.n} other stones, ${size} (${s.r} times the median area).` +
-    (s.c ? ' It runs off the edge of the photo, so these figures are partial.' : '') +
+  return `Stone ${s.i}: ${s.q ? 'roughly square-cut' : 'irregular'}, ${s.s} main sides, ${s.n} recorded ${s.n === 1 ? 'neighbour' : 'neighbours'}, ${size} (${s.r} times the median area).` +
+    (s.c ? ' Its outline is at or near the photo edge, so these figures may be partial.' : '') +
     (wall === 'cusco-04-coricancha' && s.i === 8
       ? ' This stone is at the far left, where the wall recedes. The camera angle can make it look smaller than it really is relative to the other stones.'
       : '');

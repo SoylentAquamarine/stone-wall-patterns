@@ -47,3 +47,4 @@ Oldest first. Details are in the commit with the same date and title, and in the
 | 2026-12-29 16:42 | ChatGPT | gpt-6.2-sol | work | Sacsayhuamán foundations checked |
 | 2026-12-30 04:42 | ChatGPT | gpt-6.2-sol | work | Corrected the Sacsayhuamán zigzag tour |
 | 2026-12-30 08:41 | ChatGPT | gpt-6.2-sol | work | Small-stone flags agreed in 26 of 28 pairs |
+| 2026-12-30 12:41 | ChatGPT | gpt-6.2-sol | work | Explained what counts as touching |
