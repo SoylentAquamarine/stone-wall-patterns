@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maps and site plans</title>
-<meta name="description" content="Zoom from the whole continent down to single walls, and open a measured plan of each ancient site.">
+<title>World map and site plans</title>
+<meta name="description" content="Every site on one world map. Zoom from the whole world down to single walls, and open a measured plan of each 3D site.">
 <link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="../style.css">
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -12,58 +12,67 @@
 #map .pin{background:#a3401b;color:#fff;padding:.15rem .5rem;font:700 .95rem "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap;width:auto!important;height:auto!important;transform-origin:0 0;border:0}
 #sheet{display:block;background:#f4f7f9;overflow:auto;max-height:92vh}#sheet img{width:100%;display:block;cursor:zoom-in}#sheet.big img{width:260%;max-width:none;cursor:zoom-out}
 #where{max-width:62ch}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin:0 .35em 0 0;vertical-align:-.05em}.d3{background:#a3401b}.dw{background:#17324d}.dp{background:#6c7f8c}.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;align-items:center;margin:0 0 .6rem}.legend span{white-space:nowrap}.legend .dot{margin-left:0}
+#map .pin.d3{background:#a3401b}#map .pin.dw{background:#17324d}#map .pin.dp{background:#55656f}#map.far .pin{font-size:0;padding:0;width:13px!important;height:13px!important;border-radius:50%;border:2px solid #fff;margin:-6px 0 0 -6px}
+.bar button[aria-pressed=true] .dot{outline:2px solid #fff}
 </style>
 </head>
 <body>
 <header class="wrap">
   <p class="crumb"><a href="../">Stone Wall Patterns</a> / <a href="./">Visit the sites</a></p>
-  <h1>Maps and site plans</h1>
-  <p class="lead">See where each place sits in the world, then zoom in until you can see its walls. Below the map is a measured plan of the whole site.</p>
+  <h1>World map</h1>
+  <p class="lead">Every place in the project, on one map of the world. Pick a place to fly there, then zoom in until you can see its walls. Places you can walk through in 3D also have a measured plan below.</p>
 </header>
 <section class="pale"><div class="wrap">
-  <div class="bar" id="places" role="group" aria-label="Choose a site"></div>
-  <h2 id="name"></h2><p id="where"></p>
-  <div class="bar" id="zooms" role="group" aria-label="How close"></div>
-  <div id="map" aria-label="Zoomable map"></div>
+  <p class="legend"><span><span class="dot d3"></span>Walk through it in 3D</span><span><span class="dot dw"></span>Walls traced and measured</span><span><span class="dot dp"></span>Photos catalogued</span></p>
+  <div id="map" aria-label="Zoomable map of the world"></div>
+  <div class="bar" id="zooms" role="group" aria-label="How close" hidden></div>
+  <h2 id="name">The whole world</h2><p id="where"></p>
+  <div class="bar" id="links"></div>
+  <div class="bar" id="places" role="group" aria-label="Choose a place"><button id="p-world" aria-pressed="true">The whole world</button></div>
 </div></section>
-<section><div class="wrap">
+<section id="plansec" hidden><div class="wrap">
   <h2 id="ptitle"></h2>
   <p>This is the layout, not a picture: every mapped wall, building and path, with ground heights, dimensions and slices through the land. Click it to look closer.</p>
   <div class="bar"><a class="go" id="pdf">Download the plan as a PDF</a> <a class="go" id="visit">Visit in 3D</a></div>
   <div id="sheet"><img id="plan" alt=""></div>
   <p style="margin-top:1rem">The PDF is a large sheet (A2) and stays sharp when you print it or zoom in. It can also be printed smaller.</p>
-  <p><a href="../sources.html">See every source for the project</a></p>
 </div></section>
+<section><div class="wrap"><p><a href="../sources.html">See every source for the project</a></p></div></section>
 <script src="leaflet/leaflet.js"></script>
-<script>
-const P = {
-  'machu-picchu': { name: 'Machu Picchu', at: [-13.16375, -72.5448], text: 'On a narrow ridge about 2,430 metres up, in a loop of the Urubamba River. Cusco, the Inca capital, is about 75 kilometres to the south-east.' },
-  sacsayhuaman: { name: 'Sacsayhuamán', at: [-13.5079, -71.982], text: 'On the hill right above Cusco, in Peru, about 3,600 metres up. The old Inca city lies just below it, to the south.' },
-  pumapunku: { name: 'Pumapunku', at: [-16.5617, -68.68], text: 'Part of ancient Tiwanaku in Bolivia, on the high plain about 15 kilometres from Lake Titicaca and 3,850 metres up.' },
-  tiwanaku: { name: 'Tiwanaku', at: [-16.555736, -68.673797], text: 'The centre of the ancient city, on the high plain of Bolivia about 3,800 metres up, with Pumapunku a short walk to the south-west.' },
-  stonehenge: { name: 'Stonehenge', at: [51.17888, -1.82618], text: 'On the open chalk of Salisbury Plain in southern England, about 13 kilometres north of Salisbury.' }
-}, Z = [['Continent', 4], ['Region', 8], ['Valley', 13], ['The site', 17]], $ = id => document.getElementById(id);
-const map = L.map('map', { scrollWheelZoom: false, zoomSnap: .5 });
+<script type="module">
+import { WORLD } from './world.js';
+import { PLACES } from './places.js';
+const $ = id => document.getElementById(id), Z = [['Continent', 4], ['Region', 8], ['Valley', 13], ['The site', 17]], P = Object.fromEntries(WORLD.map(w => [w.key, w]));
+const kind = p => PLACES[p.key] || p.key === 'stonehenge' ? 'd3' : p.kind === 'walk' ? 'dw' : 'dp', START = 'In all, ' + WORLD.length + ' places. Most are in the Andes and around the Mediterranean. Pick one from the list or click a dot.';
+const map = L.map('map', { scrollWheelZoom: false, zoomSnap: .5, minZoom: 1.5, worldCopyJump: true, maxBounds: [[-85, -540], [85, 540]] });
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 20, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
 L.control.scale({ imperial: true }).addTo(map); map.on('click', () => map.scrollWheelZoom.enable());
-let now, near = 0; const drawn = {};
-for (const [k, p] of Object.entries(P)) {
-  L.marker(p.at, { icon: L.divIcon({ className: 'pin', html: p.name, iconAnchor: [0, 0] }), keyboard: false }).addTo(map).on('click', () => pick(k));
-  const b = document.createElement('button'); b.textContent = p.name; b.id = 'p-' + k; b.onclick = () => pick(k); $('places').append(b);
+let now = null; const drawn = {}, world = () => map.fitBounds([[-42, -125], [58, 125]], { animate: false });
+for (const p of WORLD) {
+  L.marker(p.at, { icon: L.divIcon({ className: 'pin ' + kind(p), html: p.name, iconAnchor: [0, 0] }), keyboard: false, title: p.name }).addTo(map).on('click', () => pick(p.key));
+  const b = document.createElement('button'); b.innerHTML = `<span class="dot ${kind(p)}"></span>`; b.append(p.name); b.id = 'p-' + p.key; b.onclick = () => pick(p.key); $('places').append(b);
 }
-Z.forEach(([t, z]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => map.flyTo(P[now].at, z, { duration: 1.6 }); $('zooms').append(b); });
-map.on('zoomend', () => { const z = map.getZoom(); [...$('zooms').children].forEach((b, i) => b.setAttribute('aria-pressed', z === Z[i][1])); $('map').classList.toggle('close', z >= 16); });
+$('p-world').onclick = () => pick(null);
+Z.forEach(([t, z]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => now && map.flyTo(P[now].at, z, { duration: 1.6 }); $('zooms').append(b); });
+map.on('zoomend', () => { const z = map.getZoom(); [...$('zooms').children].forEach((b, i) => b.setAttribute('aria-pressed', z === Z[i][1])); $('map').classList.toggle('close', z >= 16); $('map').classList.toggle('far', z < 5); });
 async function walls(k) { // our own drawing of the walls, on top of the map
-  if (drawn[k] || k === 'stonehenge') return; drawn[k] = 1; const d = await (await fetch('data/' + k + '.json')).json(), kx = 111320 * Math.cos(d.lat * Math.PI / 180), ll = p => p.map(([x, z]) => [d.lat - z / 110650, d.lon + x / kx]), g = L.layerGroup(), show = () => map.getZoom() >= 15 ? g.addTo(map) : g.remove();
-  d.walls.forEach(w => L.polyline(ll(w.p), { color: w.k === 2 ? '#a3401b' : '#17324d', weight: w.k === 2 ? 4 : 2, interactive: false }).addTo(g)); d.houses.filter(h => h.r).forEach(h => L.polygon(ll(h.p), { color: '#17324d', weight: 1.5, fillColor: '#7d9bb3', fillOpacity: .5, interactive: false }).addTo(g)); map.on('zoomend', show); show();
+  if (drawn[k] || !PLACES[k]) return; drawn[k] = 1; const d = await (await fetch('data/' + k + '.json')).json(), kx = 111320 * Math.cos(d.lat * Math.PI / 180), ll = p => p.map(([x, z]) => [d.lat - z / 110650, d.lon + x / kx]), g = L.layerGroup(), show = () => map.getZoom() >= 15 ? g.addTo(map) : g.remove();
+  d.walls.forEach(w => L.polyline(ll(w.p), { color: w.k === 2 ? '#a3401b' : '#17324d', weight: w.k === 2 ? 4 : 2, dashArray: w.g ? '4 5' : null, interactive: false }).addTo(g)); d.houses.filter(h => h.r).forEach(h => L.polygon(ll(h.p), { color: '#17324d', weight: 1.5, fillColor: '#7d9bb3', fillOpacity: .5, interactive: false }).addTo(g)); map.on('zoomend', show); show();
 }
 function pick(k, first) {
-  now = k; const p = P[k]; for (const q in P) $('p-' + q).setAttribute('aria-pressed', q === k); $('name').textContent = p.name; $('where').textContent = p.text; $('ptitle').textContent = 'Site plan: ' + p.name;
-  $('plan').src = `plans/${k}.svg`; $('plan').alt = `Measured site plan of ${p.name}`; $('pdf').href = `plans/${k}.pdf`; $('visit').href = k === 'stonehenge' ? '../time/' : './?place=' + k; $('sheet').classList.remove('big');
-  history.replaceState(null, '', '?place=' + k); first ? map.setView(p.at, 8) : map.flyTo(p.at, Math.max(8, Math.min(map.getZoom(), 13)), { duration: 2 }); walls(k);
+  now = k; const p = P[k]; for (const b of $('places').children) b.setAttribute('aria-pressed', b.id === 'p-' + (k || 'world'));
+  $('name').textContent = p ? p.name + ', ' + p.where : 'The whole world'; $('where').textContent = p ? p.text : START; $('zooms').hidden = !p; $('links').replaceChildren();
+  const link = (t, h) => { const a = document.createElement('a'); a.className = 'go'; a.textContent = t; a.href = h; $('links').append(a); };
+  const has3d = p && (PLACES[k] || k === 'stonehenge'); $('plansec').hidden = !has3d;
+  if (has3d) { link('Visit in 3D', k === 'stonehenge' ? '../time/' : './?place=' + k); $('ptitle').textContent = 'Site plan: ' + p.name; $('plan').src = `plans/${k}.svg`; $('plan').alt = `Measured site plan of ${p.name}`; $('pdf').href = `plans/${k}.pdf`; $('visit').href = k === 'stonehenge' ? '../time/' : './?place=' + k; $('sheet').classList.remove('big'); }
+  if (p && p.kind === 'walk') { link('See the traced walls', '../#walls'); link('Walk past them in the wall gallery', '../walk/'); }
+  if (p && p.kind === 'photos' && !has3d) link('How the photos were collected', '../sources.html');
+  history.replaceState(null, '', p ? '?place=' + k : location.pathname);
+  if (!p) return world(); first ? map.setView(p.at, 8) : map.flyTo(p.at, Math.max(8, Math.min(map.getZoom(), 13)), { duration: 2 }); walls(k);
 }
 $('plan').onclick = e => { const s = $('sheet'), r = $('plan').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height; if (s.classList.toggle('big')) { s.scrollLeft = fx * s.scrollWidth - s.clientWidth / 2; s.scrollTop = fy * s.scrollHeight - s.clientHeight / 2; } };
-const want = new URLSearchParams(location.search).get('place'); pick(P[want] ? want : 'machu-picchu', true);
+const want = new URLSearchParams(location.search).get('place'); pick(P[want] ? want : null, true);
 </script>
 </body>
 </html>
