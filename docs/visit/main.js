@@ -40,7 +40,7 @@ export async function start(key) {
     const s = diff > 0 ? -1 : 1, held = Math.abs(diff / len) > .45; // s points to the low side
     if (held) for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), nx = -dz / L * s, nz = dx / L * s;
       for (let z = Math.floor(Math.min(a[1], b[1]) - 1.2); z <= Math.max(a[1], b[1]) + 1.2; z++) for (let x = Math.floor(Math.min(a[0], b[0]) - 1.2); x <= Math.max(a[0], b[0]) + 1.2; x++) { const t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / L / L, 0, 1), px = a[0] + dx * t, pz = a[1] + dz * t; if (Math.hypot(x - px, z - pz) > 1.06 || Math.abs(x) > HX || Math.abs(z) > HZ) continue; const k = (z + HZ) * W + x + HX; drawn[k] = Math.min(drawn[k], G(px + nx * 1.5, pz + nz * 1.5)); } }
-    return { p, s, held, k: w.k }; });
+    return { p, s, held, k: w.k, r: w.r, pil: w.pil }; });
   const slopeAt = (x, z) => Math.hypot(G(x + 2, z) - G(x - 2, z), G(x, z + 2) - G(x, z - 2)) / 4;
 
   const LAND = `float n=fbm(vWP.xz*.045),f=fbm(vWP.xz*.6),ff=vn(vWP.xz*7.),fff=vn(vWP.xz*31.);float dist=distance(vWP,uEye);
@@ -75,8 +75,8 @@ export async function start(key) {
     const M = new THREE.Mesh(g, m); M.receiveShadow = true; M.frustumCulled = false; scene.add(M); }
 
   // ---------- stone ----------
-  const STONE = `vec2 sz=vec2(1.25,1.)*vSize;vec2 sp=vLU/sz;float px=max(fwidth(sp.x),fwidth(sp.y));sp+=.16*vec2(vn(sp*1.7),vn(sp*1.7+9.));vec2 iq=floor(sp),fq=fract(sp);float d1=9.,d2=9.,id=0.;
-    for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(a,b);vec2 r=o+.5+vec2(.25*(mod(iq.y+o.y,2.)*2.-1.),0.)+.3*(vec2(h21(iq+o),h21(iq+o+7.3))*2.-1.)*vec2(.8,1.)-fq;float e=max(abs(r.x)*.94,abs(r.y))*.6+length(r)*.4;if(e<d1){d2=d1;d1=e;id=h21(iq+o+3.1);}else if(e<d2)d2=e;}
+  const STONE = `vec2 sz=vec2(1.25,1.)*vSize;vec2 sp=vLU/sz;float px=max(fwidth(sp.x),fwidth(sp.y));sp+=${P.ashlar ? '.035' : '.16'}*vec2(vn(sp*1.7),vn(sp*1.7+9.));vec2 iq=floor(sp),fq=fract(sp);float d1=9.,d2=9.,id=0.;
+    for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(a,b);vec2 r=o+.5+vec2(.25*(mod(iq.y+o.y,2.)*2.-1.),0.)+${P.ashlar ? 'vec2(.3,.05)' : 'vec2(.3)'}*(vec2(h21(iq+o),h21(iq+o+7.3))*2.-1.)*vec2(.8,1.)-fq;float e=max(abs(r.x)*.94,abs(r.y))*.6+length(r)*.4;if(e<d1){d2=d1;d1=e;id=h21(iq+o+3.1);}else if(e<d2)d2=e;}
     float gap=smoothstep(.0,.13+px,d2-d1);float keep=smoothstep(.9,.25,px);float puff=smoothstep(0.,.42,d2-d1);`;
   const stoneMat = dress(new THREE.MeshStandardMaterial({ roughness: .94, side: THREE.DoubleSide }), {
     color: `${STONE}float n=fbm(vWP.xz*.7+vWP.y*.9),g=vn(vLU*17.)*.6+vn(vLU*41.)*.4;vec3 c=mix(${P.green ? 'vec3(.235,.232,.215),vec3(.44,.435,.405)' : 'vec3(.27,.25,.215),vec3(.47,.44,.38)'},mix(.5,id,keep));
@@ -103,12 +103,15 @@ export async function start(key) {
         if (k === 1) pile.quad(q.ib, q.ob, q.ot, q.it, [0, w(q.ib)], [.9, w(q.ob)], [.9, w(q.ot)], [0, w(q.it)], size); if (k === n) pile.quad(r.ob, r.ib, r.it, r.ot, [0, w(r.ob)], [.9, w(r.ib)], [.9, w(r.it)], [0, w(r.ot)], size); q = r; }
     } grown += 13.1;
   }
-  const lips = new Pile();
-  for (const { p, s, held, k } of prep) {
+  const lips = new Pile(), posts = [], heads = [];
+  for (const { p, s, held, k, r, pil } of prep) {
     if (p.length < 2) continue; const closed = Math.hypot(p[0][0] - p.at(-1)[0], p[0][1] - p.at(-1)[1]) < .3, big = k === 2, o = held ? (big ? .75 : .4) : .42, i_ = held ? (big ? .5 : .15) : .42, O = mitre(p, s * o, closed), I = mitre(p, -s * i_, closed);
-    const rise = big ? .4 : k ? .1 : held ? .25 : P.wall, size = big ? 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
+    const rise = r ?? (big ? .4 : k ? .1 : held ? .25 : P.wall), size = big ? 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
     for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [O[i], O[i + 1], I[i], I[i + 1]], L = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]), nx = -(p[i + 1][1] - p[i][1]) / L * s, nz = (p[i + 1][0] - p[i][0]) / L * s; // n points downhill
       const low = (x, z) => Math.min(G(x + nx, z + nz), G(x, z)) - .6, high = held ? (x, z) => rimAt(x, z, nx, nz) + rise : (x, z) => Math.max(G(x + nx, z + nz), G(x - nx, z - nz)) + rise * (.8 + .25 * rag(x, z)); strip(walls, [a, b], [c, d], low, high, size, 1.2, held ? .09 : 0);
+      if (pil && held && L > 1.5) { const ux = (p[i + 1][0] - p[i][0]) / L, uz = (p[i + 1][1] - p[i][1]) / L, turn = Math.atan2(-uz, ux), gap = pil === 1 ? 4.3 : 1.9, m = Math.max(1, Math.round(L / gap)); // standing stones set into the wall
+        for (let e = 0; e < m; e++) { const t = (e + .5) / m, x = mix(p[i][0], p[i + 1][0], t), z = mix(p[i][1], p[i + 1][1], t), y0 = low(x + nx * .6, z + nz * .6), y1 = high(x, z) + (pil === 1 ? .35 + rnd() * .55 : .12 + rnd() * .2), w = pil === 1 ? .8 + rnd() * .35 : .42 + rnd() * .2; posts.push([x + nx * (pil === 1 ? .5 : .32), (y0 + y1) / 2, z + nz * (pil === 1 ? .5 : .32), turn, w, y1 - y0, pil === 1 ? .7 : .4]);
+          if (pil === 2) for (const [dt, hy] of [[.33, .95], [.72, 1.45], [.5, .5]]) { const tt = (e + .5 + dt) / m; if (tt > 1 || rnd() < .12) continue; const hx = mix(p[i][0], p[i + 1][0], tt), hz = mix(p[i][1], p[i + 1][1], tt), sz = .2 + rnd() * .1; heads.push([hx + nx * .52, G(hx + nx * 1.5, hz + nz * 1.5) + hy + rnd() * .12, hz + nz * .52, turn, sz, sz * 1.15, .3]); } } }
       if (!held) continue; const n = Math.max(1, Math.round(L / 1.2)), at = t => { const x = mix(c[0], d[0], t), z = mix(c[1], d[1], t), y0 = rimAt(mix(p[i][0], p[i + 1][0], t), mix(p[i][1], p[i + 1][1], t), nx, nz) + rise * .5; let r = .6; while (r < 2.6 && G(x - nx * (r + .4), z - nz * (r + .4)) - y0 < .6) r += .4; return [V(x, y0, z), V(x - nx * r, G(x - nx * r, z - nz * r) + .03, z - nz * r)]; };
       let q = at(0); for (let e = 1; e <= n; e++) { const v = at(e / n); lips.quad(q[0], v[0], v[1], q[1], [0, 0], [0, 0], [0, 0], [0, 0], 1, V(0, 1, 0)); q = v; } }
   }
@@ -144,7 +147,39 @@ export async function start(key) {
   const rockMat = dress(new THREE.MeshStandardMaterial({ roughness: .95 }), { color: `float n=fbm(vWP.xz*1.3+vWP.y*1.1),g=vn(vWP.xy*19.+vWP.z*17.);vec3 c=mix(vec3(.30,.295,.275),vec3(.58,.57,.54),n)*(.75+.4*g);diffuseColor.rgb=mix(c,vec3(.20,.23,.12),smoothstep(.55,.75,fbm(vWP.zx*.9+5.))*.5);`, ink: 'ln=smoothstep(.1,.5,abs(dot(normalize(normal),normalize(vViewPosition))));' });
   function boulder(x, z, sx, sy, sz, turn = 0, sunk = .25) { const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position, k = rnd() * 50; for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)), f = 1 + .16 * Math.sin(v.x * 3.1 + k) * Math.cos(v.z * 2.7 + k * 2) + .1 * Math.sin(v.y * 5.3 + v.x * 4 + k) + .035 * Math.sin(v.z * 13 + v.y * 11 + k); const q = V(Math.sign(v.x) * Math.abs(v.x) ** .8, Math.sign(v.y) * Math.abs(v.y) ** .75, Math.sign(v.z) * Math.abs(v.z) ** .8).multiplyScalar(f); p.setXYZ(i, q.x, q.y, q.z); } g.computeVertexNormals(); const m = new THREE.Mesh(g, rockMat); m.scale.set(sx, sy, sz); m.rotation.y = turn; m.position.set(x, G(x, z) + sy * (1 - sunk * 2), z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; }
   const block = (x, y, z, w, h, d, r = 0) => { const pl = new THREE.Mesh(new THREE.BoxGeometry(w, h, d, 1, 1, 1), rockMat); pl.position.set(x, y + h / 2, z); pl.rotation.y = r; pl.castShadow = pl.receiveShadow = true; scene.add(pl); return pl; };
-  if (key === 'machu-picchu') {
+  const hewn = (a, b) => dress(new THREE.MeshStandardMaterial({ roughness: .85 }), { color: `float n=fbm(vWP.xz*1.1+vWP.y*1.3),g=vn(vWP.xy*31.+vWP.z*27.);diffuseColor.rgb*=mix(${a},${b},n)*(.82+.26*g);`, ink: 'ln=smoothstep(.02,.3,abs(dot(normalize(normal),normalize(vViewPosition))));' });
+  const many = (geo, mat, list) => { if (!list.length) return; const m = new THREE.InstancedMesh(geo, mat, list.length), o = new THREE.Object3D(); list.forEach(([x, y, z, ry, sx, sy, sz], i) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.set(sx, sy, sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
+  many(new THREE.BoxGeometry(1, 1, 1), hewn('vec3(.36,.22,.16)', 'vec3(.56,.40,.30)'), posts); many(new THREE.BoxGeometry(1, 1, 1), hewn('vec3(.42,.38,.33)', 'vec3(.66,.62,.56)'), heads);
+  // stairs: a row of stone treads over a ramp in the ground
+  for (const st of D.stairs || []) { const [ax, az] = st.a, [bx, bz] = st.b, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, ya = G(ax - ux * L * .3, az - uz * L * .3), yb = G(bx + ux * L * .15, bz + uz * L * .15), n = Math.max(2, Math.ceil(Math.abs(yb - ya) / .2)), list = [];
+    for (let i = 0; i < n; i++) { const t = (i + .5) / n, top = yb > ya ? mix(ya, yb, (i + 1) / n) : mix(ya, yb, i / n); list.push([ax + ux * L * t, top - .3, az + uz * L * t, Math.atan2(-uz, ux), L / n + .02, .6, st.w]); }
+    many(new THREE.BoxGeometry(1, 1, 1), hewn('vec3(.40,.38,.35)', 'vec3(.60,.58,.54)'), list); }
+  // a drawing cut into stone: dark lines on a pale ground, used for colour and for depth
+  const carve = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#e4e4e4'; g.fillRect(0, 0, w, h); g.strokeStyle = g.fillStyle = '#5a5a5a'; g.lineWidth = Math.max(2, w / 90); g.lineJoin = 'round'; f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  if (key === 'tiwanaku') {
+    const tone = { grey: ['vec3(.33,.33,.325)', 'vec3(.55,.545,.53)'], red: ['vec3(.40,.25,.18)', 'vec3(.60,.42,.31)'] }, plainM = { grey: hewn(...tone.grey), red: hewn(...tone.red) };
+    const carved = (tex, c) => { const m = hewn(...tone[c]); m.map = tex; m.bumpMap = tex; m.bumpScale = 2.2; return m; };
+    const box = (x, z, w, h, d, turn, mats, sink = .25) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats); o.position.set(x, G(x, z) + h / 2 - sink, z); o.rotation.y = turn; o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+    // a standing figure in the Tiwanaku manner: banded headdress, square eyes with tear lines, both hands on the chest holding a cup and a sceptre
+    const figure = beard => carve(256, 768, (g, w, h) => { const R = (x, y, a, b) => g.strokeRect(x * w, y * h, a * w, b * h), F = (x, y, a, b) => g.fillRect(x * w, y * h, a * w, b * h);
+      R(.1, .02, .8, .07); for (let i = 0; i < 6; i++) R(.14 + i * .125, .035, .09, .04); R(.12, .09, .76, .2); F(.24, .13, .16, .035); F(.6, .13, .16, .035); for (const x of [.28, .34, .64, .7]) F(x, .165, .02, .06); R(.44, .13, .12, .1); R(.34, .245, .32, .03); F(.02, .12, .08, .12); F(.9, .12, .08, .12);
+      if (beard) { g.beginPath(); g.moveTo(.16 * w, .24 * h); g.lineTo(.3 * w, .33 * h); g.lineTo(.7 * w, .33 * h); g.lineTo(.84 * w, .24 * h); g.stroke(); }
+      R(.08, .33, .84, .3); R(.12, .37, .2, .18); R(.68, .37, .2, .18); R(.2, .4, .12, .11); F(.22, .36, .08, .04); R(.72, .34, .06, .2); F(.7, .34, .1, .03); for (let i = 0; i < 4; i++) { F(.36 + i * .025, .47, .015, .05); F(.56 + i * .025, .47, .015, .05); }
+      R(.06, .63, .88, .05); for (let i = 0; i < 7; i++) R(.09 + i * .12, .64, .08, .03); R(.1, .68, .8, .24); F(.49, .68, .02, .24); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { g.beginPath(); g.arc((.17 + i * .13) * w, (.715 + j * .055) * h, .035 * w, 0, 7); g.stroke(); } R(.06, .92, .88, .06); });
+    const stela = (name, w, h, d, c, turn, beard) => { const q = find(name); if (!q.length) return; const f = carved(figure(beard), c), s = plainM[c]; return box(q[0], q[1], w, h + .3, d, turn, [s, s, s, s, f, f], .3); };
+    stela('Monolito Ponce', .85, 3, .6, 'grey', Math.PI / 2); stela('Monolito del Fraile', .8, 3, .6, 'red', -Math.PI / 2); { const b = stela('Monolito Barbado', .75, 2.5, .6, 'red', Math.PI, true); if (b) for (const e of [-1, 1]) box(b.position.x + e * 1.5, b.position.z + .4, .4, 1.1, .3, .2 * e, plainM.red); }
+    { const q = find('Monolito sin cabeza'); if (q.length) box(q[0], q[1], .75, 1.5, .55, .3, plainM.red); }
+    { // the Gate of the Sun: one block, 3 m by 4 m, with the frieze over the doorway
+      const [x, z] = find('Puerta del Sol'), tex = carve(1024, 768, (g, w, h) => { const cx = w / 2, R = (x, y, a, b) => g.strokeRect(x, y, a, b); g.lineWidth = 5;
+        R(40, 40, w - 80, 250); R(cx - 80, 30, 160, 270); g.beginPath(); g.arc(cx, 120, 44, 0, 7); g.stroke(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; g.beginPath(); g.moveTo(cx + Math.cos(a) * 48, 120 + Math.sin(a) * 48); g.lineTo(cx + Math.cos(a) * 68, 120 + Math.sin(a) * 68); g.stroke(); } g.fillRect(cx - 22, 108, 12, 10); g.fillRect(cx + 10, 108, 12, 10); g.fillRect(cx - 12, 136, 24, 6);
+        R(cx - 40, 190, 80, 80); g.fillRect(cx - 72, 170, 10, 110); g.fillRect(cx + 62, 170, 10, 110); g.lineWidth = 3;
+        for (const side of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) { const px = cx + side * (112 + i * 46) - 18, py = 54 + r * 62; R(px, py, 36, 50); g.beginPath(); g.arc(px + 18 + side * -6, py + 15, 7, 0, 7); g.stroke(); g.beginPath(); g.moveTo(px + 18, py + 24); g.lineTo(px + 18 + side * 10, py + 44); g.lineTo(px + 18 - side * 10, py + 44); g.stroke(); }
+        g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 20; i++) { const px = 50 + i * (w - 100) / 20; g.lineTo(px, i % 2 ? 300 : 322); g.lineTo(px + (w - 100) / 20, i % 2 ? 300 : 322); } g.stroke(); });
+      tex.repeat.set(1 / 4, 1 / 3); tex.offset.set(.5, 0);
+      const sh = new THREE.Shape([[-2, 0], [-.42, 0], [-.42, 1.4], [.42, 1.4], [.42, 0], [2, 0], [2, 3], [-2, 3]].map(q => new THREE.Vector2(...q))), o = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .5, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 1 }).translate(0, 0, -.25), [carved(tex, 'grey'), plainM.grey]);
+      o.position.set(x, G(x, z) - .05, z); o.rotation.y = Math.PI / 2; o.castShadow = o.receiveShadow = true; scene.add(o); boxes.push([x, z - 2, x, z - .45], [x, z + .45, x, z + 2]); }
+    if (D.gate) { const [x, z] = D.gate.at, [fx, fz] = D.gate.face, y = G(x - fx * 2, z - fz * 2), turn = Math.atan2(-fz, fx); for (const e of [-1, 1]) block(x - fz * e * 2.1, y - .3, z + fx * e * 2.1, .9, 3.6, 1.1, turn); block(x, y + 2.9, z, .9, .7, 5.4, turn); }
+  } else if (key === 'machu-picchu') {
     { const [x, z] = find('Intihuantana'), y = G(x, z); block(x, y - .6, z, 4.6, 1.0, 3.6, .3); block(x + .2, y + .4, z, 3.2, .45, 2.5, .3); block(x + .3, y + .85, z + .1, 2, .35, 1.6, .3); block(x + .1, y + 1.2, z, .55, 1.15, .45, .3); }
     { const [x, z] = find('Roca Sagrada'); boulder(x, z, 3.9, 2.9, .75, -.75, .16); }
     { const [x, z] = find('Roca Funeraria'); boulder(x, z, 2.2, 1.1, 1.5, .4); }

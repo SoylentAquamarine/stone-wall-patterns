@@ -11,7 +11,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
 | 3D walk | 12 of those walls, with a guide who speaks English or Spanish and a line-drawing mode |
-| Whole sites in 3D | Machu Picchu, Sacsayhuamán and Pumapunku (`docs/visit/`), on foot with the guide or flying as a condor |
+| Whole sites in 3D | Machu Picchu, Sacsayhuamán, Pumapunku and the centre of Tiwanaku (`docs/visit/`), on foot with the guide or flying as a condor |
 | Time travel | Stonehenge in 3D at ten dates (`docs/time/`), and five whole sites in dated pictures |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
@@ -54,6 +54,7 @@ python tools/site_model.py            # build the whole sites from data/maps
 python tools/site_plan.py             # draw the measured plans
 python tools/build_site.py            # rebuild the pages
 python tools/check_site.py            # look for broken links and stale numbers
+python tools/shot.py tiwanaku out/    # photograph a 3D site in a headless browser (needs playwright)
 ```
 
 To add a wall, download its photo, add an entry to `data/traces.json`, name it in `tools/build_site.py`, then run the commands from `trace.py` down. Walls with a `width` setting, and the 3D textures, need a sharp copy of the photo in `photos/hires/` (not stored here).
@@ -82,3 +83,4 @@ See [TODO.md](TODO.md) and the reasons in [PLAN.md](PLAN.md).
 - 2026-12-24 (America/New_York), Claude: merged the first scheduled work, showed places with only two pictures side by side with no slider, and limited time sliders to places with plenty of dated pictures.
 - 2026-12-24 (America/New_York), Claude: added whole-site 3D visits built from OpenStreetMap and Copernicus heights (`tools/site_model.py`, `docs/visit/`), a zoomable map and a measured plan of each site (`tools/site_plan.py`), with walking, bird and drone modes. The guide now speaks English by default. Added ChatGPT to the scheduled jobs, with reports and a run log.
 - 2026-12-24 (America/New_York), Claude: merged the first ChatGPT work. Counted stones that appear in two photos once, stored the stone labels, removed the last mirrored wall, redid the Didyma textures, made walls solid in the visits, added a condor at Stonehenge, a site check (`tools/check_site.py`) and `data/maps/README.md`.
+- 2026-12-31 (America/New_York), Claude: added the centre of Tiwanaku as a 3D visit: the Kalasasaya with its pillars, stairs and gate, the sunken temple with its stone heads, the Gate of the Sun, three statues and Akapana as a seven-step pyramid. Added `tools/shot.py`, which photographs a visit in a headless browser, and let `site_model.py` and `site_plan.py` build one named place.

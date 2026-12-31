@@ -25,6 +25,10 @@ SITES = {
     "pumapunku": dict(name="Pumapunku", where="Tiwanaku, Bolivia", win=(-120, 150, -130, 125), contour=1,
         cuts=[("A", "A'", (-115, 0), (140, 0)), ("B", "B'", (-20, -125), (-20, 120))],
         key=[("H-blocks", 32, -9), ("Giant sandstone slabs", 52, 2), ("Broken gateway", 15, -6), ("Stone water channels", 27, 2), ("Stepped platform walls", -78, 40)]),
+    "tiwanaku": dict(name="Tiwanaku", where="La Paz department, Bolivia", win=(-235, 235, -215, 215), contour=1,
+        cuts=[("A", "A'", (-60, -102), (200, -102)), ("B", "B'", (96, -190), (96, 200))],
+        key=[("Kalasasaya", 45, -100), ("East stairs and gate", 105, -102), ("Semi-subterranean Temple", 142.5, -100), ("Gate of the Sun", -15, -146.4), ("Ponce statue", 66, -106.4), ("The Friar (statue)", -11, -54),
+             ("Akapana (steps shown tidy)", 96, 70), ("Putuni", -70, -77), ("Kherikala", -195, -95)]),
     "stonehenge": dict(name="Stonehenge", where="Wiltshire, England", win=(-62, 68, -62, 62), contour=None, cuts=[],
         key=[("Sarsen circle", -10.5, -10.5), ("Great Trilithon", -6.2, 5.2), ("Altar Stone", 0, 0), ("Heel Stone", 0, 0), ("Slaughter Stone", 0, 0), ("Ditch and banks", -36, 35)]),
 }
@@ -189,5 +193,7 @@ def sheet(place, s):
 
 
 if __name__ == "__main__":
+    import sys
     for k, v in SITES.items():
-        sheet(k, v)
+        if len(sys.argv) < 2 or k in sys.argv[1:]:
+            sheet(k, v)

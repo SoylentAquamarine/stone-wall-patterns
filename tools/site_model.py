@@ -13,16 +13,22 @@ OUT = ROOT / "docs" / "visit" / "data"
 # centre, half size east-west and north-south in metres, usual step at a terrace wall
 PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2.2),
           "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2),
-          "pumapunku": dict(c=(-16.56170, -68.68000), half=(190, 190), step=1.0)}
+          "pumapunku": dict(c=(-16.56170, -68.68000), half=(190, 190), step=1.0),
+          # the centre of Tiwanaku shares the Pumapunku map files
+          "tiwanaku": dict(c=(-16.555736, -68.673797), half=(240, 225), step=2.0, src="pumapunku")}
+FLAT = ("pumapunku", "tiwanaku")          # high plain: the 30 m heights can't show a platform, so walls decide more
+# Tiwanaku: OpenStreetMap wall numbers. Heights above the plain are our estimates (see docs/visit/places.js).
+KALASASAYA, COURT, SUNKEN, AKAPANA = 255036502, 255036495, 255036496, 74154895
 BIG = "Murallas de Sacsayhuamán"          # the three giant zigzag walls
 RINGS, SPOKES = 150, 480
 
 
-def build(place, c, half, step):
+def build(place, c, half, step, src=None):
     la0, lo0 = c
     kx, ky = 111320 * math.cos(math.radians(la0)), 110650
-    m = json.loads((ROOT / f"data/maps/{place}-heights.json").read_text())
-    dem = cv2.imread(str(ROOT / f"data/maps/{place}-heights.png"), -1).astype(np.float64) * m["unit"] + m["min"]
+    src = src or place
+    m = json.loads((ROOT / f"data/maps/{src}-heights.json").read_text())
+    dem = cv2.imread(str(ROOT / f"data/maps/{src}-heights.png"), -1).astype(np.float64) * m["unit"] + m["min"]
     bad = dem < 500
     if bad.any():
         dem = dem[tuple(ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True))]
@@ -32,7 +38,7 @@ def build(place, c, half, step):
         lon, lat = lo0 + x / kx, la0 - z / ky
         return ndimage.map_coordinates(smooth, [(lat - m["north"]) / m["dy"] - .5, (lon - m["west"]) / m["dx"] - .5], order=3, prefilter=False, mode="nearest")
 
-    osm = json.loads((ROOT / f"data/maps/{place}-osm.json").read_text(encoding="utf-8"))["features"]
+    osm = json.loads((ROOT / f"data/maps/{src}-osm.json").read_text(encoding="utf-8"))["features"]
     xy = lambda pts: np.array([[(a - lo0) * kx, -(b - la0) * ky] for a, b in pts])
     inside = lambda p, pad=0: (abs(p[:, 0]) < half[0] - pad).all() and (abs(p[:, 1]) < half[1] - pad).all()
     walls, houses, woods, paths, names = [], [], [], [], []
@@ -60,7 +66,7 @@ def build(place, c, half, step):
                 houses.append(dict(p=p, ruin=t["building"] == "ruins", name=t.get("name", "")))
             elif t.get("barrier") in ("wall", "retaining_wall", "city_wall"):
                 big = t.get("name") == BIG and t["barrier"] == "retaining_wall"
-                walls.append(dict(p=p, hold=t["barrier"] == "retaining_wall" or (place == "pumapunku" and (len(p) > 5 or t["barrier"] == "city_wall")), big=big, old=place != "sacsayhuaman" or "ruins" in t or big or (len(p) > 15 and np.allclose(p[0], p[-1])) or t["barrier"] == "city_wall"))
+                walls.append(dict(p=p, id=f["id"], hold=(t["barrier"] == "retaining_wall" or (place == "pumapunku" and (len(p) > 5 or t["barrier"] == "city_wall")) or (place == "tiwanaku" and t["barrier"] == "city_wall")) and f["id"] not in (KALASASAYA, COURT, SUNKEN), big=big, old=place != "sacsayhuaman" or "ruins" in t or big or (len(p) > 15 and np.allclose(p[0], p[-1])) or t["barrier"] == "city_wall"))
 
     # ground: a 1 m grid that keeps the real slope but steps at every wall
     W, H = 2 * half[0] + 1, 2 * half[1] + 1
@@ -113,6 +119,10 @@ def build(place, c, half, step):
     edge = np.minimum.reduce([gx + half[0], half[0] - gx, gz + half[1], half[1] - gz])
     k = np.clip(edge / 25, 0, 1); k = k * k * (3 - 2 * k)
     h = h0 * (1 - k) + h * k
+    extra = {}
+    if place == "tiwanaku":
+        aka = next(xy(f["line"]) for f in osm if f["id"] == AKAPANA)
+        h, walls, extra = tiwanaku(h, walls, paths, half, aka)
     base = math.floor(h.min()) - 5
     steps = np.abs(np.diff(h, axis=0))[cuty[:-1] > 0]
     print(place, "walls", len(walls), "houses", len(houses), "cg", info, "relief", round(h.min()), round(h.max()), "typical step", np.percentile(steps, [10, 50, 90]).round(2))
@@ -134,14 +144,102 @@ def build(place, c, half, step):
 
     r1 = lambda p: np.round(p, 2).tolist()
     json.dump(dict(place=place, lat=la0, lon=lo0, base=base, half=list(half), rings=RINGS, spokes=SPOKES,
-                   walls=[dict(p=r1(w["p"]), k=2 if w["big"] else 1 if w["hold"] else 0) for w in walls if w["old"]],
+                   walls=[dict(p=r1(w["p"]), k=2 if w["big"] else 1 if w["hold"] else 0, **w.get("more", {})) for w in walls if w["old"]],
                    houses=[dict(p=r1(g["p"]), r=int(g["ruin"]), n=g["name"]) for g in houses],
                    paths=[dict(p=r1(np.clip(p, [-half[0], -half[1]], half)), k=k) for p, k in paths if (abs(p) < np.array(half) * 1.0).all(1).any()],
-                   woods=[r1(p) for p in woods], names=names),
+                   woods=[r1(p) for p in woods], names=names, **extra),
               open(OUT / f"{place}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return h, walls, houses, names, half
 
 
+def tiwanaku(h, walls, paths, half, aka):
+    """Shape the three things the 30 m heights can't show: the raised Kalasasaya with its sunken court,
+    the Semi-subterranean Temple, and their stairs. Positions are the mapped walls; the heights are estimates."""
+    H, W = h.shape
+    by = {w["id"]: w for w in walls}
+    grid = lambda p: np.round(np.asarray(p) + np.array(half)).astype(np.int32)
+
+    def mask(p, grow=0):
+        m = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(m, [grid(p)], 1)
+        return ndimage.binary_dilation(m, iterations=grow) if grow else m.astype(bool)
+
+    def around(p):  # the level of the plain just outside
+        return float(np.median(h[mask(p, 9) & ~mask(p, 4)]))
+
+    def ramp(a, b, wide, ya, yb):
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        d = b - a
+        L = np.hypot(*d)
+        gx, gz = np.meshgrid(np.arange(W) - half[0], np.arange(H) - half[1])
+        t = ((gx - a[0]) * d[0] + (gz - a[1]) * d[1]) / L / L
+        off = np.abs((gx - a[0]) * d[1] - (gz - a[1]) * d[0]) / L
+        on = (t >= 0) & (t <= 1) & (off <= wide / 2)
+        h[on] = (ya + (yb - ya) * t)[on]
+
+    k, c, s = by[KALASASAYA]["p"], by[COURT]["p"], by[SUNKEN]["p"]
+    plain = around(k)
+    top, court = plain + 3.0, plain + 2.0
+    # the plain right outside the walls is level, so every wall shows its full height
+    h[mask(k, 14) & ~mask(k)] = plain
+    h[mask(k)] = top
+    inner = mask(c)
+    lvl = np.where(inner, court, top)
+    west = ndimage.gaussian_filter(lvl, 5)     # the court is open to the west: no wall there, so a gentle bank
+    gx = np.arange(W) - half[0]
+    lvl = np.where((gx < c[:, 0].min() + 6)[None, :], west, lvl)
+    h[mask(k)] = lvl[mask(k)]
+    # east stairs: the wall steps back to make room for them (points 7 to 10 of the outline)
+    e0, e1 = (k[7] + k[10]) / 2, (k[8] + k[9]) / 2
+    ramp(e0 + (e0 - e1) * .25, e1, 6.4, plain, court)
+    ramp(e1, e1 + (e1 - e0) * .6, 6.4, court, court)
+    gate = dict(at=np.round(e1, 2).tolist(), face=np.round((e0 - e1) / np.hypot(*(e0 - e1)), 3).tolist())
+    stairs = [dict(a=np.round(e0, 2).tolist(), b=np.round(e1, 2).tolist(), w=6.2, y0=round(plain, 2), y1=round(court, 2))]
+    paths.append((np.array([e0 + (e0 - e1) * 3, e1 + (e1 - e0) * 2]), "footway"))
+    w = by[KALASASAYA]
+    walls = [q for q in walls if q is not w]
+    for part in (k[:9], k[9:]):                # leave the doorway open at the top of the stairs
+        walls.append(dict(w, p=part, more=dict(r=.9, pil=1)))
+    by[COURT]["more"] = dict(r=.35)
+    # the sunken temple, with its stairs coming down from the south
+    sp = around(s)
+    floor = sp - 2.0
+    h[mask(s, 12) & ~mask(s)] = sp
+    h[mask(s)] = floor
+    a, b = (s[0] + s[-1]) / 2, (s[1] + s[-2]) / 2
+    ramp(a + (a - b) * .15, b, 4.6, sp, floor)
+    stairs.append(dict(a=np.round(a, 2).tolist(), b=np.round(b, 2).tolist(), w=4.0, y0=round(sp, 2), y1=round(floor, 2)))
+    by[SUNKEN]["more"] = dict(r=.45, pil=2)
+    # Akapana: seven steps inside the mapped outline, 16.5 m in all. Today most of them are worn or buried,
+    # so this is the pyramid's plan made tidy, and the walls we add are marked as guesses (g=1).
+    am = mask(aka)
+    ap = around(aka)
+    walls = [w for w in walls if not (w["id"] not in (KALASASAYA, COURT, SUNKEN) and am[tuple(np.clip(grid(w["p"]).T[::-1], 0, [[H - 1], [W - 1]]))].mean() > .5)]
+    deep = ndimage.distance_transform_edt(am)
+    tier = np.clip(np.ceil(deep / 8.0), 0, 7)
+    rise = 16.5 / 7
+    h[mask(aka, 10) & ~am] = ap
+    h[am] = (ap + tier * rise)[am]
+    pit = np.clip((deep - 62) / 14, 0, 1)      # the robbers' pit in the top
+    h -= pit * pit * (3 - 2 * pit) * 4.0
+    for n in range(7):
+        cs, _ = cv2.findContours((deep > n * 8.0).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        for c_ in cs:
+            c_ = cv2.approxPolyDP(c_, .8, True)[:, 0].astype(float) - np.array(half)
+            if len(c_) > 3:
+                walls.append(dict(p=np.vstack([c_, c_[:1]]), id=-n - 1, hold=True, big=False, old=True, more=dict(g=1, r=.15)))
+    # the stairs on the west side, up the middle of each step
+    wx, cz = aka[:, 0].min(), float(np.mean(aka[:-1, 1]))
+    for n in range(7):
+        a, b = np.array([wx + n * 8.0 - 1.2, cz]), np.array([wx + n * 8.0 + 2.6, cz])
+        ramp(a, b, 5.0, ap + n * rise, ap + (n + 1) * rise)
+        stairs.append(dict(a=a.round(2).tolist(), b=b.round(2).tolist(), w=4.6, y0=0, y1=1))
+    paths.append((np.array([[wx - 14, cz], [wx + 60, cz]]), "footway"))
+    return h, walls, dict(stairs=stairs, gate=gate, levels=dict(plain=round(plain, 2), kalasasaya=round(top, 2), court=round(court, 2), sunken=round(floor, 2)))
+
+
 if __name__ == "__main__":
+    import sys
     for k, v in PLACES.items():
-        build(k, **v)
+        if len(sys.argv) < 2 or k in sys.argv[1:]:
+            build(k, **v)

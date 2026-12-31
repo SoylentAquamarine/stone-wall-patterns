@@ -50,7 +50,6 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 - [ ] Test the shared job runner in a disposable checkout. Verify failed merges and rebuilds cannot silently publish stale pages, and check the final changed-file list after generation.
 
 - [ ] Speed up `docs/visit/` on built-in laptop graphics. It ran at about 26 frames a second in a test on Intel UHD graphics, whatever the sharpness, so the cost isn't pixels. Profile it in a normal browser window first.
-- [ ] Add the ceremonial centre of Tiwanaku (Kalasasaya, Akapana, the sunken temple). `data/maps/pumapunku-osm.json` already covers it.
 
 ## Needs the owner
 
@@ -64,6 +63,7 @@ Shared queue, reviewed 24 December 2026. Take the first open worker item. Edit t
 
 ## Done
 
+- [x] The centre of Tiwanaku is a 3D visit: Kalasasaya, the sunken temple, the Gate of the Sun, three statues and Akapana. Platform heights, pillar spacing and carvings are estimates, listed on the sources page. Still to check on a tablet and against a measured plan (Claude, 2026-12-31).
 - [x] Same stones, two photos: `tools/overlaps.py` links 36 stones in the two Cusco views and 20 in the two Sacsayhuamán views, so 438 outlines are at most 382 different stones. The home page counts each once and shows how often our measurements agree (Claude, 2026-12-24).
 - [x] Stone labels are now stored as `docs/drawings/*/labels.png`, so the nub comparison can be rebuilt from a fresh copy (Claude, 2026-12-24).
 - [x] Didyma's walk textures redone: uncertain marks are rings and are no longer raised (Claude, 2026-12-24).

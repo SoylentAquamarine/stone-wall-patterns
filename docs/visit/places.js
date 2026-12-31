@@ -69,6 +69,32 @@ export const PLACES = {
       { name: 'The stepped platform', at: [-104, 88], look: [-70, 55, 1],
         en: 'From here you can see the steps of the platform. It is a hill made by people, of clay, sand and gravel, held in by stone walls. It was begun around the year 536 to 600, long before the Incas.',
         es: 'Desde aquí se ven los escalones de la plataforma. Es un cerro hecho por la gente, con arcilla, arena y grava, sostenido por muros de piedra. Se empezó entre los años 536 y 600, mucho antes de los incas.' }]
+  },
+  tiwanaku: {
+    name: 'Tiwanaku', where: 'Bolivia', img: 'tiwanaku.jpg', sun: [.55, .6, -.5], green: false, bare: true, ashlar: true, wall: 1.1, bird: [150, 60, -40],
+    blurb: 'The centre of the city: the Kalasasaya with the Gate of the Sun, the sunken temple of stone heads, and the Akapana hill.',
+    stops: [
+      { name: 'The Kalasasaya stairs', at: [126, -102], look: [103, -102, 3],
+        en: "Hello! I'm Wayra, and this is the centre of Tiwanaku, about 3,800 metres up! In front of you is the Kalasasaya, a platform about 120 by 130 metres. Its walls are tall sandstone pillars with smaller blocks between them. All four walls were rebuilt between 1957 and 1960.",
+        es: '¡Hola! Soy Wayra, ¡y este es el centro de Tiwanaku, a unos 3.800 metros de altura! Delante está el Kalasasaya, una plataforma de unos 120 por 130 metros. Sus muros son pilares altos de arenisca con bloques más pequeños entre ellos. Los cuatro muros se reconstruyeron entre 1957 y 1960.' },
+      { name: 'The sunken temple', at: [143.4, -91], look: [142.6, -103, 1.2],
+        en: 'We have come down into the sunken temple, about 28 by 26 metres. Stone heads stick out of the walls all round you, carved in many different styles. The tallest statue ever found in the Andes, over seven metres, stood here. It is in the museum now.',
+        es: 'Bajamos al templete semisubterráneo, de unos 28 por 26 metros. De los muros salen cabezas de piedra, talladas en muchos estilos distintos. Aquí estuvo la estatua más alta encontrada en los Andes, de más de siete metros. Ahora está en el museo.' },
+      { name: 'The Ponce statue', at: [73, -106.4], look: [66, -106.4, 1.7],
+        en: 'This is the Ponce statue, three metres of a single piece of andesite. Look at the hands on the chest: one holds a cup and the other a sceptre. The lines under the eyes look like tears.',
+        es: 'Esta es la estela Ponce, tres metros de una sola pieza de andesita. Miren las manos sobre el pecho: una sostiene un vaso y la otra un cetro. Las líneas bajo los ojos parecen lágrimas.' },
+      { name: 'The Gate of the Sun', at: [-8.5, -146.4], look: [-15, -146.4, 1.8],
+        en: 'The Gate of the Sun was carved from one block, three metres tall and four wide. A figure with rays round its head stands in the middle, and 48 smaller figures run toward it. The gate was found lying down and cracked. Nobody is sure where it first stood.',
+        es: 'La Puerta del Sol se talló en un solo bloque, de tres metros de alto y cuatro de ancho. En el centro hay una figura con rayos alrededor de la cabeza, y 48 figuras más pequeñas corren hacia ella. La encontraron caída y rajada. Nadie sabe bien dónde estuvo al principio.' },
+      { name: 'The Friar', at: [-4.5, -54], look: [-11, -54, 1.7],
+        en: 'People call this statue the Friar. It is three metres tall and made of streaky sandstone, so the weather has worn it more than the Ponce statue.',
+        es: 'A esta estatua la llaman el Fraile. Mide tres metros y es de arenisca veteada, por eso el clima la ha gastado más que a la estela Ponce.' },
+      { name: 'Akapana', at: [-50, 77.6], look: [30, 77.6, 9],
+        en: 'This is the Akapana, a pyramid of seven steps, 257 metres wide and over 16 metres tall, held in by stone walls. We show all seven steps neatly. Today most of them are worn down or buried, and treasure hunters dug a great pit into the top.',
+        es: 'Esta es la Akapana, una pirámide de siete escalones, de 257 metros de ancho y más de 16 de alto, sostenida por muros de piedra. Aquí mostramos los siete escalones enteros. Hoy casi todos están gastados o enterrados, y buscadores de tesoros cavaron un gran hoyo en la cima.' },
+      { name: 'On top of Akapana', at: [62, 23], look: [45, -100, 0], up: .6,
+        en: 'From up here you can see the whole centre. The square below is the Kalasasaya, and the small pit beside it is the sunken temple. The city grew from about the year 375 to 700.',
+        es: 'Desde aquí arriba se ve todo el centro. El cuadrado de abajo es el Kalasasaya, y el hoyo pequeño a su lado es el templete. La ciudad creció más o menos del año 375 al 700.' }]
   }
 };
 export const MORE = [
