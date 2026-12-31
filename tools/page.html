@@ -41,7 +41,7 @@
   <h2>Explore the walls</h2>
   <p>The explorer offers 13 of the {{walls}} traced views, including both Inca Roca photos. The extra trace, of the Delphi theatre retaining wall, is used in the <a href="nubs.html">nub comparison</a>. <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/data/summary.json">Trace summary</a> and <a href="sources.html#wall-coverage">how the views were counted</a>.</p>
   <p>Pick a wall, then tap any stone to see its measurements. From {{walls}} photos we traced {{outlines}} outlines. Joining the 36 proposed matches in Cusco and the 20 at Sacsayhuamán leaves {{stones}} groups. A group is either one unmatched outline or two outlines that may show the same stone. Some matches may be wrong, and some stones may still be counted twice. See the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/data/overlaps.json">saved matches</a>.</p>
-  <p>Software lined up the Cusco photos using details visible in both. At Sacsayhuamán, it used 11 outline pairs picked by eye to line up the photos. It then compared how much the outlines overlapped in each pair of photos. See the <a href="sources.html#outline-matching">matching method</a>. The wider catalogue lists {{catalogue}} openly licensed photos to draw from.</p>
+  <p>Software lined up the Cusco photos using details visible in both. At Sacsayhuamán, it used 11 outline pairs picked by eye to line up the photos. It then compared how much the outlines overlapped in each pair of photos. See the <a href="sources.html#outline-matching">matching method</a>.</p>
   <div class="pick" id="pick"></div>
   <div class="stage" id="stage"></div>
   <ul class="key"><li><i style="background:#cfdde3"></i>Roughly square-cut</li><li><i style="background:#fff"></i>Irregular</li><li><i style="background:#e2a27f"></i>Small stone among bigger ones</li></ul>
@@ -151,9 +151,9 @@
 <section class="pale" id="method"><div class="wrap">
   <h2>How it was made</h2>
   <ol>
-    <li><p>A small program lists photos from Wikimedia Commons, with the photographer and licence for each.</p></li>
+    <li><p>The <a href="sources.html#catalogue">catalogue</a> lists {{catalogue}} Wikimedia Commons records, including photos, prints and plans. Some records have no creator listed. A stored file path marks a downloaded copy.</p></li>
     <li><p>Claude, an AI model, picks photos with visible joints and marks each stone. The camera angle varies, and some views, such as <a href="https://commons.wikimedia.org/wiki/File:Inca_wall_1_-_Coricancha_Peru.jpg">Coricancha</a>, are far from straight on. On five walls the outline was then traced by software that follows the dark joints. On the other nine, where the software struggled, Claude drew the outlines.</p></li>
-    <li><p>The program counts neighbours before smoothing the traces. It uses the retained outline to measure sides, size and how box-like the stone looks. See the <a href="sources.html#stone-contact">measurement method</a>.</p></li>
+    <li><p>The program counts neighbours before smoothing the traces. It uses the retained outline to measure sides, size and how box-like the stone looks. The <a href="https://github.com/SoylentAquamarine/stone-wall-patterns/blob/main/data/stones.csv">CSV</a> has one row per outline, so a stone traced in two photos can have two rows. See the <a href="sources.html#stone-contact">measurement method</a>.</p></li>
   </ol>
   <p>The 3D walk uses the same outlines. Each stone is rounded toward its joints, nubs are raised, and fine roughness comes from light and dark in the photo. It runs on the open source library three.js.</p>
   <h3>What to be careful about</h3>
@@ -174,9 +174,9 @@
     <li>Fertur Travel, <a href="https://www.fertur-travel.com/blog/">notes on Sacsayhuamán and the three worlds</a>; Audiala, <a href="https://audiala.com/en/peru/cusco/saqsaywaman">Saqsaywaman</a>.</li>
   </ul>
   <h3>Photos on this site and in the 3D walk</h3>
-  <p>Photos were resized and some were cropped. Line drawings are adapted from them and carry the same licence as the photo they came from.</p>
+  <p>These credits link to the Commons sources for resized photos, crops and line drawings. The <a href="drawings/cusco-05-long-wall/drawing.svg">long Cusco drawing</a> was traced from a separate high-resolution copy of <a href="https://commons.wikimedia.org/wiki/File:Muro_Inca_palacio_de_Inca_Roqa_ciudad_del_Cusco.jpg">Commons photo 62992333</a>. The trace files were saved separately, so the website can show and credit the drawing even though that catalogue record has no stored file path. See <a href="sources.html#catalogue">how the catalogue and saved files work</a>.</p>
   <ul class="credits">{{credits}}</ul>
-  <p>Code, data and the full photo catalogue are in the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns">project repository</a>.</p>
+  <p>Code, data and the full catalogue are in the <a href="https://github.com/SoylentAquamarine/stone-wall-patterns">project repository</a>.</p>
 </div></section>
 
 <script>

@@ -8,7 +8,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 
 | | |
 |---|---|
-| Photos catalogued | 3,294, all from Wikimedia Commons |
+| Photos catalogued | 3,294 Wikimedia Commons records, including prints and plans. Some have no creator listed. |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
 | Imagined wall walk | [Explore 12 different photo panels](docs/walk/), with a guide who speaks English or Spanish and a line-drawing mode |
 | Present-day visits in 3D | [Explore models of Machu Picchu, Sacsayhuamán and Pumapunku](docs/visit/), on foot with the guide or flying as a condor |
@@ -31,9 +31,9 @@ First findings, all from small samples:
 
 ## Folders
 
-- `data/catalog.json`: every photo found, with its author and licence
+- [Catalogue](data/catalog.json) (`data/catalog.json`): records link to Wikimedia Commons and list rights information and any recorded creator. A `file` entry points to a downloaded copy in `photos/`.
 - `data/traces.json`: the marks and outlines for each traced wall
-- `data/stones.csv`: one row of measurements per stone
+- [Measurements](data/stones.csv) (`data/stones.csv`): one row per traced outline in a photo. The same stone can have rows in different views.
 - `data/nub_test.json`, `data/nub_sites.json`: results of the nub tests
 - `docs/`: the website, including the 3D walk (`docs/walk/`) and `docs/drawings/` with a photo, line drawing (SVG) and measurements for each wall
 - `data/overlaps.json`: stones that appear in more than one photo
@@ -41,7 +41,7 @@ First findings, all from small samples:
 - `data/site-candidates.md`: places considered for a 3D visit
 - `docs/visit/`: the 3D visits, maps and plans of the models. `docs/time/`: Stonehenge through time
 - `reports/`: weekly reviews and the run log. `tools/jobs/`: the scheduled jobs
-- `photos/`: downloaded photos, credited in `photos/CREDITS.md`
+- `photos/`: downloaded copies listed in the catalogue, with credits in `photos/CREDITS.md`
 - `tools/`: the programs
 
 ## Run it
@@ -75,7 +75,7 @@ The ignore list also includes the old `labels.npy` files. The nub comparison and
 
 ## Photo licences
 
-Each photo keeps its own licence, listed in `photos/CREDITS.md` and `data/catalog.json`. Line drawings are adapted from the photos and carry the same licence as the photo they came from.
+The catalogue gives the rights information for each source. The website also credits the sources of adapted images, including resized photos and line drawings. Those credits use the Commons record even when it has no local `file` path. The long Inca Roca drawing in Cusco is one example. Its [Commons photo, 62992333](https://commons.wikimedia.org/wiki/File:Muro_Inca_palacio_de_Inca_Roqa_ciudad_del_Cusco.jpg), was traced from a separate high-resolution copy. The [tracing script](tools/trace.py) saved the resized photo and [line drawing](docs/drawings/cusco-05-long-wall/drawing.svg) under `docs/drawings/`.
 
 ## Still to do
 
