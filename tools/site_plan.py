@@ -29,6 +29,10 @@ SITES = {
         cuts=[("A", "A'", (-60, -102), (200, -102)), ("B", "B'", (96, -190), (96, 200))],
         key=[("Kalasasaya", 45, -100), ("East stairs and gate", 105, -102), ("Semi-subterranean Temple", 142.5, -100), ("Gate of the Sun", -15, -146.4), ("Ponce statue", 66, -106.4), ("The Friar (statue)", -11, -54),
              ("Akapana (steps shown tidy)", 96, 70), ("Putuni", -70, -77), ("Kherikala", -195, -95)]),
+    "mycenae": dict(name="Mycenae", where="Argolis, Greece", win=(-295, 295, -255, 255), contour=5,
+        cuts=[("A", "A'", (-200, -43), (200, -43)), ("B", "B'", (10, -120), (10, 160))],
+        key=[("Lion Gate", -115.6, -43.3), ("Grave Circle A", -119, -6), ("Palace and great hall", 11, 13), ("North gate", 65.6, -40.1), ("Secret cistern", 138, -46.5), ("Cult Centre", -40, 82),
+             ("Tomb of Clytemnestra", -240, -35), ("Tomb of Aegisthus", -189, -38), ("Lion Tomb", -197, -128), ("Grave Circle B", -262, -38)]),
     "stonehenge": dict(name="Stonehenge", where="Wiltshire, England", win=(-62, 68, -62, 62), contour=None, cuts=[],
         key=[("Sarsen circle", -10.5, -10.5), ("Great Trilithon", -6.2, 5.2), ("Altar Stone", 0, 0), ("Heel Stone", 0, 0), ("Slaughter Stone", 0, 0), ("Ditch and banks", -36, 35)]),
 }

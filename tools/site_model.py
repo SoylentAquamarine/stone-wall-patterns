@@ -15,7 +15,10 @@ PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2
           "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2),
           "pumapunku": dict(c=(-16.56170, -68.68000), half=(190, 190), step=1.0),
           # the centre of Tiwanaku shares the Pumapunku map files
-          "tiwanaku": dict(c=(-16.555736, -68.673797), half=(240, 225), step=2.0, src="pumapunku")}
+          "tiwanaku": dict(c=(-16.555736, -68.673797), half=(240, 225), step=2.0, src="pumapunku"),
+          # places fetched with tools/fetch_map.py. rampart = height in metres of thick town walls mapped as outlines
+          "mycenae": dict(c=(37.73044, 22.757777), half=(300, 260), step=1.5, rampart=6.0)}
+ANDES = ("machu-picchu", "sacsayhuaman", "pumapunku", "tiwanaku")
 FLAT = ("pumapunku", "tiwanaku")          # high plain: the 30 m heights can't show a platform, so walls decide more
 # Tiwanaku: OpenStreetMap wall numbers. Heights above the plain are our estimates (see docs/visit/places.js).
 KALASASAYA, COURT, SUNKEN, AKAPANA = 255036502, 255036495, 255036496, 74154895
@@ -23,13 +26,36 @@ BIG = "Murallas de Sacsayhuamán"          # the three giant zigzag walls
 RINGS, SPOKES = 150, 480
 
 
-def build(place, c, half, step, src=None):
+def shoelace(p):  # twice the area inside a closed line
+    return float((p[:-1, 0] * p[1:, 1] - p[1:, 0] * p[:-1, 1]).sum())
+
+
+def stitch(parts):
+    """Join the pieces of a mapped outline into closed rings."""
+    parts, rings = [np.asarray(p, float) for p in parts if len(p) > 1], []
+    while parts:
+        r = parts.pop(0)
+        while not np.allclose(r[0], r[-1], atol=.05):
+            for i, q in enumerate(parts):
+                if np.allclose(q[0], r[-1], atol=.05):
+                    r = np.vstack([r, q[1:]]); break
+                if np.allclose(q[-1], r[-1], atol=.05):
+                    r = np.vstack([r, q[::-1][1:]]); break
+            else:
+                break
+            parts.pop(i)
+        if len(r) > 3 and np.allclose(r[0], r[-1], atol=.05):
+            rings.append(r)
+    return rings
+
+
+def build(place, c, half, step, src=None, rampart=0):
     la0, lo0 = c
     kx, ky = 111320 * math.cos(math.radians(la0)), 110650
     src = src or place
     m = json.loads((ROOT / f"data/maps/{src}-heights.json").read_text())
     dem = cv2.imread(str(ROOT / f"data/maps/{src}-heights.png"), -1).astype(np.float64) * m["unit"] + m["min"]
-    bad = dem < 500
+    bad = dem < (500 if place in ANDES else -450)       # holes in the heights
     if bad.any():
         dem = dem[tuple(ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True))]
     smooth = ndimage.spline_filter(dem, order=3)
@@ -41,17 +67,32 @@ def build(place, c, half, step, src=None):
     osm = json.loads((ROOT / f"data/maps/{src}-osm.json").read_text(encoding="utf-8"))["features"]
     xy = lambda pts: np.array([[(a - lo0) * kx, -(b - la0) * ky] for a, b in pts])
     inside = lambda p, pad=0: (abs(p[:, 0]) < half[0] - pad).all() and (abs(p[:, 1]) < half[1] - pad).all()
-    walls, houses, woods, paths, names = [], [], [], [], []
+    walls, houses, woods, paths, names, ramparts, mounds, areas = [], [], [], [], [], [], [], []
     for f in osm:
         t = f["tags"]
+        label = t.get("name:en") or t.get("name")
         if "point" in f:
             p = xy([f["point"]])
-            if inside(p):
-                names.append([t["name"], *p[0].round(1).tolist()])
+            if inside(p) and (label if rampart else True):
+                names.append([label if rampart else t["name"], *p[0].round(1).tolist()])
         lines = [f["line"]] if "line" in f else [l for _, l in f.get("rel", [])]
+        if rampart and t.get("wall") == "castle_wall" and "rel" in f:      # a thick wall drawn as an outline
+            rings = sorted(stitch([xy(l) for l in lines]), key=lambda r: -abs(shoelace(r)))
+            rings = [r for r in rings if abs(shoelace(r)) / 2 > 80]     # tiny rings are gate thresholds
+            if rings:
+                ramparts.append(rings)
+                continue
+        if rampart and label and "highway" not in t and "barrier" not in t and "line" in f and len(f["line"]) > 3 and f["line"][0] == f["line"][-1] and t.get("historic") != "archaeological_site" and inside(xy(f["line"]), 3):
+            areas.append(dict(n=label, p=xy(f["line"]), k=t.get("tomb") or t.get("historic") or t.get("building") or ""))
         for l in lines:
             p = xy(l)
             if len(p) < 2:
+                continue
+            if rampart and t.get("tomb") == "tumulus" and inside(p, 3):
+                mounds.append(p)
+                continue
+            if rampart and t.get("historic") in ("ruins", "granary") and "building" not in t and len(p) > 3 and np.allclose(p[0], p[-1]) and inside(p, 3) and abs(shoelace(p)) / 2 < 2500 and "Circle" not in (label or "") and "κύκλος" not in (label or ""):
+                houses.append(dict(p=p, ruin=True, name=label or ""))
                 continue
             if t.get("natural") in ("wood", "scrub") or t.get("landuse") == "forest":
                 woods.append(p)
@@ -120,6 +161,43 @@ def build(place, c, half, step, src=None):
     k = np.clip(edge / 25, 0, 1); k = k * k * (3 - 2 * k)
     h = h0 * (1 - k) + h * k
     extra = {}
+    if rampart:
+        fill = lambda p: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(p + np.array(half)).astype(np.int32)], 1).astype(bool)
+        for p in mounds:                                    # burial mounds: a dome over the mapped circle
+            cx, cz = p[:-1].mean(0)
+            r = float(np.hypot(*(p[:-1] - [cx, cz]).T).mean())
+            d = np.hypot(gx - cx, gz - cz) / (r * 1.15)
+            h += np.where(d < 1, r * .55 * (1 - d * d), 0)
+        raised = np.zeros((H, W), bool)
+        for rings in ramparts:
+            on = fill(rings[0])
+            for r in rings[1:]:
+                on &= ~fill(r)
+            raised |= on
+        gate = np.zeros((H, W), np.uint8)                   # paths go through the wall at ground level
+        for p, k in paths:
+            cv2.polylines(gate, [np.round(p + np.array(half)).astype(np.int32)], False, 1, 4)
+        raised &= gate == 0
+        for rings in ramparts:
+            for r in rings:                                 # the wall faces stop either side of a gateway
+                seg = np.hypot(*np.diff(r, axis=0).T)
+                at = np.concatenate([[0], np.cumsum(seg)])
+                t = np.arange(0, at[-1], .5)
+                q = np.c_[np.interp(t, at, r[:, 0]), np.interp(t, at, r[:, 1])]
+                g = np.round(q + np.array(half)).astype(int)
+                keep = gate[np.clip(g[:, 1], 0, H - 1), np.clip(g[:, 0], 0, W - 1)] == 0
+                run = []
+                for pt, ok in zip(q.tolist() + [None], keep.tolist() + [False]):
+                    if ok:
+                        run.append(pt)
+                    else:
+                        if len(run) > 3:
+                            line = cv2.approxPolyDP(np.array(run, np.float32)[:, None], .12, False)[:, 0].astype(float)
+                            walls.append(dict(p=line, id=0, hold=True, big=True, old=True, more=dict(r=.5)))
+                        run = []
+        h = h + np.where(raised, rampart, 0)
+        extra = dict(areas=[dict(n=a["n"], k=a["k"], p=np.round(a["p"], 1).tolist()) for a in areas])
+        print(place, "ramparts", len(ramparts), "mounds", len(mounds), "named areas", len(areas))
     if place == "tiwanaku":
         aka = next(xy(f["line"]) for f in osm if f["id"] == AKAPANA)
         h, walls, extra = tiwanaku(h, walls, paths, half, aka)

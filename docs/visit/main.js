@@ -106,7 +106,7 @@ export async function start(key) {
   const lips = new Pile(), posts = [], heads = [];
   for (const { p, s, held, k, r, pil } of prep) {
     if (p.length < 2) continue; const closed = Math.hypot(p[0][0] - p.at(-1)[0], p[0][1] - p.at(-1)[1]) < .3, big = k === 2, o = held ? (big ? .75 : .4) : .42, i_ = held ? (big ? .5 : .15) : .42, O = mitre(p, s * o, closed), I = mitre(p, -s * i_, closed);
-    const rise = r ?? (big ? .4 : k ? .1 : held ? .25 : P.wall), size = big ? 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
+    const rise = r ?? (big ? .4 : k ? .1 : held ? .25 : P.wall), size = big ? P.big || 1.75 : k ? .42 : P.green ? .42 : .75, rimAt = (x, z, nx, nz) => G(x - nx * 1.7, z - nz * 1.7);
     for (let i = 0; i < p.length - 1; i++) { const [a, b, c, d] = [O[i], O[i + 1], I[i], I[i + 1]], L = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]), nx = -(p[i + 1][1] - p[i][1]) / L * s, nz = (p[i + 1][0] - p[i][0]) / L * s; // n points downhill
       const low = (x, z) => Math.min(G(x + nx, z + nz), G(x, z)) - .6, high = held ? (x, z) => rimAt(x, z, nx, nz) + rise : (x, z) => Math.max(G(x + nx, z + nz), G(x - nx, z - nz)) + rise * (.8 + .25 * rag(x, z)); strip(walls, [a, b], [c, d], low, high, size, 1.2, held ? .09 : 0);
       if (pil && held && L > 1.5) { const ux = (p[i + 1][0] - p[i][0]) / L, uz = (p[i + 1][1] - p[i][1]) / L, turn = Math.atan2(-uz, ux), gap = pil === 1 ? 4.3 : 1.9, m = Math.max(1, Math.round(L / gap)); // standing stones set into the wall
@@ -118,19 +118,19 @@ export async function start(key) {
   { const m = lips.mesh(groundMat.clone()); m.material.side = THREE.DoubleSide; m.material.onBeforeCompile = groundMat.onBeforeCompile; m.material.customProgramCacheKey = () => 'lip'; scene.add(m); }
 
   // ---------- houses ----------
-  const thatch = new Pile(), always = new Pile(), niches = [], boxes = [], modern = h => !P.green || (h.p[0][0] > 158 && h.p[0][1] > 185) || (h.p[0][0] > 200);
+  const thatch = new Pile(), always = new Pile(), niches = [], boxes = [], modern = h => P.ruin ? !h.r : !P.green || (h.p[0][0] > 158 && h.p[0][1] > 185) || (h.p[0][0] > 200);
   const near = (x, z) => { let b = 1e9; for (const w of D.paths) for (const q of w.p) b = Math.min(b, Math.hypot(q[0] - x, q[1] - z)); return b; };
   for (const h of D.houses) {
     if (modern(h)) continue; let p = h.p.slice(0, -1); if (p.length < 3) continue; let A = 0; p.forEach((q, i) => { const r = p[(i + 1) % p.length]; A += q[0] * r[1] - r[0] * q[1]; }); if (A < 0) p.reverse(); p = [...p, p[0]]; // now the inside is on the left-hand normal
     const cx = p.slice(0, -1).reduce((s, q) => s + q[0], 0) / (p.length - 1), cz = p.slice(0, -1).reduce((s, q) => s + q[1], 0) / (p.length - 1), floor = G(cx, cz), T = .75, I = mitre(p, T, true), sides = p.slice(0, -1).map((a, i) => ({ a, b: p[i + 1], L: Math.hypot(p[i + 1][0] - a[0], p[i + 1][1] - a[1]) })), quad = sides.length === 4, tall = 2.5 + (Math.abs(cx * 7 + cz) % 5) * .12, big = Math.abs(A) / 2;
-    if (big < 7) continue; const roomy = big < 420, longA = quad && sides[0].L + sides[2].L > sides[1].L + sides[3].L, w2 = quad ? (longA ? sides[1].L + sides[3].L : sides[0].L + sides[2].L) / 4 : 0, peak = quad && roomy && w2 < 6.5 ? w2 * .95 : 0, thatched = !h.r, eave = roomy ? floor + tall : floor + 1.7;
+    if (big < 7) continue; const roomy = big < 420, longA = quad && sides[0].L + sides[2].L > sides[1].L + sides[3].L, w2 = quad ? (longA ? sides[1].L + sides[3].L : sides[0].L + sides[2].L) / 4 : 0, peak = quad && roomy && w2 < 6.5 && !P.ruin ? w2 * .95 : 0, thatched = !h.r, eave = P.ruin ? floor + P.ruin * (.7 + (Math.abs(cx * 3 + cz) % 5) * .15) : roomy ? floor + tall : floor + 1.7;
     let door = 0, best = 1e9; sides.forEach((s, i) => { if (peak && (i % 2 === 0) !== longA) return; if (s.L < 3.2) return; const x = (s.a[0] + s.b[0]) / 2, z = (s.a[1] + s.b[1]) / 2, ox = x + (x - cx) * .5, oz = z + (z - cz) * .5, c = near(x, z) + Math.max(0, floor - G(ox, oz) - .5) * 9 + Math.max(0, G(ox, oz) - floor - .4) * 9; if (c < best) { best = c; door = i; } });
     const base = (x, z) => Math.min(G(x, z), floor) - .5;
     sides.forEach((s, i) => { const gable = peak && (i % 2 === 0) !== longA, top = (x, z, t) => eave + (gable ? peak * (1 - Math.abs(2 * t - 1)) : 0) + (thatched ? 0 : .13 * rag(x, z)), at = (o, t) => { const a = o ? p[i] : I[i], b = o ? p[i + 1] : I[i + 1]; return [mix(a[0], b[0], t), mix(a[1], b[1], t)]; };
       if (gable) { for (const [u, v] of [[0, .5], [.5, 1]]) strip(walls, [at(1, u), at(1, v)], [at(0, u), at(0, v)], base, (x, z, t) => top(x, z, mix(u, v, t)), .4); }
       else if (i === door && s.L > 3) { const g = .6 / s.L, y = Math.max(floor, G(...at(1, .5))) + 1.95, u = .5 - g, v = .5 + g; strip(walls, [at(1, 0), at(1, u)], [at(0, 0), at(0, u)], base, top, .4); strip(walls, [at(1, v), at(1, 1)], [at(0, v), at(0, 1)], base, top, .4); strip(walls, [at(1, u - .4 / s.L), at(1, v + .4 / s.L)], [at(0, u - .4 / s.L), at(0, v + .4 / s.L)], () => Math.min(y, eave - .3), () => eave + .02, .9, 9); }
       else strip(walls, [at(1, 0), at(1, 1)], [at(0, 0), at(0, 1)], base, top, .4);
-      if (roomy && i !== door && s.L > 4.5) { const n = Math.floor(s.L / 2.1); for (let k = 0; k < n; k++) { const t = (k + 1) / (n + 1), q = at(0, t), nx = -(s.b[1] - s.a[1]) / s.L, nz = (s.b[0] - s.a[0]) / s.L; if (Math.min(t, 1 - t) * s.L > 1.1) niches.push([q[0] + nx * .025, floor + 1.35, q[1] + nz * .025, Math.atan2(nx, nz)]); } }
+      if (roomy && !P.ruin && i !== door && s.L > 4.5) { const n = Math.floor(s.L / 2.1); for (let k = 0; k < n; k++) { const t = (k + 1) / (n + 1), q = at(0, t), nx = -(s.b[1] - s.a[1]) / s.L, nz = (s.b[0] - s.a[0]) / s.L; if (Math.min(t, 1 - t) * s.L > 1.1) niches.push([q[0] + nx * .025, floor + 1.35, q[1] + nz * .025, Math.atan2(nx, nz)]); } }
       const blocks = i === door && !gable ? [[0, .5 - .55 / s.L], [.5 + .55 / s.L, 1]] : [[0, 1]]; blocks.forEach(([u, v]) => boxes.push([...at(1, u), ...at(1, v)])); });
     if (peak) { const c = longA ? [p[0], p[1], p[2], p[3]] : [p[1], p[2], p[3], p[0]], pile = thatched ? always : thatch, grow = (a, b, k) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] - (b[0] - a[0]) / l * k, a[1] - (b[1] - a[1]) / l * k]; }; // two thick slopes, hanging over the walls
       const m0 = [(c[0][0] + c[3][0]) / 2, (c[0][1] + c[3][1]) / 2], m1 = [(c[1][0] + c[2][0]) / 2, (c[1][1] + c[2][1]) / 2], r0 = grow(m0, m1, .35), r1 = grow(m1, m0, .35), yr = eave + peak + .42, k = .5, drop = peak / w2 * k;
@@ -179,6 +179,22 @@ export async function start(key) {
       const sh = new THREE.Shape([[-2, 0], [-.42, 0], [-.42, 1.4], [.42, 1.4], [.42, 0], [2, 0], [2, 3], [-2, 3]].map(q => new THREE.Vector2(...q))), o = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .5, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 1 }).translate(0, 0, -.25), [carved(tex, 'grey'), plainM.grey]);
       o.position.set(x, G(x, z) - .05, z); o.rotation.y = Math.PI / 2; o.castShadow = o.receiveShadow = true; scene.add(o); boxes.push([x, z - 2, x, z - .45], [x, z + .45, x, z + 2]); }
     if (D.gate) { const [x, z] = D.gate.at, [fx, fz] = D.gate.face, y = G(x - fx * 2, z - fz * 2), turn = Math.atan2(-fz, fx); for (const e of [-1, 1]) block(x - fz * e * 2.1, y - .3, z + fx * e * 2.1, .9, 3.6, 1.1, turn); block(x, y + 2.9, z, .9, .7, 5.4, turn); }
+  } else if (key === 'mycenae') {
+    const lime = hewn('vec3(.40,.385,.35)', 'vec3(.63,.61,.56)'), area = n => (D.areas.find(a => a.n === n) || {}).p;
+    { // the Lion Gate: two upright stones, a lintel 4.5 m long, and the carved slab in the triangle above it
+      const [x, z] = find('Lion Gate'), ux = .68, uz = .733, vx = -uz, vz = ux, y = G(x, z), turn = Math.atan2(-vz, vx), at = (a, d) => [x + vx * a + ux * d, z + vz * a + uz * d];
+      const put = (a, d, y0, w, h, dp, m = lime) => { const [px, pz] = at(a, d), o = new THREE.Mesh(new THREE.BoxGeometry(w, h, dp), m); o.position.set(px, y + y0 + h / 2, pz); o.rotation.y = turn; o.castShadow = o.receiveShadow = true; scene.add(o); };
+      for (const e of [-1, 1]) { put(e * 2.05, 0, -.4, 1, 3.35, 1.7); put(e * 3.6, 0, -.4, 2.1, 7.2, 2.2); boxes.push([...at(e * 1.55, 0), ...at(e * 4.6, 0)]); } put(0, 0, 2.95, 4.5, .8, 2); put(0, .75, 3.75, 4.5, 3.05, .7);
+      const tex = carve(720, 600, (g, w, h) => { g.fillStyle = '#b9b9b9'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2f2f2'; g.strokeStyle = '#555'; g.lineWidth = 5; const shape = pts => { g.beginPath(); pts.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](a, b)); g.closePath(); g.fill(); g.stroke(); };
+        shape([[200, 590], [520, 590], [520, 486], [200, 486]]); shape([[338, 470], [382, 470], [396, 200], [324, 200]]); shape([[300, 200], [420, 200], [420, 165], [300, 165]]); for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(318 + i * 28, 145, 12, 0, 7); g.fill(); g.stroke(); }
+        for (const e of [-1, 1]) { const X = a => 360 + e * a; // a lioness, hind feet on the ground, front paws on the altar, head lost
+          shape([[X(310), 590], [X(240), 590], [X(225), 520], [X(190), 452], [X(152), 484], [X(112), 484], [X(112), 458], [X(140), 440], [X(125), 360], [X(95), 290], [X(70), 232], [X(98), 206], [X(130), 270], [X(170), 340], [X(225), 420], [X(262), 500]]); } });
+      tex.repeat.set(1 / 3.6, 1 / 3); tex.offset.set(.5, 0); const m = hewn('vec3(.45,.43,.39)', 'vec3(.66,.64,.59)'); m.map = tex; m.bumpMap = tex; m.bumpScale = 5;
+      const tri = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([[-1.8, 0], [1.8, 0], [0, 3]].map(q => new THREE.Vector2(...q))), { depth: .6, bevelEnabled: false }), [m, lime]), [tx, tz] = at(0, .3);
+      tri.position.set(tx, y + 3.75, tz); tri.rotation.y = Math.atan2(-ux, -uz); tri.castShadow = tri.receiveShadow = true; scene.add(tri); }
+    { const p = area('Grave Circle A'), list = []; // a double ring of upright slabs round the royal graves
+      if (p) for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / .95)), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L; for (let e = 0; e < n; e++) for (const o of [-.6, .6]) { const t = (e + .5) / n, x = mix(a[0], b[0], t) + nx * o, z = mix(a[1], b[1], t) + nz * o; list.push([x, G(x, z) + .5, z, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), .88, 1.3 + rnd() * .15, .16]); } }
+      many(new THREE.BoxGeometry(1, 1, 1), lime, list); }
   } else if (key === 'machu-picchu') {
     { const [x, z] = find('Intihuantana'), y = G(x, z); block(x, y - .6, z, 4.6, 1.0, 3.6, .3); block(x + .2, y + .4, z, 3.2, .45, 2.5, .3); block(x + .3, y + .85, z + .1, 2, .35, 1.6, .3); block(x + .1, y + 1.2, z, .55, 1.15, .45, .3); }
     { const [x, z] = find('Roca Sagrada'); boulder(x, z, 3.9, 2.9, .75, -.75, .16); }

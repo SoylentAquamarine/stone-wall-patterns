@@ -7,6 +7,7 @@ export const WORLD = [
   { key: 'pumapunku', name: 'Pumapunku', where: 'Bolivia', at: [-16.5617, -68.68], text: 'Part of ancient Tiwanaku in Bolivia, on the high plain about 15 kilometres from Lake Titicaca and 3,850 metres up.' },
   { key: 'tiwanaku', name: 'Tiwanaku', where: 'Bolivia', at: [-16.555736, -68.673797], text: 'The centre of the ancient city, on the high plain of Bolivia about 3,800 metres up, with Pumapunku a short walk to the south-west.' },
   { key: 'stonehenge', name: 'Stonehenge', where: 'England', at: [51.17888, -1.82618], text: 'On the open chalk of Salisbury Plain in southern England, about 13 kilometres north of Salisbury.' },
+  { key: 'mycenae', name: 'Mycenae', where: 'Greece', at: [37.73044, 22.757777], text: 'A walled hilltop in the Peloponnese, about 90 kilometres south-west of Athens. It was the strongest town of Bronze Age Greece.' },
   { key: 'ollantaytambo', name: 'Ollantaytambo', where: 'Peru', at: [-13.2574, -72.2668], kind: 'walk', text: 'An Inca town and temple hill in the Sacred Valley of Peru, about 2,800 metres up, between Cusco and Machu Picchu.' },
   { key: 'cusco', name: 'Cusco streets and Coricancha', where: 'Peru', at: [-13.5183, -71.9757], kind: 'walk', text: 'The Inca capital. Fitted walls still line Hatunrumiyoc street, and the Coricancha temple stands under a Spanish church.' },
   { key: 'pisac', name: 'Pisac', where: 'Peru', at: [-13.4085, -71.844], kind: 'photos', text: 'Terraces and temples on a ridge above the Sacred Valley, about 30 kilometres from Cusco.' },

@@ -9,4 +9,4 @@
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme accept no liability for any use of the Copernicus WorldDEM-30. Anyone who passes these heights on must keep this notice.
 
-Names of businesses, phone numbers and addresses were left out where the map tags allowed it. `ollantaytambo` is stored but has no 3D site yet, and the `pumapunku` files also cover the centre of Tiwanaku.
+Names of businesses, phone numbers and addresses were left out where the map tags allowed it. `ollantaytambo` is stored but has no 3D site yet, and the `pumapunku` files also cover the centre of Tiwanaku. Files copied on 31 December 2026 with `tools/fetch_map.py` (Mycenae and fourteen places not yet built) record their own date inside.

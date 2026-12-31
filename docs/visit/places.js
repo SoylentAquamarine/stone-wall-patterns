@@ -95,6 +95,32 @@ export const PLACES = {
       { name: 'On top of Akapana', at: [62, 23], look: [45, -100, 0], up: .6,
         en: 'From up here you can see the whole centre. The square below is the Kalasasaya, and the small pit beside it is the sunken temple. The city grew from about the year 375 to 700.',
         es: 'Desde aquí arriba se ve todo el centro. El cuadrado de abajo es el Kalasasaya, y el hoyo pequeño a su lado es el templete. La ciudad creció más o menos del año 375 al 700.' }]
+  },
+  mycenae: {
+    name: 'Mycenae', where: 'Greece', img: 'mycenae.jpg', sun: [-.5, .62, .45], green: false, wall: 1.0, ruin: .8, big: 1.25, bird: [-260, 70, 120],
+    blurb: 'The hilltop citadel of the Greek Bronze Age, ringed by walls of huge rough boulders, with the Lion Gate.',
+    stops: [
+      { name: 'The Lion Gate', at: [-124.6, -53], look: [-115.6, -43.3, 3.4],
+        en: "Hello! I'm Wayra, and this is Mycenae, in Greece! The gate was built around 1250 BC. The opening is about three metres wide, and the stone across the top is four and a half metres long. Above it, two lionesses stand beside a column. Their heads were made separately and are lost.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Micenas, en Grecia! La puerta se construyó hacia el 1250 antes de Cristo. La entrada mide unos tres metros de ancho, y la piedra de arriba mide cuatro metros y medio. Encima hay dos leonas junto a una columna. Sus cabezas se hicieron aparte y se perdieron.' },
+      { name: 'The giant walls', at: [-140, -66], look: [-128, -40, 3],
+        en: 'These walls are made of huge rough limestone boulders, roughly fitted together. The biggest stones weigh well over twenty tonnes. Later Greeks said only the Cyclopes, giants with one eye, could have lifted them. Our walls are six metres tall everywhere, which is our guess.',
+        es: 'Estos muros son de enormes peñascos de caliza, encajados a lo bruto. Las piedras más grandes pesan mucho más de veinte toneladas. Los griegos de después decían que solo los cíclopes, gigantes de un ojo, pudieron levantarlas. Aquí los muros miden seis metros en todas partes, y eso es una suposición nuestra.' },
+      { name: 'Grave Circle A', at: [-103.5, -24], look: [-119, -6, 0], up: .8,
+        en: 'Inside this ring, 27 and a half metres across, were six deep graves holding nineteen people: eight men, nine women and two children. Heinrich Schliemann dug here in 1876 and found five masks of gold.',
+        es: 'Dentro de este círculo, de 27 metros y medio de ancho, había seis tumbas profundas con diecinueve personas: ocho hombres, nueve mujeres y dos niños. Heinrich Schliemann excavó aquí en 1876 y encontró cinco máscaras de oro.' },
+      { name: 'The palace', at: [-4, 22], look: [11, 13, 1],
+        en: 'We have climbed to the top of the hill, where the palace stood. These low walls mark its great hall. From here the rulers could see the whole plain, down toward the sea.',
+        es: 'Subimos a lo alto del cerro, donde estaba el palacio. Estos muros bajos marcan su gran sala. Desde aquí los gobernantes veían toda la llanura, hacia el mar.' },
+      { name: 'The north gate', at: [62.5, -31], look: [65.6, -40.1, 1.5],
+        en: 'This small plain gate goes out through the north wall. It has no carving at all, unlike the Lion Gate.',
+        es: 'Esta puerta pequeña y sencilla sale por el muro norte. No tiene ningún relieve, a diferencia de la Puerta de los Leones.' },
+      { name: 'The secret cistern', at: [128, -38], look: [138, -46.5, .5],
+        en: 'Around 1200 BC the builders pushed the wall out to guard their water. Here a hidden stair of about 99 steps goes down to a cistern cut in the rock, 15 metres below the ground. We do not show the stair.',
+        es: 'Hacia el 1200 antes de Cristo ampliaron el muro para proteger el agua. Aquí una escalera escondida de unos 99 escalones baja a una cisterna tallada en la roca, 15 metros bajo el suelo. No mostramos la escalera.' },
+      { name: 'The Tomb of Clytemnestra', at: [-222, -18], look: [-240, -35, 3],
+        en: 'Under this mound is a round tomb built around 1250 BC, with a chamber more than 13 metres across. We show only the mound, not the stone room inside.',
+        es: 'Bajo este montículo hay una tumba redonda construida hacia el 1250 antes de Cristo, con una cámara de más de 13 metros de ancho. Mostramos solo el montículo, no la sala de piedra de dentro.' }]
   }
 };
 export const MORE = [
