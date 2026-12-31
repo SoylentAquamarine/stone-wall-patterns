@@ -188,15 +188,26 @@ export async function start(key) {
   const aim = (p, l) => { const d = l.clone().sub(p); return [Math.atan2(-d.x, -d.z), Math.atan2(d.y, Math.hypot(d.x, d.z))]; };
   let eyeY = 0; const EYE = 1.66;
   function say(s) { said = s; const es = language() === 'es'; $('es').hidden = !es; $('es').textContent = s.es; $('en').textContent = s.en; $('talk').hidden = false; talkUntil = speak(s, sound, () => talkUntil = performance.now() + 150); }
-  selector($('lang'), () => { if (said && !$('talk').hidden) say(said); });
+  function labelStop(el, s) {
+    const spanish = language() === 'es' && s.nameEs;
+    el.textContent = spanish ? s.nameEs : s.name;
+    el.lang = spanish ? 'es' : 'en';
+  }
   function go(i, jump) {
     const n = P.stops.length; stop = (i + n) % n; const s = P.stops[stop], to = V(s.at[0], G(...s.at) + EYE + (s.up || 0), s.at[1]), look = V(s.look[0], G(s.look[0], s.look[1]) + s.look[2], s.look[1]), [y, p] = aim(to, look); hush(); $('talk').hidden = true; setMode('walk', true);
     const d = V(look.x - to.x, 0, look.z - to.z).normalize(), side = V(-d.z, 0, d.x), g = to.clone().addScaledVector(d, 3.9).addScaledVector(side, 2.05); guide.target.set(g.x, 0, g.z); guide.point = look; if (jump || guide.root.position.distanceTo(g) > 30) guide.root.position.set(g.x, 0, g.z);
     if (jump) { pos.copy(to); eyeY = to.y; yaw = y; pitch = p; if (!Q.has('test')) say(s); } else { const L = pos.distanceTo(to); glide = { from: V(pos.x, eyeY, pos.z), to, y0: yaw, y1: yaw + Math.atan2(Math.sin(y - yaw), Math.cos(y - yaw)), p0: pitch, p1: p, t: 0, T: clamp(L / 22, 2.2, 7), up: L > 25 ? L * .22 + 6 : 0, then: () => say(s) }; }
-    $('place').textContent = s.name; document.querySelectorAll('#stops button').forEach((b, k) => b.setAttribute('aria-current', k === stop));
+    labelStop($('place'), s); stopButtons.forEach((b, k) => b.setAttribute('aria-current', k === stop));
   }
-  P.stops.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { go(i); $('menu').open = false; }; $('stops').append(b); });
-  const TIPS = { bird: touch ? 'Use the pad: left and right to turn, up to climb, down to dive.' : 'Arrow keys fly the condor: left and right to turn, up to climb, down to dive. Hold Shift to go faster.', drone: touch ? 'Use the pad to move, Up and Down for height, and drag to look around.' : 'Arrow keys or W, A, S, D move the drone. E goes up, Q goes down, and dragging looks around.', walk: touch ? 'Drag to look. Walk with the pad.' : 'Drag to look. Walk with the arrow keys or W, A, S, D.' };
+  const stopButtons = P.stops.map((s, i) => { const b = document.createElement('button'); labelStop(b, s); b.onclick = () => { go(i); $('menu').open = false; }; $('stops').append(b); return b; });
+  const crossings = 'Paths can let you cross walls. You can walk through loose blocks and free-standing wall strips set to a height under one metre. A retaining wall can stop you from below if the ground rises by 0.9 metres or more across it. You can cross it from above.';
+  const TIPS = {
+    bird: touch ? 'Use the pad: left and right to turn, up to climb, down to dive.' : 'Arrow keys fly the condor: left and right to turn, up to climb, down to dive. Hold Shift to go faster.',
+    drone: touch ? 'Use the pad to move, Up and Down for height, and drag to look around.' : 'Arrow keys or W, A, S, D move the drone. E goes up, Q goes down, and dragging looks around.',
+    walk: touch
+      ? `Drag to look. Walk with the pad. ${crossings} Tap Next stop or pick a guide stop in More.`
+      : `Drag to look. Walk with the arrow keys or W, A, S, D. ${crossings} Press N or click Next stop to continue, or pick a guide stop in More.`
+  };
   function setMode(m, quiet) {
     if (m === mode && quiet) return; const was = mode; mode = m; ['walk', 'bird', 'drone'].forEach(k => $(k).setAttribute('aria-pressed', k === m)); condor.root.visible = m === 'bird'; $('lift').hidden = !(touch && m === 'drone'); $('help').textContent = TIPS[m]; $('tip').textContent = TIPS[m]; $('tip').hidden = m === 'walk'; $('next').hidden = m !== 'walk'; lookX = lookY = 0; glide = null; vel.set(0, 0, 0); clearTimeout(setMode.t);
     if (m !== 'walk') { hush(); talkUntil = 0; $('talk').hidden = true; $('place').textContent = P.name; setMode.t = setTimeout(() => $('tip').hidden = true, 12000); }
@@ -215,7 +226,12 @@ export async function start(key) {
   pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapture(pid); pm(e); }); pad.addEventListener('pointermove', e => { if (e.pointerId === pid) pm(e); }); ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { pid = null; stick.x = stick.y = 0; knob.style.transform = ''; }));
   for (const [id, v] of [['up', 1], ['down', -1]]) { $(id).addEventListener('pointerdown', () => lift.v = v);['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $(id).addEventListener(n, () => lift.v = 0)); }
 
-  const tags = P.stops.map(s => { const d = document.createElement('div'); d.className = 'tag'; d.textContent = s.name; d.hidden = true; $('hud').append(d); return d; });
+  const tags = P.stops.map(s => { const d = document.createElement('div'); d.className = 'tag'; labelStop(d, s); d.hidden = true; $('hud').append(d); return d; });
+  selector($('lang'), () => {
+    labelStop($('place'), P.stops[stop]);
+    P.stops.forEach((s, i) => { labelStop(stopButtons[i], s); labelStop(tags[i], s); });
+    if (said && !$('talk').hidden) say(said);
+  });
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 74 : 60; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
   function bump() { for (const [x0, z0, x1, z1] of boxes) { if (Math.abs(x0 - pos.x) > 30 || Math.abs(z0 - pos.z) > 30) continue; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz, t = clamp(((pos.x - x0) * dx + (pos.z - z0) * dz) / L, 0, 1), ax = pos.x - x0 - dx * t, az = pos.z - z0 - dz * t, d = Math.hypot(ax, az), inside = (dx * az - dz * ax) > 0, R = inside ? 1.05 : .32; if (d < R && d > 1e-4) { pos.x += ax / d * (R - d); pos.z += az / d * (R - d); } } }
 
@@ -223,7 +239,11 @@ export async function start(key) {
   const most = Math.min(devicePixelRatio, HI ? 2 : 1.25); let sharp = most, slow = 0, count = 0, before = 0, shade = '', ticks = 0;
   function pace(n) { const d = n - before; before = n; if (d > 250) return; slow += d; if (++count < 30) return; const ms = slow / count; slow = count = 0; const want = ms > 24 ? sharp * Math.max(.75, Math.sqrt(20 / ms)) : ms < 17.5 && sharp < most ? sharp * 1.06 : sharp, to = clamp(want, Math.min(.85, most), most); if (Math.abs(to - sharp) > .03) { sharp = to; renderer.setPixelRatio(sharp); size(); } }
   const mown = { x: 1e9, z: 0, yaw: 0 }; const fence = []; prep.forEach(({ p, s, held, k }) => { const rise = held ? 0 : k ? .1 : P.wall; if (!held && rise < 1) return; for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L > .1) fence.push({ a, L, ux: (b[0] - a[0]) / L, uz: (b[1] - a[1]) / L, nx: -(b[1] - a[1]) / L * s, nz: (b[0] - a[0]) / L * s, held }); } });
-  function stopAt() { // you can't walk up through a wall; you can hop down one, and paths go through
+  // The fence skips free-standing strips with a configured rise under 1 m.
+  // Path coverage at the wall or 1 m downhill exempts that crossing.
+  // Retaining walls push back from below where the sampled rise is at least 0.9 m.
+  // Loose blocks are outside the fence check.
+  function stopAt() {
     for (const f of fence) { const x = pos.x - f.a[0], z = pos.z - f.a[1], t = x * f.ux + z * f.uz; if (t < -.4 || t > f.L + .4) continue; const d = x * f.nx + z * f.nz; if (Math.abs(d) > 1.1) continue; const px = f.a[0] + f.ux * clamp(t, 0, f.L), pz = f.a[1] + f.uz * clamp(t, 0, f.L); if (cov(px, pz, 0) > 60 || cov(px + f.nx, pz + f.nz, 0) > 60) continue;
       if (f.held) { if (d < 0 || G(px - f.nx * 1.7, pz - f.nz * 1.7) - G(px + f.nx * 1.4, pz + f.nz * 1.4) < .9) continue; pos.x += f.nx * (1.1 - d); pos.z += f.nz * (1.1 - d); } else { const r = .75, e = d < 0 ? -1 : 1; if (Math.abs(d) < r) { pos.x += f.nx * e * (r - Math.abs(d)); pos.z += f.nz * e * (r - Math.abs(d)); } } } }
   let last = performance.now(), bob = 0; const tmp = V(0, 0, 0);

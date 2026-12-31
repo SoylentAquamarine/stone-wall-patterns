@@ -183,10 +183,22 @@ pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapt
 let talkUntil = 0;
 function say(t) { talkUntil = speak(t, sound, () => talkUntil = performance.now() + 150); }
 selector($('lang'), () => show(now));
-const KNOW = { seen: 'Seen: recorded in photographs or surveys', documented: 'Documented: from excavation or historical records', guessed: 'Partly guessed: missing stones are filled in' };
+const KNOW = { seen: 'Seen: visible today or in photographs', documented: 'Documented: from plans, other records or excavations', guessed: 'Partly guessed: missing stones are filled in' };
 function show(i, quiet) {
   now = i; const t = TIMES[i]; $('slide').value = i; $('slide').setAttribute('aria-valuetext', t.big + ': ' + t.head);
   $('year').textContent = t.big; $('headline').textContent = t.head; $('text').textContent = t.text; $('guess').textContent = t.guess; $('guess').hidden = !t.guess; $('know').textContent = KNOW[t.know]; $('know').className = t.know; $('es').hidden = language() !== 'es'; $('es').textContent = '“' + t.es + '”';
+  const sources = t.sources ?? [];
+  const list = $('source-links');
+  list.replaceChildren();
+  for (const { label, url } of sources) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = label;
+    item.append(link);
+    list.append(item);
+  }
+  $('sources').hidden = sources.length === 0;
   document.querySelectorAll('#ticks button').forEach((b, k) => b.setAttribute('aria-current', k === i)); if (started && !quiet) say(t);
 }
 $('slide').max = TIMES.length - 1; $('slide').oninput = e => { stopPlay(); show(+e.target.value); };
@@ -196,7 +208,21 @@ $('play').onclick = () => { if (playing) return stopPlay(); playing = true; $('p
 function draw() { drawing = !drawing; wipeTo = drawing ? 1300 : -2; $('draw').setAttribute('aria-pressed', drawing); $('draw').textContent = drawing ? 'Show realistic' : 'Show line drawing'; }
 $('draw').onclick = draw; $('mark').onclick = () => { guessU.value = guessU.value ? 0 : 1; $('mark').setAttribute('aria-pressed', !!guessU.value); };
 $('sound').onclick = () => { sound = !sound; $('sound').textContent = sound ? 'Voice on' : 'Voice off'; $('sound').setAttribute('aria-pressed', sound); if (!sound) hush(); talkUntil = Math.min(talkUntil, performance.now() + 2500); };
-$('info').onclick = () => { const c = $('card').classList.toggle('small'); $('info').textContent = c ? 'Read more' : 'Read less'; };
+const narrowCard = matchMedia('(max-width:820px)'), info = $('info');
+let narrowCardCollapsed = true;
+function updateCard() {
+  const collapsed = narrowCard.matches && narrowCardCollapsed;
+  $('card').classList.toggle('small', collapsed);
+  info.textContent = collapsed ? 'Read more' : 'Read less';
+  info.setAttribute('aria-expanded', String(!collapsed));
+}
+info.onclick = () => {
+  if (!narrowCard.matches) return;
+  narrowCardCollapsed = !narrowCardCollapsed;
+  updateCard();
+};
+narrowCard.addEventListener('change', updateCard);
+updateCard();
 $('go').onclick = () => { started = true; $('start').hidden = true; $('hud').hidden = false; pad.hidden = !touch; view(0); show(TIMES.length - 1); };
 
 function size() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 74 : 58; camera.updateProjectionMatrix(); } addEventListener('resize', size); size();
