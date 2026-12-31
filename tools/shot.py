@@ -1,5 +1,5 @@
 """Take pictures of a 3D visit in a headless browser, to check it before publishing.
-python tools/shot.py PLACE OUT_DIR [stops | x,z,h,lookx,lookz,lookh ...] [--ink] [--clean] [--size 1280x720]
+python tools/shot.py PLACE OUT_DIR [stops | x,z,h,lookx,lookz,lookh ...] [--ink] [--wire] [--clean] [--size 1280x720]
 With no views it photographs every stop. Needs `pip install playwright` and `playwright install chromium`."""
 import functools, http.server, json, sys, threading
 from pathlib import Path
@@ -38,6 +38,8 @@ def main():
             views = [str(i) for i in range(n)]
         if "--clean" in sys.argv:
             pg.add_style_tag(content="#hud{display:none!important}")
+        if "--wire" in sys.argv:
+            pg.evaluate("T.wire(1)")
         if "--ink" in sys.argv:
             pg.evaluate("T.ink(1)")
         for k, v in enumerate(views):
