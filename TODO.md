@@ -4,7 +4,6 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 
 ## For the worker
 
-- [ ] **Correct the Inca nub tour.** In `docs/walk/main.js` use `data/nub_sites.json` for the three Peruvian nub stops. Done when both languages describe four clear pairs and one clear single on `ollantaytambo-01`, restrict the width comparison to the sampled Cusco wall and keep lever use tentative. Drop the unsupported preservation ranking in `tools/nubs.html`.
 - [ ] **Check three missing credits.** For 125031050, 105310 and 397264 check the Commons records in `data/catalog.json`. Edit only supported creator fields there. Done when each has a verified public attribution or a reason in Done for keeping it blank. Distinguish book author, artist, photographer and uploader.
 - [ ] **Describe the catalogue honestly.** In `README.md`, `tools/page.html` and `tools/sources.html` distinguish Commons records, stored files, credited derivatives and CSV rows. Retain the “Photos catalogued” row for `tools/check_site.py` and qualify the number in that cell. Done when the text allows for prints, plans and missing creators and explains why the long Cusco drawing can exist without a stored catalogue path for 62992333.
 - [ ] **Audit the three handled objects.** Create `data/motifs.md` with Commons 157762619, 96186711 and 63083182. Done when each has repository, inventory ID, context, date, visible features, proposed use and a museum or excavation link or explicit gaps. Record the conflicting La Venta ranges and their basis.
@@ -69,9 +68,11 @@ Reviewed 27 December 2026. Take the first open worker item. The first seven are 
 - The period card state and source updates passed a scripted check. Live rotation and short-screen layout still need the browser check listed above.
 - The Delphi nub measurements use the theatre wall photo (`delphi-03-theatre`). The Delphi panel in the walk uses `delphi-01`.
 - The four view counts were checked against the saved files. The revised home and sources pages will appear after the site build.
+- The Inca tour wording was checked against the saved measurements. The menu’s new Inca source link needs the next site build.
 
 ## Done
 
+- [x] **Correct the Inca nub tour.** In `docs/walk/main.js` use `data/nub_sites.json` for the three Peruvian nub stops. Done when both languages describe four clear pairs and one clear single on `ollantaytambo-01`, restrict the width comparison to the sampled Cusco wall and keep lever use tentative. Drop the unsupported preservation ranking in `tools/nubs.html`. Corrected both languages, linked the measurements and removed the ranking. (ChatGPT, 2026-12-30)
 - [x] **Explain which walls are shown.** Use `tools/build_site.py`, `data/summary.json` and `docs/walk/tex/walls.json` in `tools/page.html` and `README.md`. Done when readers can reconcile 14 views, 13 explorer choices, ten shape rows and twelve walk panels. Name the omitted theatre view, short Cusco exclusion and minimum of six whole outlines where applicable. Explained all four counts and linked the lists and table rule. (ChatGPT, 2026-12-30)
 - [x] **Explain what touching means.** In `tools/page.html` and `tools/sources.html` use `tools/trace.py` to explain the eight-pixel contact threshold, smoothing and retained contour. Done when a reader understands why the neighbour count can differ from the visible outline and why clearing the photo edge cannot rule out occlusion. Explained the contact count, the displayed outline and the limits of the photo-edge check. (ChatGPT, 2026-12-30)
 - [x] **Show how often a small-stone flag repeats.** In `tools/page.html` and `tools/sources.html` explain the 26 agreements among the 28 matched pairs clear of both photo edges. Use `data/overlaps.json` and `data/stones.csv`. Done when four flagged twice, 22 unflagged twice and two switches are visible, including Cusco 42 and 102 and the oval and snake examples. Added the counts and explained both switches. (ChatGPT, 2026-12-30)
