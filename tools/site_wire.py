@@ -55,6 +55,39 @@ SITES = {
     "borobudur": dict(title="Borobudur", where="Java, Indonesia", c=(-7.6079, 110.2038), r=260, az=0, wall=2),
     "osaka-castle": dict(title="Osaka Castle", where="Japan", c=(34.6873, 135.5259), r=620, az=20, wall=6, flat=2),
     "nan-madol": dict(title="Nan Madol", where="Pohnpei, Micronesia", c=(6.8442, 158.3350), r=500, az=20, wall=4, flat=3),
+    # second batch, added 1 January 2027
+    "choquequirao": dict(title="Choquequirao", where="Peru", c=(-13.39412, -72.87399), r=380, az=330, wall=1.5),
+    "moray": dict(title="Moray", where="Peru", c=(-13.33008, -72.19608), r=260, az=20, wall=1.5),
+    "chan-chan": dict(title="Chan Chan", where="Peru", c=(-8.10492, -79.07535), r=1000, az=20, wall=4, flat=2),
+    "caral": dict(title="Caral", where="Peru", c=(-10.89266, -77.52244), r=520, az=20, wall=2, pyr=.2),
+    "kuelap": dict(title="Kuélap", where="Peru", c=(-6.4204, -77.92396), r=340, az=60, wall=3, rampart=10),
+    "tikal": dict(title="Tikal", where="Guatemala", c=(17.22205, -89.62466), r=700, az=20, wall=2, pyr=.6),
+    "copan": dict(title="Copán", where="Honduras", c=(14.83792, -89.14169), r=330, az=20, wall=1.5, pyr=.4),
+    "palenque": dict(title="Palenque", where="Mexico", c=(17.48401, -92.04589), r=320, az=200, wall=2, pyr=.4),
+    "uxmal": dict(title="Uxmal", where="Mexico", c=(20.35988, -89.77083), r=330, az=20, wall=2, pyr=.45),
+    "monte-alban": dict(title="Monte Albán", where="Mexico", c=(17.04397, -96.76803), r=350, az=20, wall=1.5, pyr=.25),
+    "tula": dict(title="Tula", where="Mexico", c=(20.06403, -99.34059), r=230, az=20, wall=2, pyr=.25),
+    "pueblo-bonito": dict(title="Pueblo Bonito, Chaco Canyon", where="New Mexico, United States", c=(36.0608, -107.96178), r=150, az=350, wall=2.5),
+    "callanish": dict(title="Callanish", where="Isle of Lewis, Scotland", c=(58.1976, -6.74507), r=120, az=20, wall=1.2),
+    "knossos": dict(title="Knossos", where="Crete, Greece", c=(35.29794, 25.16295), r=170, az=20, wall=1.5, most=15000),
+    "acropolis": dict(title="Acropolis of Athens", where="Greece", c=(37.9713, 23.7265), r=260, az=30, wall=2, rampart=8, most=15000),
+    "pompeii": dict(title="Pompeii", where="Italy", c=(40.75091, 14.4875), r=720, az=20, wall=3),
+    "su-nuraxi": dict(title="Su Nuraxi, Barumini", where="Sardinia, Italy", c=(39.70586, 8.99101), r=80, az=20, wall=2.5),
+    "troy": dict(title="Troy", where="Turkey", c=(39.95719, 26.23832), r=180, az=150, wall=2),
+    "ephesus": dict(title="Ephesus", where="Turkey", c=(37.93851, 27.34205), r=520, az=150, wall=2.5),
+    "palmyra": dict(title="Palmyra", where="Syria", c=(34.55163, 38.26736), r=850, az=300, wall=2.5),
+    "jerash": dict(title="Jerash", where="Jordan", c=(32.2795, 35.8908), r=560, az=340, wall=2.5),
+    "petra": dict(title="Petra", where="Jordan", c=(30.32902, 35.44262), r=620, az=60, wall=2.5),
+    "masada": dict(title="Masada", where="Israel", c=(31.3155, 35.35375), r=430, az=340, wall=2),
+    "ur": dict(title="Ur", where="Iraq", c=(30.9615, 46.1055), r=420, az=200, wall=2),
+    "saqqara": dict(title="Saqqara", where="Egypt", c=(29.8712, 31.2168), r=620, az=300, wall=3, pyr=.45, ruin=3),
+    "dahshur": dict(title="Dahshur", where="Egypt", c=(29.8000, 31.2110), r=1450, az=300, wall=2, pyr=.48, ruin=3),
+    "meroe": dict(title="The pyramids of Meroe", where="Sudan", c=(16.93813, 33.74913), r=420, az=60, wall=1.5, pyr=1.2),
+    "luxor-temple": dict(title="Luxor Temple", where="Egypt", c=(25.6996, 32.6392), r=320, az=200, wall=6, flat=2),
+    "prambanan": dict(title="Prambanan", where="Java, Indonesia", c=(-7.75159, 110.49162), r=260, az=270, wall=2),
+    "bayon": dict(title="Angkor Thom, with the Bayon", where="Cambodia", c=(13.44378, 103.85750), r=520, az=270, wall=3, flat=2),
+    "hampi": dict(title="Hampi", where="India", c=(15.3345, 76.4610), r=850, az=250, wall=3),
+    "himeji": dict(title="Himeji Castle", where="Japan", c=(34.83879, 134.69305), r=420, az=20, wall=4),
 }
 OLD_BUILDING = ("ruins", "pyramid", "temple", "tomb", "sphinx", "shrine", "castle", "tower", "monument", "mausoleum", "stupa", "pagoda", "fortification", "bunker", "gate", "gatehouse")
 WALLS = ("wall", "city_wall", "retaining_wall")
@@ -139,17 +172,19 @@ def read(name, s):
             if not closed:
                 continue
             area = abs(shoelace(p))
-            if area < 1.5:
+            if area < 1.5 and t.get("historic") != "stone":
                 continue
-            if "megalith_type" in t and area >= 60:
+            if "megalith_type" in t and "building" not in t and area >= 60:
                 continue                                   # the outline of a whole stone circle or row, not one stone
-            if "megalith_type" in t or t.get("historic") in ("stone", "megalith") and area < 60:
+            if "megalith_type" in t and "building" not in t or t.get("historic") in ("stone", "megalith") and area < 60:
                 c = p[:-1].mean(0)
                 stones.append(dict(p=c.round(2).tolist(), h=num(t.get("height")) or 3, n=label, r=round(math.sqrt(area / math.pi), 2)))
                 continue
             kind = t.get("building") or t.get("historic") or t.get("tomb") or ""
             if t.get("historic") == "archaeological_site" and "building" not in t and "tomb" not in t and area > 1500:
                 continue                                   # the outline of the whole site, not a thing
+            if area > s.get("most", 1e9):
+                continue                                   # an outline drawn round a whole quarter or hill
             if ("building" in t or t.get("historic") in ("ruins", "tomb", "temple", "monument", "castle", "fort", "building", "pyramid", "granary", "city_gate", "yes", "archaeological_site") or "tomb" in t) and (old or s.get("all")):
                 pyramid = t.get("building") == "pyramid" or t.get("tomb") == "pyramid" or t.get("historic") == "pyramid" or re.search(r"pyramid|pirámide|piramide", label, re.I)
                 mound = t.get("tomb") in ("tumulus", "tholos") or t.get("man_made") == "tumulus"

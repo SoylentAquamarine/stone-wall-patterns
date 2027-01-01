@@ -1,6 +1,7 @@
 """Turn open map data into the 3D sites: python tools/site_model.py
 Reads data/maps/ (wall and building lines from OpenStreetMap, heights from the Copernicus 30 m model)
 and writes docs/visit/data/<place>.json, <place>-ground.bin (1 m grid, centimetres) and <place>-far.bin (the real skyline)."""
+import re
 import json, math
 from pathlib import Path
 import cv2
@@ -11,6 +12,7 @@ from scipy.sparse.linalg import cg
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "visit" / "data"
 # centre, half size east-west and north-south in metres, usual step at a terrace wall
+OLD = ("ruins", "pyramid", "temple", "tomb", "shrine", "castle", "tower", "monument", "mausoleum", "stupa", "pagoda", "fortification", "gate", "gatehouse", "church", "cathedral", "palace")
 PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2.2),
           "sacsayhuaman": dict(c=(-13.50790, -71.98200), half=(330, 330), step=1.2),
           "pumapunku": dict(c=(-16.56170, -68.68000), half=(190, 190), step=1.0),
@@ -51,7 +53,7 @@ def stitch(parts):
     return rings
 
 
-def build(place, c, half, step, src=None, rampart=0, pyr=False):
+def build(place, c, half, step, src=None, rampart=0, pyr=False, most=40000):
     la0, lo0 = c
     kx, ky = 111320 * math.cos(math.radians(la0)), 110650
     src = src or place
@@ -69,7 +71,7 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
     osm = json.loads((ROOT / f"data/maps/{src}-osm.json").read_text(encoding="utf-8"))["features"]
     xy = lambda pts: np.array([[(a - lo0) * kx, -(b - la0) * ky] for a, b in pts])
     inside = lambda p, pad=0: (abs(p[:, 0]) < half[0] - pad).all() and (abs(p[:, 1]) < half[1] - pad).all()
-    walls, houses, woods, paths, names, ramparts, mounds, areas, pyramids = [], [], [], [], [], [], [], [], []
+    walls, houses, woods, paths, names, ramparts, mounds, areas, pyramids, stones = [], [], [], [], [], [], [], [], [], []
     for f in osm:
         t = f["tags"]
         label = t.get("name:en") or t.get("name")
@@ -84,14 +86,21 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
             if rings and (t.get("building") == "pyramid" or t.get("tomb") == "pyramid"):
                 pyramids.append(dict(n=label or "", p=rings[0], h=float(t["height"]) if "height" in t else None))
                 continue
-            if rings and t.get("building") == "ruins" and 30 < abs(shoelace(rings[0])) / 2 < 6000:
-                ramparts.append(rings[:1])                   # a mastaba tomb: a solid block
+            old = t.get("building") in OLD or t.get("historic") in ("ruins", "temple", "tomb", "monument", "castle", "fort", "building", "pyramid", "city_gate", "archaeological_site") and ("building" in t or abs(shoelace(rings[0])) / 2 < 1500 if rings else False)
+            if rings and old and t.get("tomb") != "tumulus" and t.get("building") != "sphinx" and 30 < abs(shoelace(rings[0])) / 2 < most:
+                tall = float(re.match(r"[\d.]+", t["height"])[0]) if re.match(r"[\d.]+", t.get("height", "")) else 3.0 * float(t["building:levels"]) if re.match(r"[\d.]+$", t.get("building:levels", "")) else rampart if t.get("building") == "ruins" or t.get("historic") == "ruins" or "ruins" in t else rampart * 2
+                ramparts.append(dict(rings=rings[:1], h=min(tall, 60), solid=True, n=label or ""))   # a solid block: a tomb, a temple platform
                 continue
+        if pyr and "point" in f and ("megalith_type" in t or t.get("historic") in ("stone", "megalith", "standing_stone")) and inside(xy([f["point"]]), 3):
+            stones.append([*xy([f["point"]])[0].round(1).tolist(), float(t["height"]) if re.match(r"[\d.]+$", t.get("height", "")) else 0])
+        if pyr and "line" in f and t.get("historic") == "stone" and len(f["line"]) > 3 and inside(xy(f["line"]), 3) and abs(shoelace(xy(f["line"]))) / 2 < 60:   # a stone drawn as an outline
+            stones.append([*xy(f["line"])[:-1].mean(0).round(1).tolist(), float(t["height"]) if re.match(r"[\d.]+$", t.get("height", "")) else 0])
+            continue
         if rampart and t.get("wall") == "castle_wall" and "rel" in f:      # a thick wall drawn as an outline
             rings = sorted(stitch([xy(l) for l in lines]), key=lambda r: -abs(shoelace(r)))
             rings = [r for r in rings if abs(shoelace(r)) / 2 > 80]     # tiny rings are gate thresholds
             if rings:
-                ramparts.append(rings)
+                ramparts.append(dict(rings=rings, h=rampart))
                 continue
         if rampart and label and "highway" not in t and "barrier" not in t and "line" in f and len(f["line"]) > 3 and f["line"][0] == f["line"][-1] and t.get("historic") != "archaeological_site" and inside(xy(f["line"]), 3):
             areas.append(dict(n=label, p=xy(f["line"]), k=t.get("tomb") or t.get("historic") or t.get("building") or ""))
@@ -193,18 +202,23 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
             r = float(np.hypot(*(p[:-1] - [cx, cz]).T).mean())
             d = np.hypot(gx - cx, gz - cz) / (r * 1.15)
             h += np.where(d < 1, r * .55 * (1 - d * d), 0)
-        raised = np.zeros((H, W), bool)
-        for rings in ramparts:
+        raised = np.zeros((H, W), np.float32)
+        gate = np.zeros((H, W), np.uint8)                   # paths go through a town wall at ground level
+        for p, k in paths:
+            cv2.polylines(gate, [np.round(p + np.array(half)).astype(np.int32)], False, 1, 4)
+        for rp in ramparts:
+            rings = rp["rings"]
             on = fill(rings[0])
             for r in rings[1:]:
                 on &= ~fill(r)
-            raised |= on
-        gate = np.zeros((H, W), np.uint8)                   # paths go through the wall at ground level
-        for p, k in paths:
-            cv2.polylines(gate, [np.round(p + np.array(half)).astype(np.int32)], False, 1, 4)
-        raised &= gate == 0
-        for rings in ramparts:
-            for r in rings:                                 # the wall faces stop either side of a gateway
+            if not rp.get("solid"):
+                on &= gate == 0
+            raised = np.maximum(raised, on * rp["h"])
+        for rp in ramparts:
+            for r in rp["rings"]:                           # the wall faces stop either side of a gateway
+                if rp.get("solid"):
+                    walls.append(dict(p=r, id=0, hold=True, big=True, old=True, more=dict(r=.3)))
+                    continue
                 seg = np.hypot(*np.diff(r, axis=0).T)
                 at = np.concatenate([[0], np.cumsum(seg)])
                 t = np.arange(0, at[-1], .5)
@@ -220,7 +234,7 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
                             line = cv2.approxPolyDP(np.array(run, np.float32)[:, None], .12, False)[:, 0].astype(float)
                             walls.append(dict(p=line, id=0, hold=True, big=True, old=True, more=dict(r=.5)))
                         run = []
-        h = h + np.where(raised, rampart, 0)
+        h = h + raised
         extra = dict(areas=[dict(n=a["n"], k=a["k"], p=np.round(a["p"], 1).tolist()) for a in areas])
         best = {}
         for q in pyramids:                                  # the same pyramid mapped twice: keep the bigger outline
@@ -236,7 +250,7 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
                 ring = ring[::-1]
             top = (ring.min(0) + ring.max(0)) / 2
             side = math.sqrt(abs(shoelace(np.vstack([ring, ring[:1]]))) / 2)
-            tall = q["h"] or side * .62                     # no mapped height: an estimate from the size of the base
+            tall = q["h"] or side * (pyr if isinstance(pyr, float) else .62)                     # no mapped height: an estimate from the size of the base
             gi = np.round(ring + np.array(half)).astype(int)
             foot = float(h[np.clip(gi[:, 1], 0, H - 1), np.clip(gi[:, 0], 0, W - 1)].mean())
             rise = np.full((H, W), 1e9)
@@ -247,16 +261,19 @@ def build(place, c, half, step, src=None, rampart=0, pyr=False):
                     nrm = -nrm
                 rise = np.minimum(rise, ((gx - a[0]) * nrm[0] + (gz - a[1]) * nrm[1]) / np.dot(top - a, nrm))
             h = np.where(rise > 0, np.maximum(h, foot + tall * rise), h)
-            out.append(dict(n=q["n"], p=np.round(ring, 1).tolist(), top=np.round(top, 1).tolist(), h=round(tall, 1), foot=round(foot, 1)))
+            out.append(dict(n=q["n"], p=np.round(ring, 1).tolist(), top=np.round(top, 1).tolist(), h=round(tall, 1), foot=round(foot, 1), est=int(not q["h"])))
         if out:
             extra["pyramids"] = out
+        if stones:
+            extra["stones"] = stones
+        extra["blocks"] = [dict(n=rp["n"], h=rp["h"], c=np.round((rp["rings"][0].min(0) + rp["rings"][0].max(0)) / 2, 1).tolist(), s=np.round(rp["rings"][0].max(0) - rp["rings"][0].min(0), 1).tolist()) for rp in ramparts if rp.get("solid") and rp.get("n")]
         print(place, "ramparts", len(ramparts), "mounds", len(mounds), "named areas", len(areas))
     if place == "tiwanaku":
         aka = next(xy(f["line"]) for f in osm if f["id"] == AKAPANA)
         h, walls, extra = tiwanaku(h, walls, paths, half, aka)
     base = math.floor(h.min()) - 5
     steps = np.abs(np.diff(h, axis=0))[cuty[:-1] > 0]
-    print(place, "walls", len(walls), "houses", len(houses), "cg", info, "relief", round(h.min()), round(h.max()), "typical step", np.percentile(steps, [10, 50, 90]).round(2))
+    print(place, "walls", len(walls), "houses", len(houses), "cg", info, "relief", round(h.min()), round(h.max()), "typical step", np.percentile(steps, [10, 50, 90]).round(2) if steps.size else "none")
     OUT.mkdir(parents=True, exist_ok=True)
     np.round((h - base) * 100).astype("<u2").tofile(OUT / f"{place}-ground.bin")
 

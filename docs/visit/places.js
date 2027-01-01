@@ -1,3 +1,4 @@
+import { AUTO } from './places-auto.js';
 // Every place you can visit. To add one: add its map to tools/site_model.py, run it, then describe it here.
 // at = where you stand, look = what you face (x east, z south, h metres above the ground there)
 export const PLACES = {
@@ -149,6 +150,7 @@ export const PLACES = {
         es: 'Desde el sur, las pirámides grandes se ven en fila. Sus lados apuntan casi exactamente al norte, al sur, al este y al oeste. En nuestro mapa, los muros y las tumbas de aquí están a más o menos un grado del norte verdadero.' }]
   }
 };
+Object.assign(PLACES, AUTO);
 export const MORE = [
   { name: 'Stonehenge', where: 'England', img: '../img/time.jpg', url: '../time/', blurb: 'The surviving stones, placed from a plan, with a slider through 5,000 years.' },
   { name: 'The wall gallery', where: 'Peru, Greece and Easter Island', img: '../img/walk.jpg', url: '../walk/', blurb: 'Real walls up close, made from photos, on an imagined path.' }];

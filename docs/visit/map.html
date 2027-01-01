@@ -45,7 +45,7 @@
 import { WORLD } from './world.js';
 import { PLACES } from './places.js';
 const $ = id => document.getElementById(id), Z = [['Continent', 4], ['Region', 8], ['Valley', 13], ['The site', 17]], P = Object.fromEntries(WORLD.map(w => [w.key, w]));
-const kind = p => PLACES[p.key] || p.key === 'stonehenge' ? 'd3' : p.kind === 'walk' ? 'dw' : 'dp', START = 'In all, ' + WORLD.length + ' places. Most are in the Andes and around the Mediterranean. Pick one from the list or click a dot.';
+const kind = p => PLACES[p.key] || p.key === 'stonehenge' ? 'd3' : p.kind === 'walk' ? 'dw' : 'dp', START = 'In all, ' + WORLD.length + ' places on five continents and Easter Island. Pick one from the list or click a dot.';
 const map = L.map('map', { scrollWheelZoom: false, zoomSnap: .5, minZoom: 1.5, worldCopyJump: true, maxBounds: [[-85, -540], [85, 540]] });
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 20, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
 L.control.scale({ imperial: true }).addTo(map); map.on('click', () => map.scrollWheelZoom.enable());

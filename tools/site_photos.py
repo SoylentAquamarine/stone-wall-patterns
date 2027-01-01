@@ -15,6 +15,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 UA = "megalith-site-drawings/0.1 (research archive script; python urllib)"
 OUT, LIST = ROOT / "docs/img/wire", ROOT / "data/wire_photos.json"
 PAUSE, PHOTOS, PLANS = 2.5, 6, 2
+HIDE = json.loads((ROOT / "data/wire_photos_hide.json").read_text(encoding="utf-8"))   # looked at and turned down: not about the site
 FREE = re.compile(r"^(CC BY(-SA)? [\d.]+|CC0|Public domain|PDM|CC BY(-SA)? [\d.]+ \w+)", re.I)
 
 
@@ -34,7 +35,13 @@ def get(url, raw=False):
 
 def api(**p):
     p.update(action="query", format="json", formatversion=2, maxlag=5)
-    return get(API + "?" + urllib.parse.urlencode(p)) or {}
+    for attempt in range(6):                                # a busy server answers with an error inside a normal reply: that is not "nothing found"
+        r = get(API + "?" + urllib.parse.urlencode(p))
+        if r is not None and "error" not in r:
+            return r
+        print("  Commons:", (r or {}).get("error", {}).get("code", "no answer"), flush=True)
+        time.sleep(20 * (attempt + 1))
+    raise RuntimeError("Commons kept refusing")
 
 
 def text(meta, key):
@@ -62,7 +69,7 @@ def pick(cands, n, ok):
     for c in cands:
         if len(keep) >= n:
             break
-        if not ok(c) or per.get(c["author"], 0) >= 2:
+        if str(c["id"]) in HIDE or not ok(c) or per.get(c["author"], 0) >= 2:
             continue
         per[c["author"]] = per.get(c["author"], 0) + 1
         keep.append(c)
@@ -73,7 +80,10 @@ def one(name, s):
     la, lo = s["c"]
     near = api(list="geosearch", gscoord=f"{la}|{lo}", gsradius=min(max(s["r"], 150), 10000), gsnamespace=6, gslimit=60).get("query", {}).get("geosearch", [])
     photos = pick(details([g["title"] for g in near]), PHOTOS, lambda c: c["mime"] == "image/jpeg" and c["w"] >= 1500 and 1.25 <= c["w"] / c["h"] <= 2.4 and not re.search(r"360|panoram|stitch|selfie|portrait", c["title"], re.I))
-    found = api(list="search", srsearch=f'{s["title"].split(",")[0]} plan', srnamespace=6, srlimit=25).get("query", {}).get("search", [])
+    try:
+        found = api(list="search", srsearch=f'{s["title"].split(",")[0]} plan', srnamespace=6, srlimit=25).get("query", {}).get("search", [])
+    except RuntimeError:
+        found = []                                          # the search is overloaded: keep the photos, try plans another day
     plans = pick(details([f["title"] for f in found]), PLANS, lambda c: re.search(r"plan|map|karte|plano|grundriss|layout|survey", c["title"], re.I) and c["w"] >= 700 and c["mime"] in ("image/jpeg", "image/png", "image/svg+xml", "image/gif"))
     rows = []
     for kind, group in (("photo", photos), ("plan", plans)):
@@ -96,7 +106,14 @@ if __name__ == "__main__":
     for name, s in SITES.items():
         if (name in done and name not in sys.argv[1:]) or (len(sys.argv) > 1 and name not in sys.argv[1:]):
             continue
-        for old in OUT.glob(f"{name}-[0-9]*"):
-            old.unlink()
-        done[name] = one(name, s)
+        try:
+            rows = one(name, s)
+        except RuntimeError as e:
+            print(f"{name}: {e}, left for the next run", flush=True)
+            continue
+        for old in OUT.glob(f"{name}-[0-9]*"):              # only now: a failed run must not lose the pictures we had
+            if old.name not in {r["file"] for r in rows}:
+                old.unlink()
+        done = json.loads(LIST.read_text(encoding="utf-8")) if LIST.exists() else {}
+        done[name] = rows
         LIST.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")

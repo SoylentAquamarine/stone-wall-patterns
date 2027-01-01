@@ -32,7 +32,7 @@ for page in DOCS.rglob("*.html"):
         if not target.exists():
             bad.append(f"{name}: {link} is missing")
 
-js = (DOCS / "visit/places.js").read_text(encoding="utf-8")
+js = (DOCS / "visit/places.js").read_text(encoding="utf-8") + (DOCS / "visit/places-auto.js").read_text(encoding="utf-8")
 for place, img in re.findall(r"^  '?([\w-]+)'?: \{\n    name: .*?img: '([^']+)'", js, flags=re.M):
     for f in (f"visit/{img}", f"visit/data/{place}.json", f"visit/data/{place}-ground.bin", f"visit/data/{place}-far.bin", f"visit/plans/{place}.svg", f"visit/plans/{place}.pdf"):
         if not (DOCS / f).exists():

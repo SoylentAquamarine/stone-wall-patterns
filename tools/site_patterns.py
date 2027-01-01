@@ -96,7 +96,7 @@ def say_grid(r):
 
 def page(rows):
     e = html.escape
-    js = (DOCS / "visit/places.js").read_text(encoding="utf-8")
+    js = (DOCS / "visit/places.js").read_text(encoding="utf-8") + (DOCS / "visit/places-auto.js").read_text(encoding="utf-8")
     visits = set(re.findall(r"^  '?([\w-]+)'?: \{\n    name:", js, flags=re.M))
     strong = [x for x in rows if x[2].get("strength") is not None and x[2]["metres"] >= 800]
     strong.sort(key=lambda x: -x[2]["strength"])
@@ -104,8 +104,18 @@ def page(rows):
         f'<tr><th scope="row"><a href="#{n}">{e(d["title"])}</a></th><td>{e(d["where"])}</td><td class="num">{r["metres"]:,}</td><td>{say_grid(r) if r["strength"] > r["chance"] * 1.5 else "no shared direction"}</td>'
         f'<td class="num">{r["strength"]:.2f}</td><td class="num">{round(r["on_grid"] * 100)}%</td><td class="num">{str(round(r["right"] * 100)) + "%" if "right" in r else "too few"}</td></tr>' for n, d, r in strong)
     cards = []
+    pf = ROOT / "data/wire_photos.json"
+    photos = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}
+
+    def gallery(n):
+        rows = [p for p in photos.get(n, []) if (DOCS / "img/wire" / p["file"]).exists()]
+        if not rows:
+            return ""
+        fig = lambda p: (f'<figure><a href="{e(p["page"])}"><img src="img/wire/{p["file"]}" loading="lazy" alt="{e(("Plan: " if p["kind"] == "plan" else "Photo: ") + p["title"][5:].rsplit(".", 1)[0].replace("_", " "))}"></a>'
+                         f'<figcaption>{"Plan or map. " if p["kind"] == "plan" else ""}{e(p["author"])}, <a href="{e(p["license_url"] or p["page"])}">{e(p["license"])}</a>{", " + e(p["date"][:4]) if re.match(r"(1[5-9]|20)\d\d", p["date"]) else ""}</figcaption></figure>')
+        return '<h3>Photos and plans from Wikimedia Commons</h3><div class="shots6">' + "".join(fig(p) for p in rows) + "</div>"
     for n, d, r in rows:
-        facts = [f'{len(d["walls"]):,} wall lines, {d["wall_m"]:,} metres' if d["walls"] else "no wall lines mapped", f'{len(d["blocks"]):,} buildings and platforms' if d["blocks"] else ""]
+        facts = [f'{len(d["walls"]):,} wall line{"s" if len(d["walls"]) > 1 else ""}, {d["wall_m"]:,} metres' if d["walls"] else "no wall lines mapped", f'{len(d["blocks"]):,} building{"s and platforms" if len(d["blocks"]) > 1 else " or platform"}' if d["blocks"] else ""]
         if "stones" in r:
             facts.append(f'{r["stones"]:,} standing stones, usually {r["stone_gap"]} metres from the next')
         if r.get("strength") is not None:
@@ -117,7 +127,7 @@ def page(rows):
             f'<div class="pair"><figure><a href="wire/{n}-view.svg"><img src="wire/{n}-view.svg" loading="lazy" alt="Wireframe of {e(d["title"])} seen from the air"></a><figcaption>Wireframe from the air. Heights of walls and buildings are estimates.</figcaption></figure>'
             f'<figure><a href="wire/{n}-plan.svg"><img src="wire/{n}-plan.svg" loading="lazy" alt="Plan of {e(d["title"])} from straight above"></a><figcaption>Plan, north up, with height lines every {d["contour"]:g} m.</figcaption></figure>'
             + (f'<figure class="rose"><img src="wire/{n}-rose.svg" loading="lazy" alt="Compass rose of wall directions at {e(d["title"])}"><figcaption>Which way the lines point. Red: the shared grid.</figcaption></figure>' if has_rose else "")
-            + f'</div><p>{links}</p></div></section>')
+            + f'</div>{gallery(n)}<p>{links}</p></div></section>')
     nav = " ".join(f'<a href="#{n}">{e(d["title"])}</a>' for n, d, r in rows)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -131,9 +141,10 @@ def page(rows):
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.pair{{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;align-items:start;margin:1rem 0}}.pair figure{{margin:0}}.pair figure:first-child{{grid-column:1/-1}}.pair .rose{{max-width:22rem}}.pair img{{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:#f4f7f9;border:1px solid #c9d5dd}}
+html{{scroll-behavior:auto}}.pair img{{height:auto}}.pair{{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;align-items:start;margin:1rem 0}}.pair figure{{margin:0}}.pair figure:first-child{{grid-column:1/-1}}.pair .rose{{max-width:22rem}}.pair img{{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;background:#f4f7f9;border:1px solid #c9d5dd}}
 @media(max-width:900px){{.pair{{grid-template-columns:1fr}}.pair .rose{{max-width:20rem}}}}
 table.pat{{border-collapse:collapse;width:100%;font-size:.95rem}}table.pat th,table.pat td{{text-align:left;padding:.4rem .6rem;border-bottom:1px solid #c9d5dd}}table.pat .num{{text-align:right;font-variant-numeric:tabular-nums}}.scroll{{overflow-x:auto}}
+.shots6{{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:.6rem 0 1.2rem}}.shots6 figure{{margin:0}}.shots6 img{{width:100%;height:11rem;object-fit:cover;display:block}}.shots6 figcaption{{font-size:.8rem}}
 .jump{{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-family:"Familjen Grotesk",sans-serif}}
 </style>
 </head>
@@ -146,6 +157,7 @@ table.pat{{border-collapse:collapse;width:100%;font-size:.95rem}}table.pat th,ta
 <section class="pale"><div class="wrap">
   <h2>How these were made</h2>
   <p>Every line is a wall, a building side or a standing stone that volunteers traced into <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, placed on land heights from the Copernicus satellites. Nothing was drawn by hand, so one program draws every site the same way, and the drawings join up with no seams. The plan shows positions. In the wireframe, heights come from the map where it gives them. Otherwise they are our estimates, such as one height for every free-standing wall at a site.</p>
+  <p>Under each drawing are photos and plans that other people have shared on Wikimedia Commons under free licences. A program picked them by where they were taken, so a few may show something nearby instead. Click one to see its full page and credit.</p>
   <p>These are today's remains as mapped, including some modern walls. Where a site looks empty, nobody has mapped it in detail yet. <a href="sources.html">See the sources</a>.</p>
   <p class="jump">{nav}</p>
 </div></section>
@@ -160,6 +172,10 @@ table.pat{{border-collapse:collapse;width:100%;font-size:.95rem}}table.pat th,ta
 </body>
 </html>
 '''
+    def sized(m):                                          # tell the browser each drawing's shape, so links to a site land in the right place
+        box = re.search(r'viewBox="\S+ \S+ (\S+) (\S+)"', (DOCS / m[1]).read_text(encoding="utf-8")[:300])
+        return f'<img src="{m[1]}" width="{float(box[1]):.0f}" height="{float(box[2]):.0f}"' if box else m[0]
+    doc = re.sub(r'<img src="(wire/[^"]+\.svg)"', sized, doc)
     (DOCS / "wires.html").write_text(doc, encoding="utf-8")
 
 

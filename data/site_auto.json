@@ -1,0 +1,5966 @@
+{
+ "teotihuacan": {
+  "name": "Teotihuacan",
+  "where": "Mexico",
+  "img": "auto/teotihuacan.jpg",
+  "look": {
+   "half": 820
+  },
+  "half": 820,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Teotihuacan",
+    "at": [
+     315.7,
+     451.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Teotihuacan, in Mexico! This world is built from the open map. It has 79 buildings and 86 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Teotihuacan, en México! Este mundo está hecho con el mapa abierto. Tiene 79 edificios y 86 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Pyramid of the Sun",
+    "at": [
+     37.7,
+     -120.6
+    ],
+    "look": [
+     100.5,
+     -321.7,
+     32.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of the Sun. Its outline is about 276 by 272 metres. In our model it is 65 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Pyramid of the Sun. Su contorno mide unos 276 por 272 metros. En nuestro modelo mide 65 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Superimposed Buildings",
+    "at": [
+     -311.8,
+     227.4
+    ],
+    "look": [
+     -395.4,
+     288.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Superimposed Buildings. Its outline is about 174 by 105 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Superimposed Buildings. Su contorno mide unos 174 por 105 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Conjunto Plaza Oeste",
+    "at": [
+     -271.9,
+     90.6
+    ],
+    "look": [
+     -351.7,
+     117.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Conjunto Plaza Oeste. Its outline is about 135 by 124 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Conjunto Plaza Oeste. Su contorno mide unos 135 por 124 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "El Palacio de Xalla",
+    "at": [
+     298.9,
+     -651.5
+    ],
+    "look": [
+     325.2,
+     -709.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place El Palacio de Xalla. Its outline is about 99 by 97 metres.",
+    "es": "El mapa llama a este lugar El Palacio de Xalla. Su contorno mide unos 99 por 97 metros."
+   },
+   {
+    "name": "Palace of the Sun",
+    "at": [
+     -40.3,
+     -417.7
+    ],
+    "look": [
+     -46.4,
+     -481.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Palace of the Sun. Its outline is about 94 by 84 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Palace of the Sun. Su contorno mide unos 94 por 84 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Grupo Viking",
+    "at": [
+     -128.8,
+     0.6
+    ],
+    "look": [
+     -188.2,
+     0.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Grupo Viking. Its outline is about 91 by 84 metres.",
+    "es": "El mapa llama a este lugar Grupo Viking. Su contorno mide unos 91 por 84 metros."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -360.8,
+     360.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 16 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 16 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 86 wall lines, with a tour written from the map."
+ },
+ "carnac": {
+  "name": "Carnac, the Ménec stones",
+  "where": "France",
+  "img": "auto/carnac.jpg",
+  "look": {
+   "green": true,
+   "stone": 1.6
+  },
+  "half": 575,
+  "wall": 1.2,
+  "stops": [
+   {
+    "name": "Carnac, the Ménec stones",
+    "at": [
+     221.4,
+     316.2
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Carnac, the Ménec stones, in France! This world is built from the open map. It has 560 buildings and 50 wall lines, on real ground heights. The map also marks 1,068 standing stones. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Carnac, the Ménec stones, en Francia! Este mundo está hecho con el mapa abierto. Tiene 560 edificios y 50 líneas de muro, sobre alturas reales del terreno. El mapa también marca 1 068 piedras en pie. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Chapelle Saint-Michel",
+    "at": [
+     452.4,
+     334.7
+    ],
+    "look": [
+     471.8,
+     349.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Chapelle Saint-Michel. Its outline is about 20 by 12 metres.",
+    "es": "El mapa llama a este lugar Chapelle Saint-Michel. Su contorno mide unos 20 por 12 metros."
+   },
+   {
+    "name": "Where the stones stand closest",
+    "at": [
+     -65.4,
+     -205.4
+    ],
+    "look": [
+     -72.0,
+     -226.2,
+     1.5
+    ],
+    "up": 1.7,
+    "en": "The standing stones are closest together here. Each one is at its mapped spot. Their shapes are our own simple sketches.",
+    "es": "Aquí las piedras están más juntas. Cada una está en su lugar del mapa. Sus formas son bocetos sencillos nuestros."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     470.1,
+     -416.6
+    ],
+    "look": [
+     497.6,
+     -441.0,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -253.0,
+     253.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 50 wall lines, 1,068 standing stones, with a tour written from the map."
+ },
+ "chichen-itza": {
+  "name": "Chichén Itzá",
+  "where": "Mexico",
+  "img": "auto/chichen-itza.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 506,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Chichén Itzá",
+    "at": [
+     194.8,
+     278.3
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Chichén Itzá, in Mexico! This world is built from the open map. It has 64 buildings and 58 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Chichén Itzá, en México! Este mundo está hecho con el mapa abierto. Tiene 64 edificios y 58 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Temple of Kukulcán",
+    "at": [
+     15.3,
+     -76.6
+    ],
+    "look": [
+     30.6,
+     -153.2,
+     15.0
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Kukulcán. Its outline is about 74 by 74 metres. In our model it is 30 metres tall. That height comes from the map.",
+    "es": "El mapa llama a este lugar Temple of Kukulcán. Su contorno mide unos 74 por 74 metros. En nuestro modelo mide 30 metros de alto. Esa altura viene del mapa."
+   },
+   {
+    "name": "Group of the Thousand Columns",
+    "at": [
+     83.8,
+     -48.2
+    ],
+    "look": [
+     199.4,
+     -114.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Group of the Thousand Columns. Its outline is about 239 by 187 metres.",
+    "es": "El mapa llama a este lugar Group of the Thousand Columns. Su contorno mide unos 239 por 187 metros."
+   },
+   {
+    "name": "Juego de Pelota",
+    "at": [
+     -79.5,
+     -219.7
+    ],
+    "look": [
+     -116.4,
+     -321.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Juego de Pelota. Its outline is about 188 by 107 metres.",
+    "es": "El mapa llama a este lugar Juego de Pelota. Su contorno mide unos 188 por 107 metros."
+   },
+   {
+    "name": "The Observatory or Caracol",
+    "at": [
+     -148.7,
+     207.0
+    ],
+    "look": [
+     -187.0,
+     260.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Observatory or Caracol. Its outline is about 98 by 90 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Observatory or Caracol. Su contorno mide unos 98 por 90 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Market",
+    "at": [
+     144.5,
+     44.3
+    ],
+    "look": [
+     212.2,
+     65.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Market. Its outline is about 108 by 57 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Market. Su contorno mide unos 108 por 57 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Nuns House",
+    "at": [
+     -215.0,
+     334.0
+    ],
+    "look": [
+     -242.9,
+     377.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Nuns House. Its outline is about 70 by 51 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Nuns House. Su contorno mide unos 70 por 51 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -222.6,
+     222.6
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 18 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 18 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 58 wall lines, with a tour written from the map."
+ },
+ "karnak": {
+  "name": "Karnak",
+  "where": "Egypt",
+  "img": "auto/karnak.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 495,
+  "wall": 8,
+  "stops": [
+   {
+    "name": "Karnak",
+    "at": [
+     190.6,
+     272.2
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Karnak, in Egypt! This world is built from the open map. It has 100 buildings and 79 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Karnak, en Egipto! Este mundo está hecho con el mapa abierto. Tiene 100 edificios y 79 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Temple of Montu",
+    "at": [
+     146.2,
+     -131.4
+    ],
+    "look": [
+     239.5,
+     -215.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Montu. Its outline is about 223 by 216 metres.",
+    "es": "El mapa llama a este lugar Temple of Montu. Su contorno mide unos 223 por 216 metros."
+   },
+   {
+    "name": "south exterior wall",
+    "at": [
+     -6.6,
+     -6.2
+    ],
+    "look": [
+     62.9,
+     59.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place south exterior wall. Its outline is about 157 by 85 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar south exterior wall. Su contorno mide unos 157 por 85 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Great Hypostyle Hall",
+    "at": [
+     7.9,
+     11.0
+    ],
+    "look": [
+     -34.2,
+     -47.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Hypostyle Hall. Its outline is about 116 by 94 metres.",
+    "es": "El mapa llama a este lugar Great Hypostyle Hall. Su contorno mide unos 116 por 94 metros."
+   },
+   {
+    "name": "north exterior wall",
+    "at": [
+     37.0,
+     -5.5
+    ],
+    "look": [
+     119.3,
+     -17.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place north exterior wall. Its outline is about 133 by 67 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar north exterior wall. Su contorno mide unos 133 por 67 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Temple of Akhmenu",
+    "at": [
+     85.4,
+     29.1
+    ],
+    "look": [
+     140.3,
+     47.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Akhmenu. Its outline is about 88 by 70 metres.",
+    "es": "El mapa llama a este lugar Temple of Akhmenu. Su contorno mide unos 88 por 70 metros."
+   },
+   {
+    "name": "Temple of Khonsu",
+    "at": [
+     -197.3,
+     124.3
+    ],
+    "look": [
+     -241.5,
+     152.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Khonsu. Its outline is about 71 by 58 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of Khonsu. Su contorno mide unos 71 por 58 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -217.8,
+     217.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 28 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 28 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 79 wall lines, with a tour written from the map."
+ },
+ "abydos": {
+  "name": "Abydos, with the Osireion",
+  "where": "Egypt",
+  "img": "auto/abydos.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 300,
+  "wall": 5,
+  "stops": [
+   {
+    "name": "Abydos, with the Osireion",
+    "at": [
+     115.5,
+     165.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Abydos, with the Osireion, in Egypt! This world is built from the open map. It has 8 buildings and 6 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Abydos, with the Osireion, en Egipto! Este mundo está hecho con el mapa abierto. Tiene 8 edificios y 6 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Osireion",
+    "at": [
+     -32.5,
+     48.3
+    ],
+    "look": [
+     -57.1,
+     84.9,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Osireion. Its outline is about 50 by 48 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Osireion. Su contorno mide unos 50 por 48 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Abydos",
+    "at": [
+     -0.1,
+     -0.2
+    ],
+    "look": [
+     -7.3,
+     -12.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Abydos.",
+    "es": "El mapa llama a este lugar Abydos."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -132.0,
+     132.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 36 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 36 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 6 wall lines, with a tour written from the map."
+ },
+ "persepolis": {
+  "name": "Persepolis",
+  "where": "Iran",
+  "img": "auto/persepolis.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 420,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Persepolis",
+    "at": [
+     161.7,
+     231.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Persepolis, in Iran! This world is built from the open map. It has 25 buildings and 15 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Persepolis, en Irán! Este mundo está hecho con el mapa abierto. Tiene 25 edificios y 15 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Apadana",
+    "at": [
+     -108.4,
+     23.4
+    ],
+    "look": [
+     -201.7,
+     43.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Apadana. Its outline is about 157 by 142 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Apadana. Su contorno mide unos 157 por 142 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Imperial Treasury",
+    "at": [
+     2.0,
+     17.3
+    ],
+    "look": [
+     13.2,
+     116.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Imperial Treasury. Its outline is about 166 by 124 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Imperial Treasury. Su contorno mide unos 166 por 124 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hall of 32 Columns",
+    "at": [
+     23.1,
+     52.7
+    ],
+    "look": [
+     -21.2,
+     -48.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hall of 32 Columns. Its outline is about 187 by 96 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hall of 32 Columns. Su contorno mide unos 187 por 96 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Queen Palace",
+    "at": [
+     -43.8,
+     100.4
+    ],
+    "look": [
+     -78.8,
+     180.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Queen Palace. Its outline is about 142 by 125 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Queen Palace. Su contorno mide unos 142 por 125 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hall of 100 Columns",
+    "at": [
+     4.0,
+     -1.6
+    ],
+    "look": [
+     -55.1,
+     22.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hall of 100 Columns. Its outline is about 94 by 94 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hall of 100 Columns. Su contorno mide unos 94 por 94 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hadish Palace of Xerxes I.",
+    "at": [
+     -97.2,
+     123.8
+    ],
+    "look": [
+     -134.5,
+     171.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hadish Palace of Xerxes I.. Its outline is about 87 by 77 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hadish Palace of Xerxes I.. Su contorno mide unos 87 por 77 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -184.8,
+     184.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 20 degrees west of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 20 grados al oeste del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 15 wall lines, with a tour written from the map."
+ },
+ "angkor-wat": {
+  "name": "Angkor Wat",
+  "where": "Cambodia",
+  "img": "auto/angkor-wat.jpg",
+  "look": {
+   "green": true,
+   "half": 800
+  },
+  "half": 800,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Angkor Wat",
+    "at": [
+     308.0,
+     440.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Angkor Wat, in Cambodia! This world is built from the open map. It has 176 buildings and 36 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Angkor Wat, en Camboya! Este mundo está hecho con el mapa abierto. Tiene 176 edificios y 36 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Angkor Wat",
+    "at": [
+     527.4,
+     -13.1
+    ],
+    "look": [
+     -44.1,
+     1.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Angkor Wat. Its outline is about 1,116 by 907 metres.",
+    "es": "El mapa llama a este lugar Angkor Wat. Su contorno mide unos 1 116 por 907 metros."
+   },
+   {
+    "name": "West Gate",
+    "at": [
+     -427.9,
+     -2.0
+    ],
+    "look": [
+     -564.7,
+     -2.7,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place West Gate. Its outline is about 235 by 38 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar West Gate. Su contorno mide unos 235 por 38 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Cruciform Galleries",
+    "at": [
+     -45.1,
+     1.9
+    ],
+    "look": [
+     -96.6,
+     4.1,
+     2.0
+    ],
+    "up": 2,
+    "en": "The map names this place Cruciform Galleries. Its outline is about 68 by 31 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Cruciform Galleries. Su contorno mide unos 68 por 31 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "East Gate",
+    "at": [
+     430.7,
+     12.2
+    ],
+    "look": [
+     473.2,
+     13.4,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place East Gate. Its outline is about 46 by 39 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar East Gate. Su contorno mide unos 46 por 39 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "North Gate",
+    "at": [
+     -5.1,
+     -365.6
+    ],
+    "look": [
+     -5.6,
+     -402.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place North Gate. Its outline is about 41 by 28 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar North Gate. Su contorno mide unos 41 por 28 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "South Gate",
+    "at": [
+     -7.0,
+     372.0
+    ],
+    "look": [
+     -7.7,
+     408.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place South Gate. Its outline is about 40 by 28 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar South Gate. Su contorno mide unos 40 por 28 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -352.0,
+     352.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to true north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a el norte verdadero."
+   }
+  ],
+  "blurb": "Built from the open map: 36 wall lines, with a tour written from the map."
+ },
+ "borobudur": {
+  "name": "Borobudur",
+  "where": "Java, Indonesia",
+  "img": "auto/borobudur.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 120,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Borobudur",
+    "at": [
+     46.2,
+     66.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Borobudur, in Java, Indonesia! This world is built from the open map. It has 74 buildings and 12 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Borobudur, en Java, Indonesia! Este mundo está hecho con el mapa abierto. Tiene 74 edificios y 12 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Borobudur Temple",
+    "at": [
+     -5.2,
+     75.2
+    ],
+    "look": [
+     0.5,
+     -7.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Borobudur Temple. Its outline is about 126 by 126 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Borobudur Temple. Su contorno mide unos 126 por 126 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -52.8,
+     52.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to true north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a el norte verdadero."
+   }
+  ],
+  "blurb": "Built from the open map: 12 wall lines, with a tour written from the map."
+ },
+ "osaka-castle": {
+  "name": "Osaka Castle",
+  "where": "Japan",
+  "img": "auto/osaka-castle.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 600,
+  "wall": 6,
+  "stops": [
+   {
+    "name": "Osaka Castle",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Osaka Castle, in Japan! This world is built from the open map. It has 270 buildings and 145 wall lines, on real ground heights. The map also marks 4 standing stones. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Osaka Castle, en Japón! Este mundo está hecho con el mapa abierto. Tiene 270 edificios y 145 líneas de muro, sobre alturas reales del terreno. El mapa también marca 4,0 piedras en pie. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Osaka Castle",
+    "at": [
+     213.5,
+     -393.0
+    ],
+    "look": [
+     -21.0,
+     38.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Osaka Castle. Its outline is about 954 by 904 metres.",
+    "es": "El mapa llama a este lugar Osaka Castle. Su contorno mide unos 954 por 904 metros."
+   },
+   {
+    "name": "South Outer Moat",
+    "at": [
+     -2.5,
+     41.9
+    ],
+    "look": [
+     -22.5,
+     372.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place South Outer Moat. Its outline is about 634 by 234 metres.",
+    "es": "El mapa llama a este lugar South Outer Moat. Su contorno mide unos 634 por 234 metros."
+   },
+   {
+    "name": "Inner Moat",
+    "at": [
+     -205.3,
+     -6.4
+    ],
+    "look": [
+     25.9,
+     0.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Inner Moat. Its outline is about 435 by 321 metres.",
+    "es": "El mapa llama a este lugar Inner Moat. Su contorno mide unos 435 por 321 metros."
+   },
+   {
+    "name": "West outer moat",
+    "at": [
+     -123.5,
+     2.9
+    ],
+    "look": [
+     -363.9,
+     8.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place West outer moat. Its outline is about 453 by 269 metres.",
+    "es": "El mapa llama a este lugar West outer moat. Su contorno mide unos 453 por 269 metros."
+   },
+   {
+    "name": "East Outer Moat",
+    "at": [
+     93.6,
+     22.1
+    ],
+    "look": [
+     338.6,
+     80.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place East Outer Moat. Its outline is about 476 by 233 metres.",
+    "es": "El mapa llama a este lugar East Outer Moat. Su contorno mide unos 476 por 233 metros."
+   },
+   {
+    "name": "Tamon-yagura Turret",
+    "at": [
+     -204.3,
+     202.0
+    ],
+    "look": [
+     -242.1,
+     239.4,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Tamon-yagura Turret. Its outline is about 68 by 47 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tamon-yagura Turret. Su contorno mide unos 68 por 47 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 85 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 85 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 145 wall lines, 4 standing stones, with a tour written from the map."
+ },
+ "avebury": {
+  "name": "Avebury",
+  "where": "England",
+  "img": "auto/avebury.jpg",
+  "look": {
+   "green": true,
+   "stone": 3.2
+  },
+  "half": 355,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Avebury",
+    "at": [
+     136.7,
+     195.3
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Avebury, in England! This world is built from the open map. It has 69 buildings and 52 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Avebury, en Inglaterra! Este mundo está hecho con el mapa abierto. Tiene 69 edificios y 52 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Avebury Manor",
+    "at": [
+     -186.8,
+     -76.3
+    ],
+    "look": [
+     -219.5,
+     -89.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Avebury Manor. Its outline is about 43 by 34 metres.",
+    "es": "El mapa llama a este lugar Avebury Manor. Su contorno mide unos 43 por 34 metros."
+   },
+   {
+    "name": "St James's Church",
+    "at": [
+     -102.1,
+     -38.9
+    ],
+    "look": [
+     -134.4,
+     -51.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place St James's Church. Its outline is about 30 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar St James's Church. Su contorno mide unos 30 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Avebury Chapel",
+    "at": [
+     126.3,
+     -15.0
+    ],
+    "look": [
+     150.8,
+     -17.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Avebury Chapel. Its outline is about 21 by 14 metres.",
+    "es": "El mapa llama a este lugar Avebury Chapel. Su contorno mide unos 21 por 14 metros."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -156.2,
+     156.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 78 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 78 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 52 wall lines, with a tour written from the map."
+ },
+ "hattusa": {
+  "name": "Hattusa",
+  "where": "Turkey",
+  "img": "auto/hattusa.jpg",
+  "look": {
+   "half": 800
+  },
+  "half": 800,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Hattusa",
+    "at": [
+     308.0,
+     440.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Hattusa, in Turkey! This world is built from the open map. It has 234 buildings and 1,216 wall lines, on real ground heights. The map also marks 1 standing stones. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Hattusa, en Turquía! Este mundo está hecho con el mapa abierto. Tiene 234 edificios y 1 216 líneas de muro, sobre alturas reales del terreno. El mapa también marca 1,0 piedras en pie. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Inner Court",
+    "at": [
+     -119.8,
+     -623.1
+    ],
+    "look": [
+     -127.5,
+     -663.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Inner Court. Its outline is about 43 by 40 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Inner Court. Su contorno mide unos 43 por 40 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Lion Gate",
+    "at": [
+     -561.2,
+     409.4
+    ],
+    "look": [
+     -588.1,
+     429.1,
+     6.0
+    ],
+    "up": 2,
+    "en": "The map names this place Lion Gate. Its outline is about 17 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Lion Gate. Su contorno mide unos 17 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "King Gate",
+    "at": [
+     469.1,
+     495.7
+    ],
+    "look": [
+     492.0,
+     519.8,
+     6.0
+    ],
+    "up": 2,
+    "en": "The map names this place King Gate. Its outline is about 17 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar King Gate. Su contorno mide unos 17 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Lower Western Gate",
+    "at": [
+     -394.1,
+     -417.9
+    ],
+    "look": [
+     -416.1,
+     -441.2,
+     6.0
+    ],
+    "up": 2,
+    "en": "The map names this place Lower Western Gate. Its outline is about 14 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Lower Western Gate. Su contorno mide unos 14 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Main entrance",
+    "at": [
+     -111.6,
+     -563.1
+    ],
+    "look": [
+     -116.8,
+     -589.3,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Main entrance. Its outline is about 15 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Main entrance. Su contorno mide unos 15 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Lion basin",
+    "at": [
+     -105.7,
+     -528.4
+    ],
+    "look": [
+     -108.8,
+     -544.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Lion basin. Its outline is about 4.0 by 2.1 metres.",
+    "es": "El mapa llama a este lugar Lion basin. Su contorno mide unos 4,0 por 2,1 metros."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -352.0,
+     352.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 84 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 84 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 1,216 wall lines, 1 standing stones, with a tour written from the map."
+ },
+ "delphi": {
+  "name": "Delphi",
+  "where": "Greece",
+  "img": "auto/delphi.jpg",
+  "look": {},
+  "half": 146,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Delphi",
+    "at": [
+     56.2,
+     80.3
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Delphi, in Greece! This world is built from the open map. It has 36 buildings and 42 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Delphi, en Grecia! Este mundo está hecho con el mapa abierto. Tiene 36 edificios y 42 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Sacred Way",
+    "at": [
+     -58.5,
+     -28.6
+    ],
+    "look": [
+     23.5,
+     11.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Sacred Way. Its outline is about 149 by 113 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Sacred Way. Su contorno mide unos 149 por 113 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "West Stoa",
+    "at": [
+     -60.6,
+     21.2
+    ],
+    "look": [
+     -106.8,
+     37.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place West Stoa. Its outline is about 65 by 46 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar West Stoa. Su contorno mide unos 65 por 46 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Theatre of Delphi",
+    "at": [
+     -30.3,
+     -13.6
+    ],
+    "look": [
+     -70.0,
+     -31.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Theatre of Delphi. Its outline is about 54 by 53 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Theatre of Delphi. Su contorno mide unos 54 por 53 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Stoa of Attalus",
+    "at": [
+     22.8,
+     -47.6
+    ],
+    "look": [
+     36.9,
+     -76.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Stoa of Attalus. Its outline is about 32 by 20 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Stoa of Attalus. Su contorno mide unos 32 por 20 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hellenistic Stoa",
+    "at": [
+     52.9,
+     27.4
+    ],
+    "look": [
+     75.8,
+     39.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hellenistic Stoa. Its outline is about 18 by 15 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hellenistic Stoa. Su contorno mide unos 18 por 15 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Treasury of the Thebans",
+    "at": [
+     -6.7,
+     60.0
+    ],
+    "look": [
+     -9.3,
+     83.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Treasury of the Thebans. Its outline is about 13 by 11 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Treasury of the Thebans. Su contorno mide unos 13 por 11 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -64.2,
+     64.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 79 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 79 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 42 wall lines, with a tour written from the map."
+ },
+ "pisac": {
+  "name": "Pisac",
+  "where": "Peru",
+  "img": "auto/pisac.jpg",
+  "look": {},
+  "half": 520,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Pisac",
+    "at": [
+     200.2,
+     286.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Pisac, in Peru! This world is built from the open map. It has 53 buildings and 74 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Pisac, en Perú! Este mundo está hecho con el mapa abierto. Tiene 53 edificios y 74 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Q'allaqasa",
+    "at": [
+     -18.8,
+     -16.6
+    ],
+    "look": [
+     -29.3,
+     -25.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Q'allaqasa.",
+    "es": "El mapa llama a este lugar Q'allaqasa."
+   },
+   {
+    "name": "Pisaq",
+    "at": [
+     -7.7,
+     -88.0
+    ],
+    "look": [
+     -8.9,
+     -101.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pisaq.",
+    "es": "El mapa llama a este lugar Pisaq."
+   },
+   {
+    "name": "Qantusraqay",
+    "at": [
+     253.0,
+     -177.1
+    ],
+    "look": [
+     264.5,
+     -185.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Qantusraqay.",
+    "es": "El mapa llama a este lugar Qantusraqay."
+   },
+   {
+    "name": "Q'allaqasa Fountain",
+    "at": [
+     -24.4,
+     -132.9
+    ],
+    "look": [
+     -26.9,
+     -146.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Q'allaqasa Fountain.",
+    "es": "El mapa llama a este lugar Q'allaqasa Fountain."
+   },
+   {
+    "name": "Llaqta qawarina",
+    "at": [
+     20.1,
+     369.2
+    ],
+    "look": [
+     20.9,
+     383.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Llaqta qawarina.",
+    "es": "El mapa llama a este lugar Llaqta qawarina."
+   },
+   {
+    "name": "Pisac ruins entrance",
+    "at": [
+     259.9,
+     -234.5
+    ],
+    "look": [
+     270.3,
+     -243.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pisac ruins entrance.",
+    "es": "El mapa llama a este lugar Pisac ruins entrance."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -228.8,
+     228.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 74 wall lines, with a tour written from the map."
+ },
+ "ollantaytambo": {
+  "name": "Ollantaytambo",
+  "where": "Peru",
+  "img": "auto/ollantaytambo.jpg",
+  "look": {},
+  "half": 182,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Ollantaytambo",
+    "at": [
+     70.1,
+     100.1
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Ollantaytambo, in Peru! This world is built from the open map. It has 13 buildings and 44 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Ollantaytambo, en Perú! Este mundo está hecho con el mapa abierto. Tiene 13 edificios y 44 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Inkawatana",
+    "at": [
+     -61.3,
+     -101.2
+    ],
+    "look": [
+     -78.3,
+     -129.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Inkawatana. Its outline is about 32 by 27 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Inkawatana. Su contorno mide unos 32 por 27 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Diez Hornacinas",
+    "at": [
+     -56.7,
+     94.7
+    ],
+    "look": [
+     -63.9,
+     106.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Diez Hornacinas.",
+    "es": "El mapa llama a este lugar Diez Hornacinas."
+   },
+   {
+    "name": "Fuente Ceremonial",
+    "at": [
+     86.2,
+     42.6
+    ],
+    "look": [
+     98.8,
+     48.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Fuente Ceremonial.",
+    "es": "El mapa llama a este lugar Fuente Ceremonial."
+   },
+   {
+    "name": "\"Zona Militar\"",
+    "at": [
+     -101.8,
+     56.9
+    ],
+    "look": [
+     -114.0,
+     63.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place \"Zona Militar\".",
+    "es": "El mapa llama a este lugar \"Zona Militar\"."
+   },
+   {
+    "name": "Inka Misana",
+    "at": [
+     130.5,
+     -56.4
+    ],
+    "look": [
+     143.4,
+     -62.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Inka Misana.",
+    "es": "El mapa llama a este lugar Inka Misana."
+   },
+   {
+    "name": "Qolqas",
+    "at": [
+     87.2,
+     -101.9
+    ],
+    "look": [
+     96.3,
+     -112.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Qolqas.",
+    "es": "El mapa llama a este lugar Qolqas."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -80.1,
+     80.1
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 37 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 37 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 44 wall lines, with a tour written from the map."
+ },
+ "baalbek": {
+  "name": "Baalbek",
+  "where": "Lebanon",
+  "img": "auto/baalbek.jpg",
+  "look": {},
+  "half": 243,
+  "wall": 6,
+  "stops": [
+   {
+    "name": "Baalbek",
+    "at": [
+     93.6,
+     133.7
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Baalbek, in Lebanon! This world is built from the open map. It has 217 buildings and 34 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Baalbek, en el Líbano! Este mundo está hecho con el mapa abierto. Tiene 217 edificios y 34 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Great Court",
+    "at": [
+     10.7,
+     19.5
+    ],
+    "look": [
+     -23.9,
+     -43.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Court. Its outline is about 116 by 113 metres.",
+    "es": "El mapa llama a este lugar Great Court. Su contorno mide unos 116 por 113 metros."
+   },
+   {
+    "name": "Temple of Jupiter",
+    "at": [
+     -54.7,
+     -7.9
+    ],
+    "look": [
+     -119.0,
+     -17.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Jupiter. Its outline is about 102 by 71 metres.",
+    "es": "El mapa llama a este lugar Temple of Jupiter. Su contorno mide unos 102 por 71 metros."
+   },
+   {
+    "name": "Hexagonal forecourt",
+    "at": [
+     23.1,
+     -27.6
+    ],
+    "look": [
+     51.0,
+     -61.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hexagonal forecourt. Its outline is about 59 by 57 metres.",
+    "es": "El mapa llama a este lugar Hexagonal forecourt. Su contorno mide unos 59 por 57 metros."
+   },
+   {
+    "name": "Temple of Bacchus",
+    "at": [
+     -30.7,
+     29.6
+    ],
+    "look": [
+     -64.3,
+     61.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Bacchus. Its outline is about 65 by 48 metres.",
+    "es": "El mapa llama a este lugar Temple of Bacchus. Su contorno mide unos 65 por 48 metros."
+   },
+   {
+    "name": "Temple of Venus",
+    "at": [
+     111.5,
+     54.3
+    ],
+    "look": [
+     140.2,
+     68.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Venus. Its outline is about 30 by 27 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of Venus. Su contorno mide unos 30 por 27 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "St. Georges Church",
+    "at": [
+     20.3,
+     163.0
+    ],
+    "look": [
+     23.9,
+     192.0,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place St. Georges Church. Its outline is about 20 by 18 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar St. Georges Church. Su contorno mide unos 20 por 18 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -106.9,
+     106.9
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 34 wall lines, with a tour written from the map."
+ },
+ "alatri": {
+  "name": "Alatri",
+  "where": "Italy",
+  "img": "auto/alatri.jpg",
+  "look": {},
+  "half": 306,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Alatri",
+    "at": [
+     117.8,
+     168.3
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Alatri, in Italy! This world is built from the open map. It has 82 buildings and 106 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Alatri, en Italia! Este mundo está hecho con el mapa abierto. Tiene 82 edificios y 106 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Monastero della Santissima Annunziata",
+    "at": [
+     -69.2,
+     -152.2
+    ],
+    "look": [
+     -90.5,
+     -198.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Monastero della Santissima Annunziata. Its outline is about 74 by 56 metres.",
+    "es": "El mapa llama a este lugar Monastero della Santissima Annunziata. Su contorno mide unos 74 por 56 metros."
+   },
+   {
+    "name": "Collegiata di Santa Maria Maggiore",
+    "at": [
+     -66.8,
+     -41.5
+    ],
+    "look": [
+     -107.3,
+     -66.7,
+     8.0
+    ],
+    "up": 2,
+    "en": "The map names this place Collegiata di Santa Maria Maggiore. Its outline is about 39 by 29 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Collegiata di Santa Maria Maggiore. Su contorno mide unos 39 por 29 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Saint Paul the Apostle Co-Cathedral",
+    "at": [
+     20.0,
+     38.1
+    ],
+    "look": [
+     43.4,
+     82.8,
+     8.0
+    ],
+    "up": 2,
+    "en": "The map names this place Saint Paul the Apostle Co-Cathedral. Its outline is about 44 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Saint Paul the Apostle Co-Cathedral. Su contorno mide unos 44 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Chiesa di San Francesco",
+    "at": [
+     -66.1,
+     -8.5
+    ],
+    "look": [
+     -110.5,
+     -14.2,
+     8.0
+    ],
+    "up": 2,
+    "en": "The map names this place Chiesa di San Francesco. Its outline is about 33 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Chiesa di San Francesco. Su contorno mide unos 33 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "San Silvestro",
+    "at": [
+     154.2,
+     211.0
+    ],
+    "look": [
+     179.0,
+     244.9,
+     8.0
+    ],
+    "up": 2,
+    "en": "The map names this place San Silvestro. Its outline is about 27 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar San Silvestro. Su contorno mide unos 27 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Chiesa dei Padri Scolopi",
+    "at": [
+     -34.6,
+     -67.7
+    ],
+    "look": [
+     -52.8,
+     -103.2,
+     8.0
+    ],
+    "up": 2,
+    "en": "The map names this place Chiesa dei Padri Scolopi. Its outline is about 23 by 23 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Chiesa dei Padri Scolopi. Su contorno mide unos 23 por 23 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -134.6,
+     134.6
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 106 wall lines, with a tour written from the map."
+ },
+ "norba": {
+  "name": "Norba",
+  "where": "Italy",
+  "img": "auto/norba.jpg",
+  "look": {},
+  "half": 420,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Norba",
+    "at": [
+     161.7,
+     231.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Norba, in Italy! This world is built from the open map. It has 100 buildings and 20 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Norba, en Italia! Este mundo está hecho con el mapa abierto. Tiene 100 edificios y 20 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Major Acropolis",
+    "at": [
+     0.3,
+     -161.3
+    ],
+    "look": [
+     0.4,
+     -214.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Major Acropolis. Its outline is about 78 by 65 metres.",
+    "es": "El mapa llama a este lugar Major Acropolis. Su contorno mide unos 78 por 65 metros."
+   },
+   {
+    "name": "Temple of Juno",
+    "at": [
+     -324.7,
+     107.5
+    ],
+    "look": [
+     -365.0,
+     120.8,
+     5.0
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Juno. Its outline is about 39 by 37 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of Juno. Su contorno mide unos 39 por 37 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Roman baths",
+    "at": [
+     -118.5,
+     -20.2
+    ],
+    "look": [
+     -156.6,
+     -26.7,
+     2.5
+    ],
+    "up": 2,
+    "en": "The map names this place Roman baths. Its outline is about 40 by 34 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Roman baths. Su contorno mide unos 40 por 34 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Tempio Maggiore",
+    "at": [
+     78.0,
+     135.7
+    ],
+    "look": [
+     93.8,
+     163.2,
+     2.5
+    ],
+    "up": 2,
+    "en": "The map names this place Tempio Maggiore. Its outline is about 26 by 23 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tempio Maggiore. Su contorno mide unos 26 por 23 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "La Loggia",
+    "at": [
+     187.8,
+     -159.3
+    ],
+    "look": [
+     209.1,
+     -177.4,
+     2.5
+    ],
+    "up": 2,
+    "en": "The map names this place La Loggia. Its outline is about 19 by 18 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar La Loggia. Su contorno mide unos 19 por 18 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -184.8,
+     184.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 20 wall lines, with a tour written from the map."
+ },
+ "great-zimbabwe": {
+  "name": "Great Zimbabwe",
+  "where": "Zimbabwe",
+  "img": "auto/great-zimbabwe.jpg",
+  "look": {},
+  "half": 449,
+  "wall": 5,
+  "stops": [
+   {
+    "name": "Great Zimbabwe",
+    "at": [
+     172.9,
+     247.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Great Zimbabwe, in Zimbabwe! This world is built from the open map. It has 4 buildings and 23 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Great Zimbabwe, en Zimbabue! Este mundo está hecho con el mapa abierto. Tiene 4 edificios y 23 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Great Enclosure",
+    "at": [
+     -77.4,
+     249.3
+    ],
+    "look": [
+     -95.2,
+     306.7,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Great Enclosure. Its outline is about 81 by 80 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Great Enclosure. Su contorno mide unos 81 por 80 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Great Zimbabwe National Monument",
+    "at": [
+     -202.3,
+     75.3
+    ],
+    "look": [
+     -215.4,
+     80.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Zimbabwe National Monument.",
+    "es": "El mapa llama a este lugar Great Zimbabwe National Monument."
+   },
+   {
+    "name": "Hill Ruins",
+    "at": [
+     -146.0,
+     -298.0
+    ],
+    "look": [
+     -152.2,
+     -310.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hill Ruins.",
+    "es": "El mapa llama a este lugar Hill Ruins."
+   },
+   {
+    "name": "The Valley",
+    "at": [
+     116.8,
+     181.5
+    ],
+    "look": [
+     124.4,
+     193.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Valley.",
+    "es": "El mapa llama a este lugar The Valley."
+   },
+   {
+    "name": "The Hill",
+    "at": [
+     -104.4,
+     -348.0
+    ],
+    "look": [
+     -108.4,
+     -361.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Hill.",
+    "es": "El mapa llama a este lugar The Hill."
+   },
+   {
+    "name": "The Ridge",
+    "at": [
+     -213.3,
+     126.3
+    ],
+    "look": [
+     -225.3,
+     133.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Ridge.",
+    "es": "El mapa llama a este lugar The Ridge."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -197.6,
+     197.6
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 23 wall lines, with a tour written from the map."
+ },
+ "hagar-qim": {
+  "name": "Ħaġar Qim and Mnajdra",
+  "where": "Malta",
+  "img": "auto/hagar-qim.jpg",
+  "look": {},
+  "half": 330,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Ħaġar Qim and Mnajdra",
+    "at": [
+     127.1,
+     181.5
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Ħaġar Qim and Mnajdra, in Malta! This world is built from the open map. It has 7 buildings and 28 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Ħaġar Qim and Mnajdra, en Malta! Este mundo está hecho con el mapa abierto. Tiene 7 edificios y 28 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     159.0,
+     -14.1
+    ],
+    "look": [
+     195.6,
+     -17.4,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -145.2,
+     145.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 28 wall lines, with a tour written from the map."
+ },
+ "ggantija": {
+  "name": "Ġgantija",
+  "where": "Gozo, Malta",
+  "img": "auto/ggantija.jpg",
+  "look": {},
+  "half": 180,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Ġgantija",
+    "at": [
+     69.3,
+     99.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Ġgantija, in Gozo, Malta! This world is built from the open map. It has 8 buildings and 10 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Ġgantija, en Gozo, Malta! Este mundo está hecho con el mapa abierto. Tiene 8 edificios y 10 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Ix-Xagħra - Imqades",
+    "at": [
+     -129.0,
+     -136.2
+    ],
+    "look": [
+     -138.6,
+     -146.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Ix-Xagħra - Imqades.",
+    "es": "El mapa llama a este lugar Ix-Xagħra - Imqades."
+   },
+   {
+    "name": "Ġgantija Temples",
+    "at": [
+     19.3,
+     19.1
+    ],
+    "look": [
+     29.3,
+     28.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Ġgantija Temples.",
+    "es": "El mapa llama a este lugar Ġgantija Temples."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -79.2,
+     79.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 10 wall lines, with a tour written from the map."
+ },
+ "gobekli-tepe": {
+  "name": "Göbekli Tepe",
+  "where": "Turkey",
+  "img": "auto/gobekli-tepe.jpg",
+  "look": {},
+  "half": 151,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Göbekli Tepe",
+    "at": [
+     58.1,
+     83.1
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Göbekli Tepe, in Turkey! This world is built from the open map. It has 8 buildings and 11 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Göbekli Tepe, en Turquía! Este mundo está hecho con el mapa abierto. Tiene 8 edificios y 11 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Gobeklitepe Archaeological Site",
+    "at": [
+     20.3,
+     13.4
+    ],
+    "look": [
+     55.1,
+     36.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Gobeklitepe Archaeological Site. Its outline is about 50 by 43 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Gobeklitepe Archaeological Site. Su contorno mide unos 50 por 43 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Göbeklitepe",
+    "at": [
+     -86.4,
+     15.0
+    ],
+    "look": [
+     -100.2,
+     17.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Göbeklitepe.",
+    "es": "El mapa llama a este lugar Göbeklitepe."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -66.4,
+     66.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 4 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 4 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 11 wall lines, with a tour written from the map."
+ },
+ "didyma": {
+  "name": "Didyma",
+  "where": "Turkey",
+  "img": "auto/didyma.jpg",
+  "look": {},
+  "half": 148,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Didyma",
+    "at": [
+     57.0,
+     81.4
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Didyma, in Turkey! This world is built from the open map. It has 28 buildings and 12 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Didyma, en Turquía! Este mundo está hecho con el mapa abierto. Tiene 28 edificios y 12 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Apollon Temple",
+    "at": [
+     -9.6,
+     -8.0
+    ],
+    "look": [
+     51.9,
+     43.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Apollon Temple. Its outline is about 127 by 116 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Apollon Temple. Su contorno mide unos 127 por 116 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Round Altair",
+    "at": [
+     87.2,
+     4.7
+    ],
+    "look": [
+     108.5,
+     5.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Round Altair. Its outline is about 9.2 by 9.2 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Round Altair. Su contorno mide unos 9,2 por 9,2 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -65.1,
+     65.1
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 34 degrees west of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 34 grados al oeste del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 12 wall lines, with a tour written from the map."
+ },
+ "choquequirao": {
+  "name": "Choquequirao",
+  "where": "Peru",
+  "img": "auto/choquequirao.jpg",
+  "look": {},
+  "half": 380,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Choquequirao",
+    "at": [
+     146.3,
+     209.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Choquequirao, in Peru! This world is built from the open map. It has 6 buildings and 145 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Choquequirao, en Perú! Este mundo está hecho con el mapa abierto. Tiene 6 edificios y 145 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Sector IXB",
+    "at": [
+     155.4,
+     191.7
+    ],
+    "look": [
+     191.2,
+     235.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Sector IXB. Its outline is about 86 by 38 metres.",
+    "es": "El mapa llama a este lugar Sector IXB. Su contorno mide unos 86 por 38 metros."
+   },
+   {
+    "name": "Usnu",
+    "at": [
+     22.2,
+     106.1
+    ],
+    "look": [
+     25.1,
+     119.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Usnu.",
+    "es": "El mapa llama a este lugar Usnu."
+   },
+   {
+    "name": "Llama terraces",
+    "at": [
+     -185.6,
+     38.9
+    ],
+    "look": [
+     -199.3,
+     41.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Llama terraces.",
+    "es": "El mapa llama a este lugar Llama terraces."
+   },
+   {
+    "name": "Upper Sector",
+    "at": [
+     -45.9,
+     -286.3
+    ],
+    "look": [
+     -48.1,
+     -300.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Upper Sector.",
+    "es": "El mapa llama a este lugar Upper Sector."
+   },
+   {
+    "name": "Pikiwasi",
+    "at": [
+     136.0,
+     196.6
+    ],
+    "look": [
+     144.0,
+     208.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pikiwasi.",
+    "es": "El mapa llama a este lugar Pikiwasi."
+   },
+   {
+    "name": "Q'olq'as",
+    "at": [
+     -12.1,
+     -223.3
+    ],
+    "look": [
+     -12.9,
+     -237.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Q'olq'as.",
+    "es": "El mapa llama a este lugar Q'olq'as."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -167.2,
+     167.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 145 wall lines, with a tour written from the map."
+ },
+ "moray": {
+  "name": "Moray",
+  "where": "Peru",
+  "img": "auto/moray.jpg",
+  "look": {},
+  "half": 260,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Moray",
+    "at": [
+     100.1,
+     143.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Moray, in Peru! This world is built from the open map. It has 5 buildings and 29 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Moray, en Perú! Este mundo está hecho con el mapa abierto. Tiene 5 edificios y 29 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Conjunto arqueologico Moray",
+    "at": [
+     219.0,
+     59.9
+    ],
+    "look": [
+     232.5,
+     63.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Conjunto arqueologico Moray.",
+    "es": "El mapa llama a este lugar Conjunto arqueologico Moray."
+   },
+   {
+    "name": "Q'echuyuq Muyu",
+    "at": [
+     5.0,
+     1.9
+    ],
+    "look": [
+     18.1,
+     6.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Q'echuyuq Muyu.",
+    "es": "El mapa llama a este lugar Q'echuyuq Muyu."
+   },
+   {
+    "name": "Simamuyu",
+    "at": [
+     -67.4,
+     -118.7
+    ],
+    "look": [
+     -74.3,
+     -130.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Simamuyu.",
+    "es": "El mapa llama a este lugar Simamuyu."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -114.4,
+     114.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 29 wall lines, with a tour written from the map."
+ },
+ "chan-chan": {
+  "name": "Chan Chan",
+  "where": "Peru",
+  "img": "auto/chan-chan.jpg",
+  "look": {
+   "sand": true,
+   "half": 800
+  },
+  "half": 800,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Chan Chan",
+    "at": [
+     308.0,
+     440.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Chan Chan, in Peru! This world is built from the open map. It has 9 buildings and 223 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Chan Chan, en Perú! Este mundo está hecho con el mapa abierto. Tiene 9 edificios y 223 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Chan Chan",
+    "at": [
+     87.7,
+     532.6
+    ],
+    "look": [
+     90.0,
+     546.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Chan Chan.",
+    "es": "El mapa llama a este lugar Chan Chan."
+   },
+   {
+    "name": "PH-52",
+    "at": [
+     719.9,
+     -725.2
+    ],
+    "look": [
+     729.8,
+     -735.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place PH-52.",
+    "es": "El mapa llama a este lugar PH-52."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     123.0,
+     494.8
+    ],
+    "look": [
+     131.9,
+     530.4,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -352.0,
+     352.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 18 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 18 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 223 wall lines, with a tour written from the map."
+ },
+ "caral": {
+  "name": "Caral",
+  "where": "Peru",
+  "img": "auto/caral.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 520,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Caral",
+    "at": [
+     200.2,
+     286.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Caral, in Peru! This world is built from the open map. It has 23 buildings and 28 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Caral, en Perú! Este mundo está hecho con el mapa abierto. Tiene 23 edificios y 28 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Piramide Central",
+    "at": [
+     -19.0,
+     -53.9
+    ],
+    "look": [
+     -59.5,
+     -168.6,
+     11.4
+    ],
+    "up": 2,
+    "en": "The map names this place Piramide Central. Its outline is about 174 by 131 metres. In our model it is 23 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramide Central. Su contorno mide unos 174 por 131 metros. En nuestro modelo mide 23 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Piramide Mayor",
+    "at": [
+     52.3,
+     -145.2
+    ],
+    "look": [
+     92.4,
+     -256.5,
+     9.7
+    ],
+    "up": 2,
+    "en": "The map names this place Piramide Mayor. Its outline is about 174 by 112 metres. In our model it is 19 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramide Mayor. Su contorno mide unos 174 por 112 metros. En nuestro modelo mide 19 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Piramide La Galeria",
+    "at": [
+     260.4,
+     71.9
+    ],
+    "look": [
+     330.8,
+     91.3,
+     7.0
+    ],
+    "up": 2,
+    "en": "The map names this place Piramide La Galeria. Its outline is about 93 by 92 metres. In our model it is 14 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramide La Galeria. Su contorno mide unos 93 por 92 metros. En nuestro modelo mide 14 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Piramide La Cantera",
+    "at": [
+     -57.1,
+     -37.9
+    ],
+    "look": [
+     -115.7,
+     -76.8,
+     6.1
+    ],
+    "up": 2,
+    "en": "The map names this place Piramide La Cantera. Its outline is about 91 by 78 metres. In our model it is 12 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramide La Cantera. Su contorno mide unos 91 por 78 metros. En nuestro modelo mide 12 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Piramde La Huanca",
+    "at": [
+     167.6,
+     79.5
+    ],
+    "look": [
+     219.8,
+     104.2,
+     5.2
+    ],
+    "up": 2,
+    "en": "The map names this place Piramde La Huanca. Its outline is about 69 by 66 metres. In our model it is 10 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramde La Huanca. Su contorno mide unos 69 por 66 metros. En nuestro modelo mide 10 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Piramide Menor",
+    "at": [
+     187.6,
+     -72.5
+    ],
+    "look": [
+     235.1,
+     -90.9,
+     4.4
+    ],
+    "up": 2,
+    "en": "The map names this place Piramide Menor. Its outline is about 58 by 57 metres. In our model it is 8.8 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Piramide Menor. Su contorno mide unos 58 por 57 metros. En nuestro modelo mide 8,8 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -228.8,
+     228.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 27 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 27 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 28 wall lines, with a tour written from the map."
+ },
+ "kuelap": {
+  "name": "Kuélap",
+  "where": "Peru",
+  "img": "auto/kuelap.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 153,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Kuélap",
+    "at": [
+     58.9,
+     84.2
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Kuélap, in Peru! This world is built from the open map. It has 8 buildings and 21 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Kuélap, en Perú! Este mundo está hecho con el mapa abierto. Tiene 8 edificios y 21 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Temple Mayor",
+    "at": [
+     -9.5,
+     69.8
+    ],
+    "look": [
+     -11.4,
+     83.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple Mayor.",
+    "es": "El mapa llama a este lugar Temple Mayor."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     -20.1,
+     47.9
+    ],
+    "look": [
+     -34.4,
+     81.7,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -67.3,
+     67.3
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 21 wall lines, with a tour written from the map."
+ },
+ "tikal": {
+  "name": "Tikal",
+  "where": "Guatemala",
+  "img": "auto/tikal.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 600,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Tikal",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Tikal, in Guatemala! This world is built from the open map. It has 41 buildings and 213 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Tikal, en Guatemala! Este mundo está hecho con el mapa abierto. Tiene 41 edificios y 213 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Central Acropolis",
+    "at": [
+     70.9,
+     37.0
+    ],
+    "look": [
+     174.6,
+     91.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Central Acropolis. Its outline is about 206 by 116 metres.",
+    "es": "El mapa llama a este lugar Central Acropolis. Su contorno mide unos 206 por 116 metros."
+   },
+   {
+    "name": "North Acropolis",
+    "at": [
+     74.4,
+     -42.2
+    ],
+    "look": [
+     128.2,
+     -72.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place North Acropolis. Its outline is about 96 by 89 metres.",
+    "es": "El mapa llama a este lugar North Acropolis. Su contorno mide unos 96 por 89 metros."
+   },
+   {
+    "name": "Temple IV",
+    "at": [
+     -499.2,
+     -164.9
+    ],
+    "look": [
+     -554.8,
+     -183.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple IV. Its outline is about 89 by 78 metres.",
+    "es": "El mapa llama a este lugar Temple IV. Su contorno mide unos 89 por 78 metros."
+   },
+   {
+    "name": "Great Plaza",
+    "at": [
+     54.1,
+     1.9
+    ],
+    "look": [
+     110.6,
+     3.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Plaza. Its outline is about 85 by 77 metres.",
+    "es": "El mapa llama a este lugar Great Plaza. Su contorno mide unos 85 por 77 metros."
+   },
+   {
+    "name": "Group G",
+    "at": [
+     443.5,
+     313.1
+    ],
+    "look": [
+     488.6,
+     344.9,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Group G. Its outline is about 72 by 54 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Group G. Su contorno mide unos 72 por 54 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pyramid of the Lost World 5C-54",
+    "at": [
+     -236.2,
+     194.5
+    ],
+    "look": [
+     -275.9,
+     227.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of the Lost World 5C-54. Its outline is about 69 by 53 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Pyramid of the Lost World 5C-54. Su contorno mide unos 69 por 53 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 8 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 8 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 213 wall lines, with a tour written from the map."
+ },
+ "copan": {
+  "name": "Copán",
+  "where": "Honduras",
+  "img": "auto/copan.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 330,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Copán",
+    "at": [
+     127.1,
+     181.5
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Copán, in Honduras! This world is built from the open map. It has 2 buildings and 363 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Copán, en Honduras! Este mundo está hecho con el mapa abierto. Tiene 2 edificios y 363 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Structure 4",
+    "at": [
+     -34.8,
+     -145.9
+    ],
+    "look": [
+     -41.3,
+     -173.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Structure 4. Its outline is about 22 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Structure 4. Su contorno mide unos 22 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hieroglyphic Stairway",
+    "at": [
+     23.4,
+     -23.7
+    ],
+    "look": [
+     33.2,
+     -33.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hieroglyphic Stairway.",
+    "es": "El mapa llama a este lugar Hieroglyphic Stairway."
+   },
+   {
+    "name": "Cementary Group",
+    "at": [
+     15.4,
+     188.0
+    ],
+    "look": [
+     16.5,
+     202.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Cementary Group.",
+    "es": "El mapa llama a este lugar Cementary Group."
+   },
+   {
+    "name": "Mound 16",
+    "at": [
+     34.0,
+     83.9
+    ],
+    "look": [
+     39.3,
+     96.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Mound 16.",
+    "es": "El mapa llama a este lugar Mound 16."
+   },
+   {
+    "name": "Temple 18",
+    "at": [
+     75.8,
+     115.1
+    ],
+    "look": [
+     83.5,
+     126.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple 18.",
+    "es": "El mapa llama a este lugar Temple 18."
+   },
+   {
+    "name": "Temple of the Inscriptions (11)",
+    "at": [
+     -11.1,
+     11.7
+    ],
+    "look": [
+     -20.8,
+     21.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of the Inscriptions (11).",
+    "es": "El mapa llama a este lugar Temple of the Inscriptions (11)."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -145.2,
+     145.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 1 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 1 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 363 wall lines, with a tour written from the map."
+ },
+ "palenque": {
+  "name": "Palenque",
+  "where": "Mexico",
+  "img": "auto/palenque.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 320,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Palenque",
+    "at": [
+     123.2,
+     176.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Palenque, in Mexico! This world is built from the open map. It has 22 buildings and 85 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Palenque, en México! Este mundo está hecho con el mapa abierto. Tiene 22 edificios y 85 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Palace",
+    "at": [
+     39.2,
+     8.4
+    ],
+    "look": [
+     -29.5,
+     -6.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Palace. Its outline is about 107 by 104 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Palace. Su contorno mide unos 107 por 104 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Temple of the Cross",
+    "at": [
+     47.5,
+     82.1
+    ],
+    "look": [
+     70.1,
+     121.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of the Cross. Its outline is about 57 by 56 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of the Cross. Su contorno mide unos 57 por 56 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Temple of the Inscriptions",
+    "at": [
+     -73.2,
+     29.2
+    ],
+    "look": [
+     -112.2,
+     44.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of the Inscriptions. Its outline is about 50 by 48 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of the Inscriptions. Su contorno mide unos 50 por 48 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "North Group",
+    "at": [
+     62.1,
+     -144.1
+    ],
+    "look": [
+     81.9,
+     -190.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place North Group. Its outline is about 67 by 33 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar North Group. Su contorno mide unos 67 por 33 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Temple of the Skull",
+    "at": [
+     -161.4,
+     0.5
+    ],
+    "look": [
+     -197.8,
+     0.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of the Skull. Its outline is about 39 by 34 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Temple of the Skull. Su contorno mide unos 39 por 34 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Ball Court",
+    "at": [
+     46.7,
+     -72.8
+    ],
+    "look": [
+     67.0,
+     -104.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Ball Court. Its outline is about 42 by 30 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Ball Court. Su contorno mide unos 42 por 30 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -140.8,
+     140.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 95 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 95 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 85 wall lines, with a tour written from the map."
+ },
+ "uxmal": {
+  "name": "Uxmal",
+  "where": "Mexico",
+  "img": "auto/uxmal.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 330,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Uxmal",
+    "at": [
+     127.1,
+     181.5
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Uxmal, in Mexico! This world is built from the open map. It has 27 buildings and 32 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Uxmal, en México! Este mundo está hecho con el mapa abierto. Tiene 27 edificios y 32 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Cuadrángulo de las Monjas",
+    "at": [
+     12.3,
+     -86.9
+    ],
+    "look": [
+     22.6,
+     -159.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Cuadrángulo de las Monjas. Its outline is about 113 by 100 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Cuadrángulo de las Monjas. Su contorno mide unos 113 por 100 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Palacio del Gobernador",
+    "at": [
+     -15.2,
+     55.2
+    ],
+    "look": [
+     -34.6,
+     125.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Palacio del Gobernador. Its outline is about 113 by 77 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Palacio del Gobernador. Su contorno mide unos 113 por 77 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Gran Pirámide",
+    "at": [
+     -95.2,
+     132.6
+    ],
+    "look": [
+     -132.1,
+     184.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Gran Pirámide. Its outline is about 93 by 93 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Gran Pirámide. Su contorno mide unos 93 por 93 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pirámide Adivino",
+    "at": [
+     83.8,
+     -74.7
+    ],
+    "look": [
+     120.4,
+     -107.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pirámide Adivino. Its outline is about 65 by 50 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Pirámide Adivino. Su contorno mide unos 65 por 50 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Templo del Sur",
+    "at": [
+     -179.7,
+     212.0
+    ],
+    "look": [
+     -209.8,
+     247.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Templo del Sur. Its outline is about 60 by 33 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Templo del Sur. Su contorno mide unos 60 por 33 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "El Palomar",
+    "at": [
+     -162.5,
+     116.2
+    ],
+    "look": [
+     -203.5,
+     145.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place El Palomar. Its outline is about 67 by 18 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar El Palomar. Su contorno mide unos 67 por 18 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -145.2,
+     145.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 81 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 81 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 32 wall lines, with a tour written from the map."
+ },
+ "monte-alban": {
+  "name": "Monte Albán",
+  "where": "Mexico",
+  "img": "auto/monte-alban.jpg",
+  "look": {},
+  "half": 350,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Monte Albán",
+    "at": [
+     134.8,
+     192.5
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Monte Albán, in Mexico! This world is built from the open map. It has 76 buildings and 180 wall lines, on real ground heights. The map also marks 1 standing stones. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Monte Albán, en México! Este mundo está hecho con el mapa abierto. Tiene 76 edificios y 180 líneas de muro, sobre alturas reales del terreno. El mapa también marca 1,0 piedras en pie. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Plataforma Norte",
+    "at": [
+     3.3,
+     -22.7
+    ],
+    "look": [
+     22.3,
+     -151.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Plataforma Norte. Its outline is about 232 by 231 metres.",
+    "es": "El mapa llama a este lugar Plataforma Norte. Su contorno mide unos 232 por 231 metros."
+   },
+   {
+    "name": "Patio Hundido",
+    "at": [
+     -7.3,
+     -30.3
+    ],
+    "look": [
+     -20.2,
+     -84.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Patio Hundido. Its outline is about 78 by 72 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Patio Hundido. Su contorno mide unos 78 por 72 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Edificio IV",
+    "at": [
+     -59.4,
+     30.8
+    ],
+    "look": [
+     -111.2,
+     57.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Edificio IV. Its outline is about 83 by 44 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Edificio IV. Su contorno mide unos 83 por 44 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Edificio M",
+    "at": [
+     -94.1,
+     191.9
+    ],
+    "look": [
+     -120.4,
+     245.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Edificio M. Its outline is about 86 by 42 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Edificio M. Su contorno mide unos 86 por 42 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Edificio L",
+    "at": [
+     -113.8,
+     137.5
+    ],
+    "look": [
+     -143.6,
+     173.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Edificio L. Its outline is about 60 by 40 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Edificio L. Su contorno mide unos 60 por 40 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "El Palacio",
+    "at": [
+     48.8,
+     134.5
+    ],
+    "look": [
+     66.4,
+     183.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place El Palacio. Its outline is about 70 by 33 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar El Palacio. Su contorno mide unos 70 por 33 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -154.0,
+     154.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 4 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 4 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 180 wall lines, 1 standing stones, with a tour written from the map."
+ },
+ "tula": {
+  "name": "Tula",
+  "where": "Mexico",
+  "img": "auto/tula.jpg",
+  "look": {},
+  "half": 230,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Tula",
+    "at": [
+     88.6,
+     126.5
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Tula, in Mexico! This world is built from the open map. It has 12 buildings and 25 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Tula, en México! Este mundo está hecho con el mapa abierto. Tiene 12 edificios y 25 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Juego de Pelota II",
+    "at": [
+     -81.6,
+     26.4
+    ],
+    "look": [
+     -159.7,
+     51.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Juego de Pelota II. Its outline is about 134 by 78 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Juego de Pelota II. Su contorno mide unos 134 por 78 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Juego de Pelota I",
+    "at": [
+     26.6,
+     -66.1
+    ],
+    "look": [
+     52.0,
+     -129.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Juego de Pelota I. Its outline is about 103 by 77 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Juego de Pelota I. Su contorno mide unos 103 por 77 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Palacio Quemado",
+    "at": [
+     6.7,
+     3.1
+    ],
+    "look": [
+     -53.1,
+     -24.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Palacio Quemado. Its outline is about 98 by 80 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Palacio Quemado. Su contorno mide unos 98 por 80 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Edificio K",
+    "at": [
+     -48.0,
+     89.1
+    ],
+    "look": [
+     -78.7,
+     146.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Edificio K. Its outline is about 96 by 49 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Edificio K. Su contorno mide unos 96 por 49 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pirámide A",
+    "at": [
+     7.8,
+     27.9
+    ],
+    "look": [
+     22.3,
+     79.8,
+     4.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pirámide A. Its outline is about 64 by 57 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Pirámide A. Su contorno mide unos 64 por 57 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Tzompantli",
+    "at": [
+     -60.8,
+     26.5
+    ],
+    "look": [
+     -102.6,
+     44.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Tzompantli. Its outline is about 62 by 29 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tzompantli. Su contorno mide unos 62 por 29 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -101.2,
+     101.2
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 16 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 16 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 25 wall lines, with a tour written from the map."
+ },
+ "pueblo-bonito": {
+  "name": "Pueblo Bonito, Chaco Canyon",
+  "where": "New Mexico, United States",
+  "img": "auto/pueblo-bonito.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 120,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Pueblo Bonito, Chaco Canyon",
+    "at": [
+     46.2,
+     66.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Pueblo Bonito, Chaco Canyon, in New Mexico, United States! This world is built from the open map. It has 373 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Pueblo Bonito, Chaco Canyon, en Nuevo México, Estados Unidos! Este mundo está hecho con el mapa abierto. Tiene 373 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     -3.2,
+     6.7
+    ],
+    "look": [
+     12.7,
+     -26.4,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -52.8,
+     52.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 373 wall lines, with a tour written from the map."
+ },
+ "callanish": {
+  "name": "Callanish",
+  "where": "Isle of Lewis, Scotland",
+  "img": "auto/callanish.jpg",
+  "look": {
+   "green": true,
+   "stone": 2.5
+  },
+  "half": 120,
+  "wall": 1.2,
+  "stops": [
+   {
+    "name": "Callanish",
+    "at": [
+     46.2,
+     66.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Callanish, in Isle of Lewis, Scotland! This world is built from the open map. It has 3 wall lines, on real ground heights. The map also marks 50 standing stones. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Callanish, en la isla de Lewis, Escocia! Este mundo está hecho con el mapa abierto. Tiene 3 líneas de muro, sobre alturas reales del terreno. El mapa también marca 50 piedras en pie. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Callanish Stones",
+    "at": [
+     8.5,
+     -2.8
+    ],
+    "look": [
+     -4.8,
+     1.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Callanish Stones.",
+    "es": "El mapa llama a este lugar Callanish Stones."
+   },
+   {
+    "name": "Where the stones stand closest",
+    "at": [
+     9.0,
+     -11.8
+    ],
+    "look": [
+     -4.2,
+     5.5,
+     1.5
+    ],
+    "up": 1.7,
+    "en": "The standing stones are closest together here. Each one is at its mapped spot. Their shapes are our own simple sketches.",
+    "es": "Aquí las piedras están más juntas. Cada una está en su lugar del mapa. Sus formas son bocetos sencillos nuestros."
+   }
+  ],
+  "blurb": "Built from the open map: 3 wall lines, 50 standing stones, with a tour written from the map."
+ },
+ "knossos": {
+  "name": "Knossos",
+  "where": "Crete, Greece",
+  "img": "auto/knossos.jpg",
+  "look": {},
+  "half": 120,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "Knossos",
+    "at": [
+     46.2,
+     66.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Knossos, in Crete, Greece! This world is built from the open map. It has 31 buildings and 106 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Knossos, en Creta, Grecia! Este mundo está hecho con el mapa abierto. Tiene 31 edificios y 106 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Central court",
+    "at": [
+     -11.6,
+     -12.4
+    ],
+    "look": [
+     18.0,
+     19.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Central court. Its outline is about 58 by 38 metres.",
+    "es": "El mapa llama a este lugar Central court. Su contorno mide unos 58 por 38 metros."
+   },
+   {
+    "name": "West Court",
+    "at": [
+     -9.3,
+     1.0
+    ],
+    "look": [
+     -48.9,
+     5.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place West Court. Its outline is about 46 by 36 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar West Court. Su contorno mide unos 46 por 36 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Royal Road",
+    "at": [
+     -52.5,
+     -44.7
+    ],
+    "look": [
+     -83.4,
+     -70.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Royal Road. Its outline is about 48 by 13 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Royal Road. Su contorno mide unos 48 por 13 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Theatre",
+    "at": [
+     -12.9,
+     -29.9
+    ],
+    "look": [
+     -25.5,
+     -58.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Theatre. Its outline is about 30 by 19 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Theatre. Su contorno mide unos 30 por 19 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hall of the doubles Axes",
+    "at": [
+     44.2,
+     23.8
+    ],
+    "look": [
+     66.4,
+     35.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hall of the doubles Axes. Its outline is about 17 by 12 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hall of the doubles Axes. Su contorno mide unos 17 por 12 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "South Propylaeum",
+    "at": [
+     -10.6,
+     28.4
+    ],
+    "look": [
+     -18.7,
+     49.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place South Propylaeum. Its outline is about 12 by 10 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar South Propylaeum. Su contorno mide unos 12 por 10 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -52.8,
+     52.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 10 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 10 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 106 wall lines, with a tour written from the map."
+ },
+ "acropolis": {
+  "name": "Acropolis of Athens",
+  "where": "Greece",
+  "img": "auto/acropolis.jpg",
+  "look": {},
+  "half": 260,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Acropolis of Athens",
+    "at": [
+     100.1,
+     143.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Acropolis of Athens, in Greece! This world is built from the open map. It has 404 buildings and 145 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Acropolis of Athens, en Grecia! Este mundo está hecho con el mapa abierto. Tiene 404 edificios y 145 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Theatre of Dionysus",
+    "at": [
+     49.8,
+     36.8
+    ],
+    "look": [
+     106.7,
+     78.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Theatre of Dionysus. Its outline is about 114 by 109 metres.",
+    "es": "El mapa llama a este lugar Theatre of Dionysus. Su contorno mide unos 114 por 109 metros."
+   },
+   {
+    "name": "Odeon of Pericles",
+    "at": [
+     116.5,
+     60.2
+    ],
+    "look": [
+     190.7,
+     98.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Odeon of Pericles. Its outline is about 139 by 81 metres.",
+    "es": "El mapa llama a este lugar Odeon of Pericles. Su contorno mide unos 139 por 81 metros."
+   },
+   {
+    "name": "Parthenon",
+    "at": [
+     -14.8,
+     32.4
+    ],
+    "look": [
+     10.3,
+     -22.5,
+     4.0
+    ],
+    "up": 2,
+    "en": "The map names this place Parthenon. Its outline is about 78 by 49 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Parthenon. Su contorno mide unos 78 por 49 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Stoa",
+    "at": [
+     6.5,
+     13.3
+    ],
+    "look": [
+     27.6,
+     56.8,
+     4.0
+    ],
+    "up": 2,
+    "en": "The map names this place Stoa. Its outline is about 54 by 36 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Stoa. Su contorno mide unos 54 por 36 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Propylaea",
+    "at": [
+     -80.7,
+     -31.7
+    ],
+    "look": [
+     -122.5,
+     -48.1,
+     4.0
+    ],
+    "up": 2,
+    "en": "The map names this place Propylaea. Its outline is about 48 by 38 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Propylaea. Su contorno mide unos 48 por 38 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pandion",
+    "at": [
+     79.5,
+     -15.8
+    ],
+    "look": [
+     122.4,
+     -24.3,
+     4.0
+    ],
+    "up": 2,
+    "en": "The map names this place Pandion. Its outline is about 45 by 40 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Pandion. Su contorno mide unos 45 por 40 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -114.4,
+     114.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 145 wall lines, with a tour written from the map."
+ },
+ "pompeii": {
+  "name": "Pompeii",
+  "where": "Italy",
+  "img": "auto/pompeii.jpg",
+  "look": {
+   "half": 700
+  },
+  "half": 700,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Pompeii",
+    "at": [
+     269.5,
+     385.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Pompeii, in Italy! This world is built from the open map. It has 891 buildings and 4,686 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Pompeii, en Italia! Este mundo está hecho con el mapa abierto. Tiene 891 edificios y 4 686 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Necropoli di Porta Nocera",
+    "at": [
+     438.1,
+     147.2
+    ],
+    "look": [
+     542.8,
+     182.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Necropoli di Porta Nocera. Its outline is about 193 by 113 metres.",
+    "es": "El mapa llama a este lugar Necropoli di Porta Nocera. Su contorno mide unos 193 por 113 metros."
+   },
+   {
+    "name": "Casa di Fabio Rufo (VII.16.22)",
+    "at": [
+     -293.3,
+     83.6
+    ],
+    "look": [
+     -366.6,
+     104.5,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Casa di Fabio Rufo (VII.16.22). Its outline is about 114 by 85 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Casa di Fabio Rufo (VII.16.22). Su contorno mide unos 114 por 85 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "House of the Faun",
+    "at": [
+     -188.5,
+     -38.6
+    ],
+    "look": [
+     -250.0,
+     -51.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place House of the Faun. Its outline is about 98 by 67 metres.",
+    "es": "El mapa llama a este lugar House of the Faun. Su contorno mide unos 98 por 67 metros."
+   },
+   {
+    "name": "Edificio di Eumachia (VII.9.1)",
+    "at": [
+     -124.3,
+     127.3
+    ],
+    "look": [
+     -161.2,
+     165.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Edificio di Eumachia (VII.9.1). Its outline is about 78 by 56 metres.",
+    "es": "El mapa llama a este lugar Edificio di Eumachia (VII.9.1). Su contorno mide unos 78 por 56 metros."
+   },
+   {
+    "name": "Necropoli di Porta Stabia",
+    "at": [
+     227.9,
+     270.7
+    ],
+    "look": [
+     267.1,
+     317.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Necropoli di Porta Stabia. Its outline is about 94 by 41 metres.",
+    "es": "El mapa llama a este lugar Necropoli di Porta Stabia. Su contorno mide unos 94 por 41 metros."
+   },
+   {
+    "name": "Amphitheatre of Pompeii (II.6.1)",
+    "at": [
+     593.8,
+     -36.7
+    ],
+    "look": [
+     648.1,
+     -40.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Amphitheatre of Pompeii (II.6.1). Its outline is about 76 by 46 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Amphitheatre of Pompeii (II.6.1). Su contorno mide unos 76 por 46 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -308.0,
+     308.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 29 degrees west of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 29 grados al oeste del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 4,686 wall lines, with a tour written from the map."
+ },
+ "su-nuraxi": {
+  "name": "Su Nuraxi, Barumini",
+  "where": "Sardinia, Italy",
+  "img": "auto/su-nuraxi.jpg",
+  "look": {},
+  "half": 120,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Su Nuraxi, Barumini",
+    "at": [
+     46.2,
+     66.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Su Nuraxi, Barumini, in Sardinia, Italy! This world is built from the open map. It has 15 buildings and 109 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Su Nuraxi, Barumini, en Cerdeña, Italia! Este mundo está hecho con el mapa abierto. Tiene 15 edificios y 109 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Su Nuraxi",
+    "at": [
+     51.4,
+     34.2
+    ],
+    "look": [
+     63.1,
+     42.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Su Nuraxi.",
+    "es": "El mapa llama a este lugar Su Nuraxi."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     -24.5,
+     -11.9
+    ],
+    "look": [
+     8.6,
+     4.1,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -52.8,
+     52.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 109 wall lines, with a tour written from the map."
+ },
+ "troy": {
+  "name": "Troy",
+  "where": "Turkey",
+  "img": "auto/troy.jpg",
+  "look": {},
+  "half": 144,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Troy",
+    "at": [
+     55.4,
+     79.2
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Troy, in Turkey! This world is built from the open map. It has 11 buildings and 78 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Troy, en Turquía! Este mundo está hecho con el mapa abierto. Tiene 11 edificios y 78 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Odeon",
+    "at": [
+     5.3,
+     12.7
+    ],
+    "look": [
+     17.3,
+     41.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Odeon. Its outline is about 23 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Odeon. Su contorno mide unos 23 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "East Tower",
+    "at": [
+     69.9,
+     -4.3
+    ],
+    "look": [
+     93.5,
+     -5.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place East Tower. Its outline is about 14 by 11 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar East Tower. Su contorno mide unos 14 por 11 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Temple of Athena",
+    "at": [
+     66.5,
+     -58.8
+    ],
+    "look": [
+     77.0,
+     -68.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Athena.",
+    "es": "El mapa llama a este lugar Temple of Athena."
+   },
+   {
+    "name": "Fortification Wall",
+    "at": [
+     15.8,
+     -24.7
+    ],
+    "look": [
+     23.4,
+     -36.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Fortification Wall.",
+    "es": "El mapa llama a este lugar Fortification Wall."
+   },
+   {
+    "name": "House VIM",
+    "at": [
+     -32.2,
+     6.3
+    ],
+    "look": [
+     -45.9,
+     9.0,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place House VIM.",
+    "es": "El mapa llama a este lugar House VIM."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -63.4,
+     63.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. They point in many directions. The builders followed the shape of the ground more than a grid.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Apuntan en muchas direcciones. Los constructores siguieron la forma del terreno más que una cuadrícula."
+   }
+  ],
+  "blurb": "Built from the open map: 78 wall lines, with a tour written from the map."
+ },
+ "ephesus": {
+  "name": "Ephesus",
+  "where": "Turkey",
+  "img": "auto/ephesus.jpg",
+  "look": {},
+  "half": 520,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Ephesus",
+    "at": [
+     200.2,
+     286.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Ephesus, in Turkey! This world is built from the open map. It has 34 buildings and 117 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Ephesus, en Turquía! Este mundo está hecho con el mapa abierto. Tiene 34 edificios y 117 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Great Theatre",
+    "at": [
+     27.7,
+     -193.3
+    ],
+    "look": [
+     40.5,
+     -282.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Theatre. Its outline is about 148 by 116 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Great Theatre. Su contorno mide unos 148 por 116 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Theatre Gymnasium",
+    "at": [
+     -18.2,
+     -328.9
+    ],
+    "look": [
+     -23.2,
+     -418.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Theatre Gymnasium. Its outline is about 146 by 108 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Theatre Gymnasium. Su contorno mide unos 146 por 108 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Terrace House 2",
+    "at": [
+     -0.1,
+     0.0
+    ],
+    "look": [
+     -65.3,
+     25.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Terrace House 2. Its outline is about 106 by 75 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Terrace House 2. Su contorno mide unos 106 por 75 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Domitian Square",
+    "at": [
+     43.3,
+     165.6
+    ],
+    "look": [
+     57.9,
+     221.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Domitian Square. Its outline is about 87 by 63 metres.",
+    "es": "El mapa llama a este lugar Domitian Square. Su contorno mide unos 87 por 63 metros."
+   },
+   {
+    "name": "Terrace House 1",
+    "at": [
+     0.2,
+     -0.5
+    ],
+    "look": [
+     -20.6,
+     52.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Terrace House 1. Its outline is about 81 by 57 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Terrace House 1. Su contorno mide unos 81 por 57 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Thermes and Gymnasium",
+    "at": [
+     282.5,
+     207.6
+    ],
+    "look": [
+     327.9,
+     240.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Thermes and Gymnasium. Its outline is about 79 by 58 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Thermes and Gymnasium. Su contorno mide unos 79 por 58 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -228.8,
+     228.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 17 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 17 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 117 wall lines, with a tour written from the map."
+ },
+ "palmyra": {
+  "name": "Palmyra",
+  "where": "Syria",
+  "img": "auto/palmyra.jpg",
+  "look": {
+   "sand": true,
+   "half": 800
+  },
+  "half": 800,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Palmyra",
+    "at": [
+     308.0,
+     440.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Palmyra, in Syria! This world is built from the open map. It has 65 buildings and 72 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Palmyra, en Siria! Este mundo está hecho con el mapa abierto. Tiene 65 edificios y 72 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Temple of Baal",
+    "at": [
+     496.3,
+     394.7
+    ],
+    "look": [
+     595.8,
+     473.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Baal. Its outline is about 226 by 217 metres.",
+    "es": "El mapa llama a este lugar Temple of Baal. Su contorno mide unos 226 por 217 metros."
+   },
+   {
+    "name": "Camp of Diocletian",
+    "at": [
+     -429.4,
+     -274.2
+    ],
+    "look": [
+     -535.9,
+     -342.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Camp of Diocletian. Its outline is about 225 by 164 metres.",
+    "es": "El mapa llama a este lugar Camp of Diocletian. Su contorno mide unos 225 por 164 metros."
+   },
+   {
+    "name": "Theatre of Queen Zenobia",
+    "at": [
+     96.2,
+     75.9
+    ],
+    "look": [
+     134.6,
+     106.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Theatre of Queen Zenobia. Its outline is about 59 by 58 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Theatre of Queen Zenobia. Su contorno mide unos 59 por 58 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Caesareum",
+    "at": [
+     36.8,
+     35.3
+    ],
+    "look": [
+     69.1,
+     66.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Caesareum. Its outline is about 56 by 48 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Caesareum. Su contorno mide unos 56 por 48 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Byzantine basilica",
+    "at": [
+     60.5,
+     -312.1
+    ],
+    "look": [
+     68.0,
+     -350.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Byzantine basilica. Its outline is about 46 by 41 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Byzantine basilica. Su contorno mide unos 46 por 41 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Basilica",
+    "at": [
+     -12.6,
+     -233.8
+    ],
+    "look": [
+     -14.7,
+     -271.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Basilica. Its outline is about 43 by 41 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Basilica. Su contorno mide unos 43 por 41 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -352.0,
+     352.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 78 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 78 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 72 wall lines, with a tour written from the map."
+ },
+ "jerash": {
+  "name": "Jerash",
+  "where": "Jordan",
+  "img": "auto/jerash.jpg",
+  "look": {},
+  "half": 560,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Jerash",
+    "at": [
+     215.6,
+     308.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Jerash, in Jordan! This world is built from the open map. It has 47 buildings and 78 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Jerash, en Jordania! Este mundo está hecho con el mapa abierto. Tiene 47 edificios y 78 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Temple of Zeus",
+    "at": [
+     -33.0,
+     228.0
+    ],
+    "look": [
+     -43.2,
+     298.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Temple of Zeus. Its outline is about 114 by 109 metres.",
+    "es": "El mapa llama a este lugar Temple of Zeus. Su contorno mide unos 114 por 109 metros."
+   },
+   {
+    "name": "East Baths",
+    "at": [
+     282.3,
+     34.0
+    ],
+    "look": [
+     336.9,
+     40.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place East Baths. Its outline is about 77 by 72 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar East Baths. Su contorno mide unos 77 por 72 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Macellum",
+    "at": [
+     7.3,
+     31.4
+    ],
+    "look": [
+     19.2,
+     82.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Macellum. Its outline is about 72 by 70 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Macellum. Su contorno mide unos 72 por 70 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Baths of Placcus",
+    "at": [
+     12.6,
+     -122.6
+    ],
+    "look": [
+     17.9,
+     -173.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Baths of Placcus. Its outline is about 69 by 56 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Baths of Placcus. Su contorno mide unos 69 por 56 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Church of the Propylaea",
+    "at": [
+     177.1,
+     -137.6
+    ],
+    "look": [
+     219.2,
+     -170.3,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place The Church of the Propylaea. Its outline is about 68 by 49 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Church of the Propylaea. Su contorno mide unos 68 por 49 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Cathedral",
+    "at": [
+     45.4,
+     -71.6
+    ],
+    "look": [
+     72.6,
+     -114.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Cathedral. Its outline is about 68 by 42 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Cathedral. Su contorno mide unos 68 por 42 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -246.4,
+     246.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 25 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 25 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 78 wall lines, with a tour written from the map."
+ },
+ "petra": {
+  "name": "Petra",
+  "where": "Jordan",
+  "img": "auto/petra.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 600,
+  "wall": 2.5,
+  "stops": [
+   {
+    "name": "Petra",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Petra, in Jordan! This world is built from the open map. It has 32 buildings and 75 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Petra, en Jordania! Este mundo está hecho con el mapa abierto. Tiene 32 edificios y 75 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Colonnaded Street (Cardo Maximus)",
+    "at": [
+     -75.8,
+     13.1
+    ],
+    "look": [
+     63.0,
+     -10.9,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Colonnaded Street (Cardo Maximus). Its outline is about 243 by 38 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Colonnaded Street (Cardo Maximus). Su contorno mide unos 243 por 38 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "South walls",
+    "at": [
+     130.9,
+     216.1
+    ],
+    "look": [
+     165.8,
+     273.7,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place South walls. Its outline is about 96 by 78 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar South walls. Su contorno mide unos 96 por 78 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Theater",
+    "at": [
+     379.7,
+     422.9
+    ],
+    "look": [
+     416.8,
+     464.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place The Theater. Its outline is about 83 by 71 metres.",
+    "es": "El mapa llama a este lugar The Theater. Su contorno mide unos 83 por 71 metros."
+   },
+   {
+    "name": "Great Temple",
+    "at": [
+     12.6,
+     -11.1
+    ],
+    "look": [
+     -26.0,
+     22.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Great Temple. Its outline is about 70 by 62 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Great Temple. Su contorno mide unos 70 por 62 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Street of Facades (Necropolis)",
+    "at": [
+     436.4,
+     502.8
+    ],
+    "look": [
+     477.2,
+     549.8,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Street of Facades (Necropolis). Its outline is about 86 by 48 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Street of Facades (Necropolis). Su contorno mide unos 86 por 48 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Upper Temenos",
+    "at": [
+     -14.9,
+     38.3
+    ],
+    "look": [
+     -32.7,
+     83.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Upper Temenos. Its outline is about 64 by 62 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Upper Temenos. Su contorno mide unos 64 por 62 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 74 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 74 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 75 wall lines, with a tour written from the map."
+ },
+ "masada": {
+  "name": "Masada",
+  "where": "Israel",
+  "img": "auto/masada.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 307,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Masada",
+    "at": [
+     118.2,
+     168.9
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Masada, in Israel! This world is built from the open map. It has 22 buildings and 44 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Masada, en Israel! Este mundo está hecho con el mapa abierto. Tiene 22 edificios y 44 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Northern Palace",
+    "at": [
+     145.7,
+     -169.7
+    ],
+    "look": [
+     179.3,
+     -208.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Northern Palace. Its outline is about 70 by 34 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Northern Palace. Su contorno mide unos 70 por 34 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "barracks",
+    "at": [
+     84.2,
+     -9.4
+    ],
+    "look": [
+     125.6,
+     -14.1,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place barracks. Its outline is about 45 by 39 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar barracks. Su contorno mide unos 45 por 39 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Administration Building",
+    "at": [
+     95.2,
+     -78.3
+    ],
+    "look": [
+     125.7,
+     -103.4,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Administration Building. Its outline is about 40 by 20 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Administration Building. Su contorno mide unos 40 por 20 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "The Byzantine church",
+    "at": [
+     53.9,
+     14.7
+    ],
+    "look": [
+     86.7,
+     23.6,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place The Byzantine church. Its outline is about 29 by 23 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar The Byzantine church. Su contorno mide unos 29 por 23 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Thermal Baths",
+    "at": [
+     130.3,
+     -116.0
+    ],
+    "look": [
+     154.9,
+     -138.0,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Thermal Baths. Its outline is about 27 by 24 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Thermal Baths. Su contorno mide unos 27 por 24 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Small Palace",
+    "at": [
+     132.2,
+     149.4
+    ],
+    "look": [
+     154.3,
+     174.4,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Small Palace. Its outline is about 28 by 22 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Small Palace. Su contorno mide unos 28 por 22 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -135.1,
+     135.1
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 74 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 74 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 44 wall lines, with a tour written from the map."
+ },
+ "ur": {
+  "name": "Ur",
+  "where": "Iraq",
+  "img": "auto/ur.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 295,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Ur",
+    "at": [
+     113.6,
+     162.2
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Ur, in Iraq! This world is built from the open map. It has 134 buildings and 69 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Ur, en Irak! Este mundo está hecho con el mapa abierto. Tiene 134 edificios y 69 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Egipar",
+    "at": [
+     -80.7,
+     -42.1
+    ],
+    "look": [
+     -147.8,
+     -77.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Egipar. Its outline is about 118 by 108 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Egipar. Su contorno mide unos 118 por 108 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Royal Cemetery at Ur",
+    "at": [
+     19.9,
+     -3.5
+    ],
+    "look": [
+     86.4,
+     -15.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Royal Cemetery at Ur. Its outline is about 102 by 96 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Royal Cemetery at Ur. Su contorno mide unos 102 por 96 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Enunmah",
+    "at": [
+     -53.7,
+     -124.2
+    ],
+    "look": [
+     -75.7,
+     -175.1,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Enunmah. Its outline is about 78 by 65 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Enunmah. Su contorno mide unos 78 por 65 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Ziggurat of Ur",
+    "at": [
+     -157.4,
+     -130.6
+    ],
+    "look": [
+     -204.3,
+     -169.5,
+     7.0
+    ],
+    "up": 2,
+    "en": "The map names this place Ziggurat of Ur. Its outline is about 69 by 64 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Ziggurat of Ur. Su contorno mide unos 69 por 64 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -129.8,
+     129.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 84 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 84 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 69 wall lines, with a tour written from the map."
+ },
+ "saqqara": {
+  "name": "Saqqara",
+  "where": "Egypt",
+  "img": "auto/saqqara.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 600,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Saqqara",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Saqqara, in Egypt! This world is built from the open map. It has 134 buildings and 206 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Saqqara, en Egipto! Este mundo está hecho con el mapa abierto. Tiene 134 edificios y 206 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Pyramid of Teti",
+    "at": [
+     425.5,
+     -393.8
+    ],
+    "look": [
+     478.0,
+     -442.4,
+     13.1
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of Teti. Its outline is about 68 by 67 metres. In our model it is 26 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Pyramid of Teti. Su contorno mide unos 68 por 67 metros. En nuestro modelo mide 26 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pyramid of Unas",
+    "at": [
+     -149.8,
+     277.4
+    ],
+    "look": [
+     -180.0,
+     333.3,
+     12.2
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of Unas. Its outline is about 55 by 54 metres. In our model it is 24 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Pyramid of Unas. Su contorno mide unos 55 por 54 metros. En nuestro modelo mide 24 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pyramid of Userkaf",
+    "at": [
+     160.4,
+     -196.2
+    ],
+    "look": [
+     200.8,
+     -245.7,
+     12.1
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of Userkaf. Its outline is about 56 by 56 metres. In our model it is 24 metres tall. That height is our estimate.",
+    "es": "El mapa llama a este lugar Pyramid of Userkaf. Su contorno mide unos 56 por 56 metros. En nuestro modelo mide 24 metros de alto. Esa altura es un cálculo nuestro."
+   },
+   {
+    "name": "Pyramid of Djoser",
+    "at": [
+     52.6,
+     5.1
+    ],
+    "look": [
+     -22.6,
+     -2.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Pyramid of Djoser. Its outline is about 123 by 113 metres. In our model it is 0.1 metres tall. That height comes from the map.",
+    "es": "El mapa llama a este lugar Pyramid of Djoser. Su contorno mide unos 123 por 113 metros. En nuestro modelo mide 0,1 metros de alto. Esa altura viene del mapa."
+   },
+   {
+    "name": "Mortuary Temple",
+    "at": [
+     -4.7,
+     -28.1
+    ],
+    "look": [
+     -12.0,
+     -71.7,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Mortuary Temple. Its outline is about 55 by 38 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Mortuary Temple. Su contorno mide unos 55 por 38 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Tomb of Maya and Merit",
+    "at": [
+     9.2,
+     495.0
+    ],
+    "look": [
+     10.0,
+     537.0,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Tomb of Maya and Merit. Its outline is about 45 by 21 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tomb of Maya and Merit. Su contorno mide unos 45 por 21 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to true north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a el norte verdadero."
+   }
+  ],
+  "blurb": "Built from the open map: 206 wall lines, with a tour written from the map."
+ },
+ "dahshur": {
+  "name": "Dahshur",
+  "where": "Egypt",
+  "img": "auto/dahshur.jpg",
+  "look": {
+   "sand": true,
+   "half": 600,
+   "c": [
+    29.7935,
+    31.2095
+   ]
+  },
+  "half": 600,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Dahshur",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Dahshur, in Egypt! This world is built from the open map. It has 4 buildings and 1 wall line, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Dahshur, en Egipto! Este mundo está hecho con el mapa abierto. Tiene 4 edificios y 1 línea de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Bent Pyramid",
+    "at": [
+     -1.4,
+     166.6
+    ],
+    "look": [
+     -3.1,
+     361.2,
+     50.5
+    ],
+    "up": 2,
+    "en": "The map names this place Bent Pyramid. Its outline is about 179 by 178 metres. In our model it is 101 metres tall. That height comes from the map.",
+    "es": "El mapa llama a este lugar Bent Pyramid. Su contorno mide unos 179 por 178 metros. En nuestro modelo mide 101 metros de alto. Esa altura viene del mapa."
+   },
+   {
+    "name": "Hetepheres's Pyramid",
+    "at": [
+     0.3,
+     518.3
+    ],
+    "look": [
+     0.3,
+     532.3,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Hetepheres's Pyramid.",
+    "es": "El mapa llama a este lugar Hetepheres's Pyramid."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 2 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 2 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map, with a tour written from the map."
+ },
+ "meroe": {
+  "name": "The pyramids of Meroe",
+  "where": "Sudan",
+  "img": "auto/meroe.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 420,
+  "wall": 1.5,
+  "stops": [
+   {
+    "name": "The pyramids of Meroe",
+    "at": [
+     161.7,
+     231.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is The pyramids of Meroe, in Sudan! This world is built from the open map. It has 44 buildings, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es The pyramids of Meroe, en Sudán! Este mundo está hecho con el mapa abierto. Tiene 44 edificios, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "The biggest pyramid here",
+    "at": [
+     4.2,
+     0.0
+    ],
+    "look": [
+     -39.9,
+     -0.3,
+     10.9
+    ],
+    "up": 2,
+    "en": "This is the biggest of the 13 pyramids on this part of the map. Its foot is about 21 by 21 metres. We drew it 22 metres tall, which is our estimate.",
+    "es": "Esta es la mayor de las 13 pirámides de esta parte del mapa. Su base mide unos 21 por 21 metros. La dibujamos de 22 metros de alto, un cálculo nuestro."
+   }
+  ],
+  "blurb": "Built from the open map: 13 pyramids, with a tour written from the map."
+ },
+ "luxor-temple": {
+  "name": "Luxor Temple",
+  "where": "Egypt",
+  "img": "auto/luxor-temple.jpg",
+  "look": {
+   "sand": true
+  },
+  "half": 320,
+  "wall": 6,
+  "stops": [
+   {
+    "name": "Luxor Temple",
+    "at": [
+     123.2,
+     176.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Luxor Temple, in Egypt! This world is built from the open map. It has 145 buildings and 12 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Luxor Temple, en Egipto! Este mundo está hecho con el mapa abierto. Tiene 145 edificios y 12 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Tetrastyl",
+    "at": [
+     -19.8,
+     -62.5
+    ],
+    "look": [
+     -27.4,
+     -86.5,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Tetrastyl. Its outline is about 17 by 17 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tetrastyl. Su contorno mide unos 17 por 17 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Tripartite Shrine",
+    "at": [
+     23.4,
+     -51.5
+    ],
+    "look": [
+     33.5,
+     -73.6,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Tripartite Shrine. Its outline is about 15 by 15 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Tripartite Shrine. Su contorno mide unos 15 por 15 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Chapel of Serapis",
+    "at": [
+     69.1,
+     -117.9
+    ],
+    "look": [
+     78.0,
+     -133.2,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Chapel of Serapis. Its outline is about 7.5 by 7.4 metres.",
+    "es": "El mapa llama a este lugar Chapel of Serapis. Su contorno mide unos 7,5 por 7,4 metros."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -140.8,
+     140.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 36 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 36 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 12 wall lines, with a tour written from the map."
+ },
+ "prambanan": {
+  "name": "Prambanan",
+  "where": "Java, Indonesia",
+  "img": "auto/prambanan.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 148,
+  "wall": 2,
+  "stops": [
+   {
+    "name": "Prambanan",
+    "at": [
+     57.0,
+     81.4
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Prambanan, in Java, Indonesia! This world is built from the open map. It has 8 buildings and 130 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Prambanan, en Java, Indonesia! Este mundo está hecho con el mapa abierto. Tiene 8 edificios y 130 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Shiva Temple",
+    "at": [
+     -5.7,
+     -4.0
+    ],
+    "look": [
+     -34.9,
+     -24.5,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Shiva Temple. Its outline is about 32 by 32 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Shiva Temple. Su contorno mide unos 32 por 32 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Candi Nandi",
+    "at": [
+     0.2,
+     -0.5
+    ],
+    "look": [
+     13.3,
+     -24.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Candi Nandi. Its outline is about 15 by 14 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Candi Nandi. Su contorno mide unos 15 por 14 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Candi Apit Selatan",
+    "at": [
+     -0.5,
+     1.3
+    ],
+    "look": [
+     -8.9,
+     22.6,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Candi Apit Selatan. Its outline is about 7.0 by 7.0 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Candi Apit Selatan. Su contorno mide unos 7,0 por 7,0 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Candi Apit Utara",
+    "at": [
+     -6.1,
+     -46.4
+    ],
+    "look": [
+     -9.1,
+     -69.1,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Candi Apit Utara. Its outline is about 7.0 by 7.0 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Candi Apit Utara. Su contorno mide unos 7,0 por 7,0 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -65.1,
+     65.1
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to true north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a el norte verdadero."
+   }
+  ],
+  "blurb": "Built from the open map: 130 wall lines, with a tour written from the map."
+ },
+ "bayon": {
+  "name": "Angkor Thom, with the Bayon",
+  "where": "Cambodia",
+  "img": "auto/bayon.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 394,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Angkor Thom, with the Bayon",
+    "at": [
+     151.7,
+     216.7
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Angkor Thom, with the Bayon, in Cambodia! This world is built from the open map. It has 39 buildings and 26 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Angkor Thom, with the Bayon, en Camboya! Este mundo está hecho con el mapa abierto. Tiene 39 edificios y 26 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Bayon",
+    "at": [
+     66.0,
+     149.5
+    ],
+    "look": [
+     97.5,
+     220.9,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Bayon. Its outline is about 123 by 114 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Bayon. Su contorno mide unos 123 por 114 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Baphuon temple",
+    "at": [
+     -140.1,
+     -45.9
+    ],
+    "look": [
+     -195.1,
+     -63.9,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Baphuon temple. Its outline is about 77 by 72 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Baphuon temple. Su contorno mide unos 77 por 72 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "South Khleang temple",
+    "at": [
+     249.1,
+     -116.0
+    ],
+    "look": [
+     295.4,
+     -137.6,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place South Khleang temple. Its outline is about 63 by 26 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar South Khleang temple. Su contorno mide unos 63 por 26 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Phimeanakas",
+    "at": [
+     -176.0,
+     -242.6
+    ],
+    "look": [
+     -197.6,
+     -272.4,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Phimeanakas. Its outline is about 40 by 31 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Phimeanakas. Su contorno mide unos 40 por 31 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Prasat Tonle Sngout",
+    "at": [
+     330.0,
+     -145.7
+    ],
+    "look": [
+     346.1,
+     -152.8,
+     1.5
+    ],
+    "up": 2,
+    "en": "The map names this place Prasat Tonle Sngout. Its outline is about 7.0 by 1.1 metres.",
+    "es": "El mapa llama a este lugar Prasat Tonle Sngout. Su contorno mide unos 7,0 por 1,1 metros."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -173.4,
+     173.4
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to true north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a el norte verdadero."
+   }
+  ],
+  "blurb": "Built from the open map: 26 wall lines, with a tour written from the map."
+ },
+ "hampi": {
+  "name": "Hampi",
+  "where": "India",
+  "img": "auto/hampi.jpg",
+  "look": {},
+  "half": 600,
+  "wall": 3,
+  "stops": [
+   {
+    "name": "Hampi",
+    "at": [
+     231.0,
+     330.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Hampi, in India! This world is built from the open map. It has 194 buildings and 35 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Hampi, en la India! Este mundo está hecho con el mapa abierto. Tiene 194 edificios y 35 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Veerabhadra Temple",
+    "at": [
+     484.8,
+     110.1
+    ],
+    "look": [
+     521.4,
+     118.4,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Veerabhadra Temple. Its outline is about 36 by 24 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Veerabhadra Temple. Su contorno mide unos 36 por 24 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hemakuta Gateway",
+    "at": [
+     -351.0,
+     -169.3
+    ],
+    "look": [
+     -375.8,
+     -181.2,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Hemakuta Gateway. Its outline is about 16 by 13 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hemakuta Gateway. Su contorno mide unos 16 por 13 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Two-Storey Gateway",
+    "at": [
+     -394.1,
+     11.3
+    ],
+    "look": [
+     -419.7,
+     12.0,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Two-Storey Gateway. Its outline is about 12 by 12 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Two-Storey Gateway. Su contorno mide unos 12 por 12 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Badavilinga Temple",
+    "at": [
+     -461.7,
+     352.9
+    ],
+    "look": [
+     -481.3,
+     367.9,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Badavilinga Temple. Its outline is about 10 by 10 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Badavilinga Temple. Su contorno mide unos 10 por 10 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Gopura",
+    "at": [
+     -442.6,
+     -260.6
+    ],
+    "look": [
+     -463.9,
+     -273.1,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Gopura. Its outline is about 11 by 8.3 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Gopura. Su contorno mide unos 11 por 8,3 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Jain Temple",
+    "at": [
+     -495.6,
+     -222.0
+    ],
+    "look": [
+     -517.5,
+     -231.8,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Jain Temple. Its outline is about 9.2 by 8.8 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Jain Temple. Su contorno mide unos 9,2 por 8,8 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -264.0,
+     264.0
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. Most of them follow one grid. It points to 4 degrees east of north.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. La mayoría sigue una misma cuadrícula. Apunta a 4 grados al este del norte."
+   }
+  ],
+  "blurb": "Built from the open map: 35 wall lines, with a tour written from the map."
+ },
+ "himeji": {
+  "name": "Himeji Castle",
+  "where": "Japan",
+  "img": "auto/himeji.jpg",
+  "look": {
+   "green": true
+  },
+  "half": 420,
+  "wall": 4,
+  "stops": [
+   {
+    "name": "Himeji Castle",
+    "at": [
+     161.7,
+     231.0
+    ],
+    "look": [
+     0,
+     0,
+     4
+    ],
+    "up": 3,
+    "en": "Hello! I'm Wayra, and this is Himeji Castle, in Japan! This world is built from the open map. It has 822 buildings and 142 wall lines, on real ground heights. Press Fly over to circle it from the air.",
+    "es": "¡Hola! Soy Wayra, ¡y esto es Himeji Castle, en Japón! Este mundo está hecho con el mapa abierto. Tiene 822 edificios y 142 líneas de muro, sobre alturas reales del terreno. Pulsa Fly over para rodearlo desde el aire."
+   },
+   {
+    "name": "Himeji Castle",
+    "at": [
+     29.0,
+     -19.6
+    ],
+    "look": [
+     88.6,
+     -59.9,
+     23.2
+    ],
+    "up": 2,
+    "en": "The map names this place Himeji Castle. Its outline is about 32 by 28 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Himeji Castle. Su contorno mide unos 32 por 28 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Hyogo-ken Himeji Gokoku Shrine",
+    "at": [
+     129.0,
+     309.1
+    ],
+    "look": [
+     142.3,
+     341.0,
+     3.0
+    ],
+    "up": 2,
+    "en": "The map names this place Hyogo-ken Himeji Gokoku Shrine. Its outline is about 30 by 24 metres. We show it as a plain block. Its height is our estimate.",
+    "es": "El mapa llama a este lugar Hyogo-ken Himeji Gokoku Shrine. Su contorno mide unos 30 por 24 metros. Lo mostramos como un bloque liso. Su altura es un cálculo nuestro."
+   },
+   {
+    "name": "Where the walls are thickest together",
+    "at": [
+     89.9,
+     -43.7
+    ],
+    "look": [
+     122.9,
+     -59.7,
+     1.5
+    ],
+    "up": 8,
+    "en": "This is where the map shows the most walls close together. Walls that close usually mean small rooms.",
+    "es": "Aquí el mapa muestra más muros juntos. Muros tan cercanos suelen indicar cuartos pequeños."
+   },
+   {
+    "name": "Which way the walls point",
+    "at": [
+     -184.8,
+     184.8
+    ],
+    "look": [
+     0,
+     0,
+     3
+    ],
+    "up": 6,
+    "en": "We measured every wall line on the map of this place. About 75 in 100 corners are square, but the walls do not all share one direction. Each building has its own.",
+    "es": "Medimos todas las líneas de muro del mapa de este lugar. Unas 75 de cada 100 esquinas son rectas, pero los muros no comparten una sola dirección. Cada edificio tiene la suya."
+   }
+  ],
+  "blurb": "Built from the open map: 142 wall lines, with a tour written from the map."
+ }
+}
