@@ -17,7 +17,9 @@ PLACES = {"machu-picchu": dict(c=(-13.16375, -72.54480), half=(290, 330), step=2
           # the centre of Tiwanaku shares the Pumapunku map files
           "tiwanaku": dict(c=(-16.555736, -68.673797), half=(240, 225), step=2.0, src="pumapunku"),
           # places fetched with tools/fetch_map.py. rampart = height in metres of thick town walls mapped as outlines
-          "mycenae": dict(c=(37.73044, 22.757777), half=(300, 260), step=1.5, rampart=6.0)}
+          "mycenae": dict(c=(37.73044, 22.757777), half=(300, 260), step=1.5, rampart=6.0),
+          # pyr: pyramids become part of the ground, and ruined tombs become solid blocks `rampart` metres high
+          "giza": dict(c=(29.9761, 31.1331), half=(600, 540), step=1.5, rampart=4.0, pyr=True)}
 ANDES = ("machu-picchu", "sacsayhuaman", "pumapunku", "tiwanaku")
 FLAT = ("pumapunku", "tiwanaku")          # high plain: the 30 m heights can't show a platform, so walls decide more
 # Tiwanaku: OpenStreetMap wall numbers. Heights above the plain are our estimates (see docs/visit/places.js).
@@ -49,7 +51,7 @@ def stitch(parts):
     return rings
 
 
-def build(place, c, half, step, src=None, rampart=0):
+def build(place, c, half, step, src=None, rampart=0, pyr=False):
     la0, lo0 = c
     kx, ky = 111320 * math.cos(math.radians(la0)), 110650
     src = src or place
@@ -67,7 +69,7 @@ def build(place, c, half, step, src=None, rampart=0):
     osm = json.loads((ROOT / f"data/maps/{src}-osm.json").read_text(encoding="utf-8"))["features"]
     xy = lambda pts: np.array([[(a - lo0) * kx, -(b - la0) * ky] for a, b in pts])
     inside = lambda p, pad=0: (abs(p[:, 0]) < half[0] - pad).all() and (abs(p[:, 1]) < half[1] - pad).all()
-    walls, houses, woods, paths, names, ramparts, mounds, areas = [], [], [], [], [], [], [], []
+    walls, houses, woods, paths, names, ramparts, mounds, areas, pyramids = [], [], [], [], [], [], [], [], []
     for f in osm:
         t = f["tags"]
         label = t.get("name:en") or t.get("name")
@@ -76,6 +78,15 @@ def build(place, c, half, step, src=None, rampart=0):
             if inside(p) and (label if rampart else True):
                 names.append([label if rampart else t["name"], *p[0].round(1).tolist()])
         lines = [f["line"]] if "line" in f else [l for _, l in f.get("rel", [])]
+        if pyr and "highway" not in t and "barrier" not in t:
+            rings = [r for r in stitch([xy(l) for l in lines if len(l) > 1]) if len(r) > 3 and np.allclose(r[0], r[-1]) and inside(r, 6)]
+            rings.sort(key=lambda r: -abs(shoelace(r)))
+            if rings and (t.get("building") == "pyramid" or t.get("tomb") == "pyramid"):
+                pyramids.append(dict(n=label or "", p=rings[0], h=float(t["height"]) if "height" in t else None))
+                continue
+            if rings and t.get("building") == "ruins" and 30 < abs(shoelace(rings[0])) / 2 < 6000:
+                ramparts.append(rings[:1])                   # a mastaba tomb: a solid block
+                continue
         if rampart and t.get("wall") == "castle_wall" and "rel" in f:      # a thick wall drawn as an outline
             rings = sorted(stitch([xy(l) for l in lines]), key=lambda r: -abs(shoelace(r)))
             rings = [r for r in rings if abs(shoelace(r)) / 2 > 80]     # tiny rings are gate thresholds
@@ -113,6 +124,20 @@ def build(place, c, half, step, src=None, rampart=0):
     W, H = 2 * half[0] + 1, 2 * half[1] + 1
     gx, gz = np.meshgrid(np.arange(W) - half[0], np.arange(H) - half[1])
     h0 = real(gx.astype(float), gz.astype(float))
+    if pyramids:                                            # the satellite heights show each pyramid as a blurred hill: take it out
+        hill = np.zeros((H, W), np.uint8)
+        for q in pyramids:
+            cv2.fillPoly(hill, [np.round(q["p"] + np.array(half)).astype(np.int32)], 1)
+        hill = ndimage.binary_dilation(hill, iterations=45)
+        todo, flat = hill.copy(), h0.copy()
+        for sg in (15, 30, 60, 120, 240):
+            den = ndimage.gaussian_filter((~hill).astype(float), sg)
+            num = ndimage.gaussian_filter(np.where(hill, 0, h0), sg)
+            ok = todo & (den > .08)
+            flat[ok] = num[ok] / den[ok]
+            todo &= ~ok
+        soft = ndimage.gaussian_filter(hill.astype(float), 6)
+        h0 = h0 * (1 - soft) + ndimage.gaussian_filter(flat, 6) * soft
     lab, near = np.zeros((H, W), np.int32), np.zeros((H, W), np.uint8)
     jump = np.zeros((H, W), np.float32)
     # each cell edge crossed by a wall is cut; cutx is between (i,j),(i,j+1), cuty between (i,j),(i+1,j)
@@ -197,6 +222,34 @@ def build(place, c, half, step, src=None, rampart=0):
                         run = []
         h = h + np.where(raised, rampart, 0)
         extra = dict(areas=[dict(n=a["n"], k=a["k"], p=np.round(a["p"], 1).tolist()) for a in areas])
+        best = {}
+        for q in pyramids:                                  # the same pyramid mapped twice: keep the bigger outline
+            k = q["n"] or id(q)
+            if k not in best or abs(shoelace(q["p"])) > abs(shoelace(best[k]["p"])):
+                best[k] = q
+        out = []
+        for q in best.values():
+            ring = cv2.approxPolyDP(q["p"][:-1].astype(np.float32)[:, None], 1.5, True)[:, 0].astype(float)
+            if len(ring) < 3:
+                continue
+            if shoelace(np.vstack([ring, ring[:1]])) < 0:
+                ring = ring[::-1]
+            top = (ring.min(0) + ring.max(0)) / 2
+            side = math.sqrt(abs(shoelace(np.vstack([ring, ring[:1]]))) / 2)
+            tall = q["h"] or side * .62                     # no mapped height: an estimate from the size of the base
+            gi = np.round(ring + np.array(half)).astype(int)
+            foot = float(h[np.clip(gi[:, 1], 0, H - 1), np.clip(gi[:, 0], 0, W - 1)].mean())
+            rise = np.full((H, W), 1e9)
+            for a, b in zip(ring, np.roll(ring, -1, 0)):     # each face is a flat plane from one base edge to the top
+                e = (b - a) / np.hypot(*(b - a))
+                nrm = np.array([-e[1], e[0]])
+                if np.dot(top - a, nrm) < 0:
+                    nrm = -nrm
+                rise = np.minimum(rise, ((gx - a[0]) * nrm[0] + (gz - a[1]) * nrm[1]) / np.dot(top - a, nrm))
+            h = np.where(rise > 0, np.maximum(h, foot + tall * rise), h)
+            out.append(dict(n=q["n"], p=np.round(ring, 1).tolist(), top=np.round(top, 1).tolist(), h=round(tall, 1), foot=round(foot, 1)))
+        if out:
+            extra["pyramids"] = out
         print(place, "ramparts", len(ramparts), "mounds", len(mounds), "named areas", len(areas))
     if place == "tiwanaku":
         aka = next(xy(f["line"]) for f in osm if f["id"] == AKAPANA)

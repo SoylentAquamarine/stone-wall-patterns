@@ -33,6 +33,10 @@ SITES = {
         cuts=[("A", "A'", (-200, -43), (200, -43)), ("B", "B'", (10, -120), (10, 160))],
         key=[("Lion Gate", -115.6, -43.3), ("Grave Circle A", -119, -6), ("Palace and great hall", 11, 13), ("North gate", 65.6, -40.1), ("Secret cistern", 138, -46.5), ("Cult Centre", -40, 82),
              ("Tomb of Clytemnestra", -240, -35), ("Tomb of Aegisthus", -189, -38), ("Lion Tomb", -197, -128), ("Grave Circle B", -262, -38)]),
+    "giza": dict(name="Giza", where="Giza Governorate, Egypt", win=(-595, 595, -535, 535), contour=5,
+        cuts=[("A", "A'", (-420, -339), (420, -339)), ("B", "B'", (-228, -300), (-228, 300))],
+        key=[("Great Pyramid (Khufu)", 107, -340), ("Pyramid of Khafre", -228, 12), ("Pyramid of Menkaure", -467, 397), ("Great Sphinx", 434, 90), ("Sphinx Temple", 500, 98), ("Valley Temple of Khafre", 500, 150),
+             ("Western cemetery", -204, -421), ("Eastern cemetery", 300, -250), ("Queens' pyramids", 262, -300), ("Funerary Temple of Khafre", -60, 12)]),
     "stonehenge": dict(name="Stonehenge", where="Wiltshire, England", win=(-62, 68, -62, 62), contour=None, cuts=[],
         key=[("Sarsen circle", -10.5, -10.5), ("Great Trilithon", -6.2, 5.2), ("Altar Stone", 0, 0), ("Heel Stone", 0, 0), ("Slaughter Stone", 0, 0), ("Ditch and banks", -36, 35)]),
 }

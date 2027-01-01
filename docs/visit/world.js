@@ -18,7 +18,7 @@ export const WORLD = [
   { key: 'norba', name: 'Norba', where: 'Italy', at: [41.5912, 12.962], kind: 'photos', text: 'An abandoned town on a cliff edge south-east of Rome, ringed by polygonal walls.' },
   { key: 'segesta', name: 'Segesta', where: 'Sicily, Italy', at: [37.9415, 12.8324], kind: 'photos', text: 'An unfinished Greek temple in western Sicily. The blocks of its steps still carry their nubs.' },
   { key: 'alacahoyuk', name: 'Alaca Höyük', where: 'Turkey', at: [40.2345, 34.6955], kind: 'photos', text: 'A Hittite town in central Turkey with a gate of fitted blocks and sphinxes.' },
-  { key: 'giza', name: 'Giza', where: 'Egypt', at: [29.9753, 31.1325], kind: 'photos', text: 'The pyramids near Cairo. We catalogued the granite casing of Menkaure\'s pyramid and the valley temple of Khafre.' },
+  { key: 'giza', name: 'Giza', where: 'Egypt', at: [29.9761, 31.1331], text: 'The three great pyramids and the Sphinx, on a desert ridge at the edge of Cairo, with hundreds of tombs laid out in streets.' },
   { key: 'osireion', name: 'The Osireion', where: 'Abydos, Egypt', at: [26.184, 31.9186], kind: 'photos', text: 'A sunken hall of huge granite pillars behind the temple of Seti I at Abydos.' },
   { key: 'aswan', name: 'Unfinished obelisk, Aswan', where: 'Egypt', at: [24.0769, 32.8955], kind: 'photos', text: 'A granite quarry in southern Egypt where an obelisk was left lying in the rock, with the scoop marks of the workers around it.' },
   { key: 'longyou', name: 'Longyou Caves', where: 'Zhejiang, China', at: [29.06, 119.185], kind: 'photos', text: 'Large hand-cut caverns in eastern China, their walls covered in bands of chisel lines.' }

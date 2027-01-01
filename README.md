@@ -11,7 +11,7 @@ An archive of ancient walls built from irregular fitted stones, such as Sacsayhu
 | Photos catalogued | 3,294, all from Wikimedia Commons |
 | Walls traced | 14 photos of 12 stretches of wall, in Peru, Easter Island, Greece and Turkey |
 | 3D walk | 12 of those walls, with a guide who speaks English or Spanish and a line-drawing mode |
-| Whole sites in 3D | Machu Picchu, Sacsayhuamán, Pumapunku, the centre of Tiwanaku and Mycenae (`docs/visit/`), on foot with the guide or flying as a condor |
+| Whole sites in 3D | Machu Picchu, Sacsayhuamán, Pumapunku, the centre of Tiwanaku, Mycenae and Giza (`docs/visit/`), on foot with the guide or flying as a condor |
 | Time travel | Stonehenge in 3D at ten dates (`docs/time/`), and five whole sites in dated pictures |
 | Nub survey | 78 stones on one Cusco wall, plus Ollantaytambo, Didyma and Delphi |
 
@@ -88,3 +88,4 @@ See [TODO.md](TODO.md) and the reasons in [PLAN.md](PLAN.md).
 - 2026-12-31 (America/New_York), Claude: made the map page a world map of every place in the project (`docs/visit/world.js`). Added `tools/fetch_map.py`, which fetches OpenStreetMap lines and Copernicus heights for any place, and fetched 15 candidate sites. Added Mycenae as a 3D visit, with its thick walls, the Lion Gate, Grave Circle A and three burial mounds.
 - 2026-12-31 (America/New_York), Claude: added a wireframe mode to every 3D visit (the Wireframe button, or the F key): the land becomes a survey grid with height lines, walls show the joints between their stones, and everything else shows its bare mesh.
 - 2026-12-31 (America/New_York), Claude: added `tools/site_wire.py`, which draws whole sites as seamless line drawings (32 have enough mapped to show) (a plan and a hidden-line wireframe each, in `docs/wire`) from OpenStreetMap lines and Copernicus heights, and `tools/site_patterns.py`, which measures the shared wall direction, right-angle corners and stone spacing at each site and builds the new page `docs/wires.html`. Map data for 31 more sites is in `data/maps`.
+- 2026-12-31 (America/New_York), Claude: added Giza as a 3D visit: the three great pyramids and nine small ones built into the ground from their mapped outlines and heights, 438 tombs as solid blocks, a block-shaped Sphinx, desert sand, seven guide stops, and a measured plan. `tools/site_model.py` now removes the blurred pyramid hills from the satellite heights first. Added `tools/site_photos.py`, which gathers openly licensed photos and plans of each site from Wikimedia Commons.

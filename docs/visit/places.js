@@ -121,6 +121,32 @@ export const PLACES = {
       { name: 'The Tomb of Clytemnestra', at: [-222, -18], look: [-240, -35, 3],
         en: 'Under this mound is a round tomb built around 1250 BC, with a chamber more than 13 metres across. We show only the mound, not the stone room inside.',
         es: 'Bajo este montículo hay una tumba redonda construida hacia el 1250 antes de Cristo, con una cámara de más de 13 metros de ancho. Mostramos solo el montículo, no la sala de piedra de dentro.' }]
+  },
+  giza: {
+    name: 'Giza', where: 'Egypt', img: 'giza.jpg', sun: [.5, .62, .45], green: false, bare: true, sand: true, ashlar: true, wall: 1.2, ruin: 1.5, big: 1.3, bird: [420, 120, 330],
+    blurb: 'The three great pyramids, the Sphinx and streets of tombs, laid out almost exactly north to south.',
+    stops: [
+      { name: 'The Great Pyramid', at: [112, -120], look: [107, -340, 45],
+        en: "Hello! I'm Wayra, and this is Giza, in Egypt! The Great Pyramid was the tomb of the pharaoh Khufu. It was built around 2600 BC, in about 26 years, from some 2.3 million blocks. Each side is about 230 metres long.",
+        es: '¡Hola! Soy Wayra, ¡y esto es Guiza, en Egipto! La Gran Pirámide fue la tumba del faraón Keops. Se construyó hacia el 2600 antes de Cristo, en unos 26 años, con unos 2,3 millones de bloques. Cada lado mide unos 230 metros.' },
+      { name: 'The north face', at: [117, -490], look: [108, -380, 60],
+        en: 'The pyramid was 146.6 metres tall when new, and it is 138.5 metres now. It once had a smooth skin of white limestone. Most of that was taken away over time, so today you see the steps of the core blocks.',
+        es: 'La pirámide medía 146,6 metros cuando era nueva, y ahora mide 138,5. Antes tenía una piel lisa de piedra caliza blanca. Casi toda se la llevaron con el tiempo, así que hoy se ven los escalones de los bloques de dentro.' },
+      { name: 'Streets of tombs', at: [-20, -330], look: [-200, -400, 3], up: 7,
+        en: 'These low blocks are mastabas: tombs with flat roofs and sloping sides. They stand in straight rows, like streets. In our model every tomb is a plain block four metres high, which is our own estimate.',
+        es: 'Estos bloques bajos son mastabas: tumbas de techo plano y lados inclinados. Están en filas rectas, como calles. En nuestro modelo cada tumba es un bloque liso de cuatro metros de alto, y esa altura es un cálculo nuestro.' },
+      { name: "Khafre's pyramid", at: [-95, 70], look: [-228, 12, 75],
+        en: "This is the pyramid of Khafre. It is 136.4 metres tall today. It is the only one of the three that still has its smooth casing stones at the top. Our model does not show the casing.",
+        es: 'Esta es la pirámide de Kefrén. Hoy mide 136,4 metros. Es la única de las tres que todavía tiene arriba sus piedras lisas de revestimiento. Nuestro modelo no muestra ese revestimiento.' },
+      { name: "Menkaure's pyramid", at: [-385, 322], look: [-466, 397, 34],
+        en: "The smallest of the three belongs to Menkaure. It was about 65 metres tall when new. Its lowest sixteen rows of casing were red granite from Aswan. Three small queens' pyramids stand beside it.",
+        es: 'La más pequeña de las tres es la de Micerino. Medía unos 65 metros cuando era nueva. Sus dieciséis filas más bajas de revestimiento eran de granito rojo de Asuán. A su lado hay tres pirámides pequeñas de reinas.' },
+      { name: 'The Great Sphinx', at: [486, 128], look: [448, 90, 11],
+        en: 'The Sphinx was carved out of the limestone rock of the hill itself. It is 73 metres long and 20 metres high. Experts do not agree on which pharaoh the face shows. Our Sphinx is only a rough shape made of blocks.',
+        es: 'La Esfinge se talló en la misma roca caliza de la colina. Mide 73 metros de largo y 20 de alto. Los expertos no se ponen de acuerdo sobre qué faraón muestra la cara. Nuestra Esfinge es solo una forma sencilla hecha de bloques.' },
+      { name: 'The view from the south', at: [-150, 500], look: [-200, 0, 70], up: 1,
+        en: 'From the south the big pyramids stand in a row. Their sides point almost exactly north, south, east and west. On our map, the walls and tombs here lie within about one degree of true north.',
+        es: 'Desde el sur, las pirámides grandes se ven en fila. Sus lados apuntan casi exactamente al norte, al sur, al este y al oeste. En nuestro mapa, los muros y las tumbas de aquí están a más o menos un grado del norte verdadero.' }]
   }
 };
 export const MORE = [

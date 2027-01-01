@@ -45,7 +45,7 @@ export async function start(key) {
 
   const LAND = `float n=fbm(vWP.xz*.045),f=fbm(vWP.xz*.6),ff=vn(vWP.xz*7.),fff=vn(vWP.xz*31.);float dist=distance(vWP,uEye);
     vec3 nw=normalize((vec4(normalize(vNormal),0.)*viewMatrix).xyz);float flat_=abs(nw.y);`;
-  const lush = P.green ? 'mix(vec3(.105,.17,.035),vec3(.21,.255,.065),n)' : 'mix(vec3(.19,.19,.07),vec3(.34,.29,.13),n)';
+  const lush = P.sand ? 'mix(vec3(.40,.32,.18),vec3(.60,.49,.30),n)' : P.green ? 'mix(vec3(.105,.17,.035),vec3(.21,.255,.065),n)' : 'mix(vec3(.19,.19,.07),vec3(.34,.29,.13),n)';
   const groundMat = dress(new THREE.MeshStandardMaterial({ roughness: 1 }), {
     color: `${LAND}vec4 cv=texture2D(uCover,(vWP.xz+vec2(${HX}.5,${HZ}.5))/vec2(${W}.,${H}.));
       vec3 grass=${lush}*(.6+.62*f)*(.8+.35*mix(.5,ff,smoothstep(260.,60.,dist)))*(.8+.4*mix(.5,fff,smoothstep(40.,8.,dist)));
@@ -68,7 +68,7 @@ export async function start(key) {
     const sl = (P.green ? 3300 : 9999) - D.base, snow = 4750 - D.base;
     const m = dress(new THREE.MeshStandardMaterial({ roughness: 1 }), {
       color: `float n=fbm(vWP.xz*.006),f=fbm(vWP.xz*.035+vWP.y*.01),ff=fbm(vWP.xz*.17);float up=abs((vec4(normalize(vNormal),0.)*viewMatrix).y);
-        vec3 forest=mix(vec3(.035,.07,.022),vec3(.10,.145,.045),f)*(.55+.9*ff);vec3 dry=mix(vec3(.20,.185,.08),vec3(.36,.30,.155),n)*(.6+.7*f)*(.8+.4*ff);
+        vec3 forest=mix(vec3(.035,.07,.022),vec3(.10,.145,.045),f)*(.55+.9*ff);vec3 dry=mix(${P.sand ? 'vec3(.42,.33,.19),vec3(.62,.50,.31)' : 'vec3(.20,.185,.08),vec3(.36,.30,.155)'},n)*(.6+.7*f)*(.8+.4*ff);
         vec3 rock=mix(vec3(.24,.23,.21),vec3(.42,.40,.37),f)*(.6+.75*ff);vec3 c=mix(${P.green ? 'forest' : P.bare ? 'dry' : 'mix(dry,forest,smoothstep(.58,.70,n)*.6)'},dry,smoothstep(${sl.toFixed(1)}-250.,${sl.toFixed(1)}+250.,vWP.y+n*300.));
         c=mix(c,rock,smoothstep(.56,.36,up+(f-.5)*.42+(ff-.5)*.2));c=mix(c,vec3(.86,.89,.94),smoothstep(${snow.toFixed(1)}-60.,${snow.toFixed(1)}+120.,vWP.y+f*160.)*smoothstep(.35,.6,up));diffuseColor.rgb=c;`,
       ink: `{float y=vWP.y*.04;float w=fwidth(y);ln=.6+.4*smoothstep(0.,1.3,abs(fract(y)-.5)/max(w,1e-4));ln=mix(ln,.9,smoothstep(.2,.7,w));}` });
@@ -195,6 +195,15 @@ export async function start(key) {
     { const p = area('Grave Circle A'), list = []; // a double ring of upright slabs round the royal graves
       if (p) for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / .95)), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L; for (let e = 0; e < n; e++) for (const o of [-.6, .6]) { const t = (e + .5) / n, x = mix(a[0], b[0], t) + nx * o, z = mix(a[1], b[1], t) + nz * o; list.push([x, G(x, z) + .5, z, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), .88, 1.3 + rnd() * .15, .16]); } }
       many(new THREE.BoxGeometry(1, 1, 1), lime, list); }
+  } else if (key === 'giza') {
+    { const pile = new Pile(); // each pyramid: flat stone faces from the mapped base up to the top, laid just over the ground
+      for (const q of D.pyramids) { const f0 = q.foot - D.base + .5, top = V(q.top[0], f0 + q.h, q.top[1]); q.p.forEach((a, i) => { const b = q.p[(i + 1) % q.p.length]; let A = V(a[0], f0, a[1]), B = V(b[0], f0, b[1]); A.add(A.clone().sub(top).multiplyScalar(.06)); B.add(B.clone().sub(top).multiplyScalar(.06)); if (B.clone().sub(A).cross(top.clone().sub(A)).y < 0) [A, B] = [B, A]; const L = A.distanceTo(B), S = top.distanceTo(A.clone().lerp(B, .5)); pile.quad(A, B, top, top, [0, 0], [L, 0], [L / 2, S], [L / 2, S], q.h > 100 ? 1.5 : 1.1); }); }
+      scene.add(pile.mesh(stoneMat)); }
+    { const a = (D.areas.find(q => q.n === 'The Great Sphinx') || {}).p; // the Sphinx from simple blocks: 73 m long, 19 m wide at the back, 20 m high, facing east
+      if (a) { const xs = a.map(q => q[0]), zs = a.map(q => q[1]), x0 = Math.min(...xs), zc = (Math.min(...zs) + Math.max(...zs)) / 2, y = G(x0 + 30, zc) - .5, lime = hewn('vec3(.50,.43,.31)', 'vec3(.80,.71,.54)');
+        const put = (a0, a1, w, y0, h, dz = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a1 - a0, h, w), lime); o.position.set(x0 + (a0 + a1) / 2, y + y0 + h / 2, zc + dz); o.castShadow = o.receiveShadow = true; scene.add(o); };
+        put(3, 50, 12, 0, 10.5); put(1, 17, 19, 0, 8.5); put(44, 56, 10.5, 0, 13.5); put(52, 73, 4, 0, 3.2, -4.6); put(52, 73, 4, 0, 3.2, 4.6); put(48.5, 53, 9.5, 11.5, 8);
+        const head = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 3), lime); head.scale.set(4, 4.6, 3.6); head.position.set(x0 + 54, y + 16, zc); head.castShadow = true; scene.add(head); boxes.push([x0 + 1, zc, x0 + 73, zc]); } }
   } else if (key === 'machu-picchu') {
     { const [x, z] = find('Intihuantana'), y = G(x, z); block(x, y - .6, z, 4.6, 1.0, 3.6, .3); block(x + .2, y + .4, z, 3.2, .45, 2.5, .3); block(x + .3, y + .85, z + .1, 2, .35, 1.6, .3); block(x + .1, y + 1.2, z, .55, 1.15, .45, .3); }
     { const [x, z] = find('Roca Sagrada'); boulder(x, z, 3.9, 2.9, .75, -.75, .16); }
@@ -224,13 +233,13 @@ export async function start(key) {
   scene.add(walls.mesh(stoneMat));
 
   // ---------- trees and grass ----------
-  { const spots = [], want = HI ? 2600 : 900; for (let i = 0; i < want * 14 && spots.length < want; i++) { const x = (rnd() * 2 - 1) * (HX + 170), z = (rnd() * 2 - 1) * (HZ + 170), inn = Math.abs(x) < HX - 2 && Math.abs(z) < HZ - 2, s = slopeAt(x, z); if (inn ? !(cov(x, z, 1) > 100 && cov(x, z, 0) < 50) : P.green ? s < .35 : rnd() > .1) continue; if (D.houses.some(h => Math.hypot(h.p[0][0] - x, h.p[0][1] - z) < 11)) continue; spots.push([x, z]); }
+  { const spots = [], want = P.sand ? 0 : HI ? 2600 : 900; for (let i = 0; i < want * 14 && spots.length < want; i++) { const x = (rnd() * 2 - 1) * (HX + 170), z = (rnd() * 2 - 1) * (HZ + 170), inn = Math.abs(x) < HX - 2 && Math.abs(z) < HZ - 2, s = slopeAt(x, z); if (inn ? !(cov(x, z, 1) > 100 && cov(x, z, 0) < 50) : P.green ? s < .35 : rnd() > .1) continue; if (D.houses.some(h => Math.hypot(h.p[0][0] - x, h.p[0][1] - z) < 11)) continue; spots.push([x, z]); }
     const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .2 * Math.sin(x * 5 + y * 3) * Math.sin(z * 6 + y * 4); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals();
     const m = new THREE.InstancedMesh(g, dress(new THREE.MeshStandardMaterial({ roughness: 1 }), { color: 'diffuseColor.rgb*=.45+.9*vn(vWP.xz*3.+vWP.y*2.7);', ink: 'ln=.5+.5*smoothstep(.15,.5,abs(dot(normalize(normal),normalize(vViewPosition))));' }), spots.length), o = new THREE.Object3D(), c = new THREE.Color(); spots.forEach(([x, z], i) => { const s = 1.8 + rnd() * 2.6; o.position.set(x, G(x, z) + s * .75, z); o.scale.set(s, s * (1 + rnd() * .6), s); o.rotation.y = rnd() * 6; o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.23 + rnd() * .07, .42, .13 + rnd() * .09)); }); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
   const TILE = 34, NG = HI ? 26000 : 7000, seeds = Array.from({ length: NG }, () => [Math.random() * TILE, Math.random() * TILE, .6 + Math.random() * .9, Math.random() * 6.3, 1e9, 1e9]); let turf;
   { const v = [], uv = [], nr = [], ix = []; for (let b = 0; b < 7; b++) { const a = b * 2.4, r = .07 * (b % 3), hh = .1 + .04 * (b % 3), w = .008, c = Math.cos(a), s = Math.sin(a), o = v.length / 3; v.push(c * r - s * w, -.03, s * r + c * w, c * r + s * w, -.03, s * r - c * w, c * (r + .06), hh, s * (r + .06)); nr.push(0, 1, 0, 0, 1, 0, 0, 1, 0); uv.push(0, 0, 1, 0, .5, 1); ix.push(o, o + 1, o + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
-    turf = new THREE.InstancedMesh(g, dress(new THREE.MeshStandardMaterial({ roughness: .9, side: THREE.DoubleSide }), { move: '#ifdef USE_INSTANCING\ntransformed.x+=sin(uTime*1.7+instanceMatrix[3].x*.6+instanceMatrix[3].z*.4)*.03*uv.y;\n#endif', color: `diffuseColor.rgb*=.45+.85*vLU.y;`, ink: 'ln=.7;' }), NG); const c = new THREE.Color(); seeds.forEach((s, i) => turf.setColorAt(i, P.green ? c.setHSL(.21 + Math.random() * .06, .5, .15 + Math.random() * .12) : c.setHSL(.13 + Math.random() * .06, .42, .22 + Math.random() * .15))); turf.receiveShadow = true; turf.frustumCulled = false; scene.add(turf); }
+    turf = new THREE.InstancedMesh(g, dress(new THREE.MeshStandardMaterial({ roughness: .9, side: THREE.DoubleSide }), { move: '#ifdef USE_INSTANCING\ntransformed.x+=sin(uTime*1.7+instanceMatrix[3].x*.6+instanceMatrix[3].z*.4)*.03*uv.y;\n#endif', color: `diffuseColor.rgb*=.45+.85*vLU.y;`, ink: 'ln=.7;' }), NG); const c = new THREE.Color(); seeds.forEach((s, i) => turf.setColorAt(i, P.green ? c.setHSL(.21 + Math.random() * .06, .5, .15 + Math.random() * .12) : c.setHSL(.13 + Math.random() * .06, .42, .22 + Math.random() * .15))); turf.receiveShadow = true; turf.frustumCulled = false; if (!P.sand) scene.add(turf); }
   const ob = new THREE.Object3D(); function mow(x, z) { let ch = false; for (let i = 0; i < NG; i++) { const s = seeds[i], a = s[0] + Math.round((x - s[0]) / TILE) * TILE, b = s[1] + Math.round((z - s[1]) / TILE) * TILE; if (a === s[4] && b === s[5]) continue; s[4] = a; s[5] = b; ch = true; const bad = Math.abs(a) > HX - 2 || Math.abs(b) > HZ - 2 || cov(a, b, 0) > 90 || cov(a, b, 2) > 90 || Math.abs(G(a + .7, b) - G(a - .7, b)) + Math.abs(G(a, b + .7) - G(a, b - .7)) > 1.1; ob.position.set(a, bad ? -99 : G(a, b), b); ob.rotation.y = s[3]; ob.scale.setScalar(bad ? .001 : s[2]); ob.updateMatrix(); turf.setMatrixAt(i, ob.matrix); } if (ch) turf.instanceMatrix.needsUpdate = true; }
 
   // ---------- moving ----------
