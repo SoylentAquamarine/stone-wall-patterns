@@ -180,8 +180,8 @@ function trees() { // eucalyptus-like trees, away from the path
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const STOPS = [
   { name: 'Sacsayhuamán', at: [2, 5.6], look: V(-3.2, 2.0, .2), guide: [-.7, .6], point: V(-4, 2, 2),
-    es: '¡Allillanchu! ¡Bienvenidos! Soy Wayra, que en quechua significa viento. ¡Con este pelo, ya ven por qué! Estas son piedras de Sacsayhuamán. No hay dos iguales, ¡y encajan sin mortero!',
-    en: "Hello! Welcome! I'm Wayra, which means wind in Quechua. With this hair, you can see why! These are stones from Sacsayhuamán. No two are the same, and they fit together without mortar!" },
+    es: '¡Allillanchu! ¡Bienvenidos! Soy Wayra, que en quechua significa viento. Estas son piedras de Sacsayhuamán. No hay dos iguales, ¡y encajan sin mortero!',
+    en: "Hello! Welcome! I'm Wayra, which means wind in Quechua. These are stones from Sacsayhuamán. No two are the same, and they fit together without mortar!" },
   { name: 'The snake', at: [2.6, -11.2], look: V(-3.2, 1.8, -17.2), guide: [.2, -17], point: V(-4, 2, -15),
     es: '¡Miren bien! ¿Ven una serpiente en estas piedras? Muchos visitantes la ven. ¿La hicieron a propósito? Todavía no lo sabemos.',
     en: 'Look closely! Do you see a snake in these stones? Many visitors do. Did they make it on purpose? We still don\'t know.' },
